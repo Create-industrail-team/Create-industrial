@@ -3,6 +3,7 @@ package net.createindustrialteam.createindustrial.compat.jei;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -32,24 +33,35 @@ public class CreateIndustrialJEI implements IModPlugin {
     public IIngredientManager ingredientManager;
     static final List<CreateRecipeCategory<?>> ALL = new ArrayList<>();
 
-    @Override
-    public void registerCategories(IRecipeCategoryRegistration registration) {
+    private void loadCategories() {
         ALL.clear();
 
-        builder(EngravingRecipe.class)
+        CreateRecipeCategory<?>
+
+                engraving = builder(EngravingRecipe.class)
                 .addTypedRecipes(CIRecipeTypes.ENGRAVING)
                 .catalyst(CIBlocks.LASER_ENGRAVER::get)
                 .itemIcon(CIBlocks.LASER_ENGRAVER.get())
                 .emptyBackground(177, 53)
                 .build("engraving", EngravingCategory::new);
+    }
 
-        ALL.forEach(registration::addRecipeCategories);
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        loadCategories();
+        registration.addRecipeCategories(ALL.toArray(IRecipeCategory[]::new));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         ingredientManager = registration.getIngredientManager();
+
         ALL.forEach(c -> c.registerRecipes(registration));
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        ALL.forEach(c -> c.registerCatalysts(registration));
     }
 
     private <T extends Recipe<?>> CategoryBuilder<T> builder(Class<? extends T> recipeClass) {

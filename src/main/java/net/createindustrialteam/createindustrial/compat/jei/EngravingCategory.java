@@ -8,6 +8,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.EngravingRecipe;
+import net.createindustrialteam.createindustrial.compat.jei.animations.AnimatedLaserEngraver;
 import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.List;

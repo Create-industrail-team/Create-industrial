@@ -1,11 +1,12 @@
-package net.createindustrialteam.createindustrial.compat.jei;
+package net.createindustrialteam.createindustrial.compat.jei.animations;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.compat.jei.category.animations.AnimatedKinetics;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIPartialModels;
+import net.createindustrialteam.createindustrial.ponder.gui.GuiBlockPartialRenderBuilder;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Direction;
@@ -20,34 +21,33 @@ public class AnimatedLaserEngraver extends AnimatedKinetics {
         matrixStack.mulPose(Axis.XP.rotationDegrees(-15.5f));
         matrixStack.mulPose(Axis.YP.rotationDegrees(22.5f));
         int scale = 24;
+        float laserWidth = getAnimatedLaserWidth();
 
         blockElement(shaft(Direction.Axis.Z))
                 .rotateBlock(0, 0, getCurrentAngle())
                 .scale(scale)
                 .render(graphics);
 
-        blockElement(AllBlocks.MECHANICAL_PRESS.getDefaultState())
+        blockElement(CIBlocks.LASER_ENGRAVER.getDefaultState())
                 .scale(scale)
                 .render(graphics);
 
         blockElement(CIPartialModels.LASER_ENGRAVER_LASER)
-                .atLocal(0, -getAnimatedHeadOffset(), 0)
-                .scale(scale)
+                .atLocal(1/2f / laserWidth, -0.125f, 1/2f / laserWidth)
+                .scale(scale * laserWidth, scale, scale * laserWidth)
                 .render(graphics);
 
         matrixStack.popPose();
     }
 
-    private float getAnimatedHeadOffset() {
-        float cycle = (AnimationTickHolder.getRenderTime() - offset * 8) % 30;
-        if (cycle < 10) {
-            float progress = cycle / 10;
-            return -(progress * progress * progress);
-        }
-        if (cycle < 15)
-            return -1;
-        if (cycle < 20)
-            return -1 + (1 - ((20 - cycle) / 5));
-        return 0;
+    private float getAnimatedLaserWidth() {
+        float cycle = (AnimationTickHolder.getRenderTime() - offset) * 2;
+
+        return (float)Math.sin(cycle / 10f) * 0.25f + 1.25f;
+    }
+
+    @Override
+    protected GuiBlockPartialRenderBuilder blockElement(PartialModel partial) {
+        return (GuiBlockPartialRenderBuilder) new GuiBlockPartialRenderBuilder(partial).lighting(DEFAULT_LIGHTING);
     }
 }

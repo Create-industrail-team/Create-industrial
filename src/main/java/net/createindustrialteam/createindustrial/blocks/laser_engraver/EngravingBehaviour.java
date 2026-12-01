@@ -5,12 +5,17 @@ import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackH
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import net.createindustrialteam.createindustrial.CIBlocks;
+import net.createindustrialteam.createindustrial.CICreativeModeTabs;
+import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -23,7 +28,8 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
     public static final int ENTITY_SCAN = 10;
 
     EngraverBehaviourSpecifics specifics;
-    public float animationTicks;
+    public float laserWidth;
+    public float laserTransition;
     public int prevRunningTicks;
     public int runningTicks;
     public boolean running;
@@ -85,13 +91,19 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
 
     public float getRenderedLaserWidth(float partialTicks) {
         if (running)
-            animationTicks += partialTicks;
-        else if (animationTicks % Math.PI >= Math.PI * 15 / 16 || animationTicks % Math.PI <= Math.PI/16)
-            animationTicks = 0;
-        else
-            animationTicks -= partialTicks;
+            laserWidth += partialTicks;
 
-        return (float)Math.sin(animationTicks / 10f);
+        if (running) {
+            laserTransition = laserTransition < 1 ? laserTransition + partialTicks / 3 : 1;
+        } else {
+            laserTransition = laserTransition > 0 ? laserTransition - partialTicks / 3 : 0;
+        }
+
+        return ((float)Math.sin(laserWidth / 10f) * 0.25f + 0.75f) * laserTransition;
+    }
+
+    public boolean isVisible() {
+        return laserTransition > 0;
     }
 
     public void start(Mode mode) {
@@ -99,7 +111,7 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         running = true;
         prevRunningTicks = 0;
         runningTicks = 0;
-        animationTicks = 0;
+        laserWidth = 0;
         blockEntity.sendData();
     }
 
@@ -129,7 +141,7 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
                         return;
 
                     for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class,
-                            new AABB(worldPosition.below()).deflate(.125f))) {
+                            new AABB(worldPosition.below()).deflate(.2499f))) {
                         if (!itemEntity.isAlive() || !itemEntity.onGround())
                             continue;
                         if (!specifics.tryProcessInWorld(itemEntity, true))

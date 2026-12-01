@@ -3,6 +3,7 @@ package net.createindustrialteam.createindustrial.compat.jei;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.compat.jei.category.sequencedAssembly.SequencedAssemblySubCategory;
 import com.simibubi.create.content.processing.sequenced.SequencedRecipe;
+import net.createindustrialteam.createindustrial.compat.jei.animations.AnimatedLaserEngraver;
 import net.minecraft.client.gui.GuiGraphics;
 
 public class EngravingAssemblySubCategory extends SequencedAssemblySubCategory {

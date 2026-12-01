@@ -1,17 +1,14 @@
 package net.createindustrialteam.createindustrial.ponder;
 
-import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createindustrialteam.createindustrial.ponder.util.PonderScene;
-import net.createmod.ponder.foundation.instruction.PonderInstruction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
-public class welderPonderScenes extends PonderScene {
+public class WelderPonderScenes extends PonderScene {
     public static void customShowTextAbove(
             SceneBuilder scene,
             SceneBuildingUtil util,

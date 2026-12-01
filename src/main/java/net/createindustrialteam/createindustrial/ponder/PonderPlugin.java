@@ -2,10 +2,9 @@ package net.createindustrialteam.createindustrial.ponder;
 
 import net.createindustrialteam.createindustrial.CIItems;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
-import net.createmod.ponder.api.registration.PonderPlugin;
 import net.minecraft.resources.ResourceLocation;
 
-public class ponderPlugin implements PonderPlugin {
+public class PonderPlugin implements net.createmod.ponder.api.registration.PonderPlugin {
 
     @Override
     public String getModId() {
@@ -19,7 +18,7 @@ public class ponderPlugin implements PonderPlugin {
         helper.forComponents( CIItems.WELDER.getId())
         .addStoryBoard(
                 "welder_intro",
-                welderPonderScenes::intro
+                WelderPonderScenes::intro
         );
     }
 }

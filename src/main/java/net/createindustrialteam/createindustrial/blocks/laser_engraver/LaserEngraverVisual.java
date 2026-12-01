@@ -38,7 +38,7 @@ public class LaserEngraverVisual extends ShaftVisual<LaserEngraverBlockEntity> i
         float renderedLaserScale = getRenderedLaserScale(pt);
         float renderedLaserWidth = getRenderedLaserWidth(pt);
 
-        if (getRunning()) {
+        if (isRenderedLaserVisible()) {
             engraverLaser.setIdentityTransform()
                     .translate(getVisualPosition())
                     .translate(1/2f, 0.125f, 1/2f)
@@ -60,9 +60,9 @@ public class LaserEngraverVisual extends ShaftVisual<LaserEngraverBlockEntity> i
         return engravingBehaviour.getRenderedLaserWidth(pt);
     }
 
-    private boolean getRunning() {
+    private boolean isRenderedLaserVisible() {
         EngravingBehaviour engravingBehaviour = blockEntity.getEngravingBehaviour();
-        return engravingBehaviour.running;
+        return engravingBehaviour.isVisible();
     }
 
     @Override
