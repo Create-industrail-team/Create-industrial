@@ -1,0 +1,13 @@
+{
+  "type": "createindustrial:engraving",
+  "ingredients": [
+    {
+      "item": "createindustrial:silicon_wafer"
+    }
+  ],
+  "results": [
+    {
+      "id": "createindustrial:printed_silicon_wafer"
+    }
+  ]
+}

@@ -1,17 +1,28 @@
-package net.createindustrialteam.createindustrial.blocks;
+package net.createindustrialteam.createindustrial;
 
-import net.createindustrialteam.createindustrial.blocks.blockstates.BlastFurnaceHatch;
-import net.createindustrialteam.createindustrial.blocks.blockstates.ReactorFuelRodFrameBlock;
+import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
+import com.simibubi.create.foundation.data.BlockStateGen;
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.simibubi.create.foundation.data.SharedProperties;
+import com.tterrag.registrate.util.entry.BlockEntry;
+import net.createindustrialteam.createindustrial.blockstates.BlastFurnaceHatch;
+import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlock;
+import net.createindustrialteam.createindustrial.blockstates.ReactorFuelRodFrameBlock;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-public class ModBlocks {
+import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
+import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
+import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
+
+public class CIBlocks {
+    public static final CreateRegistrate REGISTRATE = CreateIndustrial.registrate();
 
     public static final DeferredRegister.Blocks BLOCKS =
-            DeferredRegister.createBlocks("createindustrial");
+            DeferredRegister.createBlocks(MODID);
 
 
     //Custom renders/horisontal blocks
@@ -170,7 +181,7 @@ public class ModBlocks {
                     .strength(0.5f,1f)
                     .requiresCorrectToolForDrops()
             )
-    );;
+    );
 
      public static final DeferredBlock<StairBlock> REINFORCED_CONCRETE_STAIRS = BLOCKS.register(
             "reinforced_concrete_stairs",
@@ -180,6 +191,21 @@ public class ModBlocks {
                      .requiresCorrectToolForDrops()
              )
     );
+
+    static {
+        REGISTRATE.setCreativeTab(CICreativeModeTabs.CREATE_INDUSTRIAL_TAB);
+    }
+
+    public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
+            REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
+                .initialProperties(SharedProperties::stone)
+                .properties(p -> p
+                        .noOcclusion())
+                .transform(axeOrPickaxe())
+                .blockstate(BlockStateGen.horizontalBlockProvider(true))
+                .item(AssemblyOperatorBlockItem::new)
+                .transform(customItemModel())
+                .register();
 
  //Marker
     public static void register(IEventBus modEventBus){
