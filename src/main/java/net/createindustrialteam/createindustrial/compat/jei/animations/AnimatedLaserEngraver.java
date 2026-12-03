@@ -48,6 +48,6 @@ public class AnimatedLaserEngraver extends AnimatedKinetics {
 
     @Override
     protected GuiBlockPartialRenderBuilder blockElement(PartialModel partial) {
-        return (GuiBlockPartialRenderBuilder) new GuiBlockPartialRenderBuilder(partial).lighting(DEFAULT_LIGHTING);
+        return new GuiBlockPartialRenderBuilder(partial).lighting(DEFAULT_LIGHTING);
     }
 }

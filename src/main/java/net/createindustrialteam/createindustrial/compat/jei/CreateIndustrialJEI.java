@@ -42,7 +42,7 @@ public class CreateIndustrialJEI implements IModPlugin {
                 .addTypedRecipes(CIRecipeTypes.ENGRAVING)
                 .catalyst(CIBlocks.LASER_ENGRAVER::get)
                 .itemIcon(CIBlocks.LASER_ENGRAVER.get())
-                .emptyBackground(177, 53)
+                .emptyBackground(177, 70)
                 .build("engraving", EngravingCategory::new);
     }
 
