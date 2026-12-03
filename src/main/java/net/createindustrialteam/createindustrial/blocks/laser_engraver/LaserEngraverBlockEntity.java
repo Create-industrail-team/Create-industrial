@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial.blocks.laser_engraver;
 
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.api.packager.InventoryIdentifier;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
@@ -23,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Optional;
 
-public class LaserEngraverBlockEntity extends KineticBlockEntity implements EngraverBehaviourSpecifics {
+public class LaserEngraverBlockEntity extends KineticBlockEntity implements EngraverBehaviourSpecifics, IHaveGoggleInformation {
 
     public EngravingBehaviour engravingBehaviour;
 

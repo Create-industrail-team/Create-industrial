@@ -88,6 +88,10 @@ public class CIBlockDataGen extends BlockStateProvider {
                 CIBlocks.LASER_ENGRAVER.get(),
                 models().getExistingFile(modLoc("block/laser_engraver"))
         );
+        simpleBlockItem(
+                CIBlocks.MECHANICAL_SPOUT.get(),
+                models().getExistingFile(modLoc("block/mechanical_spout"))
+        );
 
 
 

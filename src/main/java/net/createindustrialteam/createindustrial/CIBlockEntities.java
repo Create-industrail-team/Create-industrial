@@ -5,6 +5,9 @@ import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlockEntity;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverRenderer;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverVisual;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBlockEntity;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutRenderer;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutVisual;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -23,6 +26,13 @@ public class CIBlockEntities {
             .visual(() -> LaserEngraverVisual::new)
             .validBlocks(CIBlocks.LASER_ENGRAVER)
             .renderer(() -> LaserEngraverRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<MechanicalSpoutBlockEntity> MECHANICAL_SPOUT_BLOCK = REGISTRATE
+            .blockEntity("mechanical_spout", MechanicalSpoutBlockEntity::new)
+            .visual(() -> MechanicalSpoutVisual::new)
+            .validBlocks(CIBlocks.MECHANICAL_SPOUT)
+            .renderer(() -> MechanicalSpoutRenderer::new)
             .register();
 
 

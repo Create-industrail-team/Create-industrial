@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createindustrial:block/mechanical_spout/block"
+    }
+  }
+}

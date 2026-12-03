@@ -1,10 +1,12 @@
 package net.createindustrialteam.createindustrial;
 
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
+import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBlock;
 import net.createindustrialteam.createindustrial.blockstates.BlastFurnaceHatch;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlock;
 import net.createindustrialteam.createindustrial.blockstates.ReactorFuelRodFrameBlock;
@@ -199,13 +201,22 @@ public class CIBlocks {
     public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
             REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
                 .initialProperties(SharedProperties::stone)
-                .properties(p -> p
-                        .noOcclusion())
+                .properties(p -> p.noOcclusion())
                 .transform(axeOrPickaxe())
                 .blockstate(BlockStateGen.horizontalBlockProvider(true))
                 .item(AssemblyOperatorBlockItem::new)
                 .transform(customItemModel())
                 .register();
+
+    public static final BlockEntry<MechanicalSpoutBlock> MECHANICAL_SPOUT =
+            REGISTRATE.block("mechanical_spout", MechanicalSpoutBlock::new)
+                    .initialProperties(SharedProperties::stone)
+                    .properties(p -> p.noOcclusion())
+                    .transform(axeOrPickaxe())
+                    .blockstate(BlockStateGen.axisBlockProvider(false))
+                    .item(AssemblyOperatorBlockItem::new)
+                    .transform(customItemModel())
+                    .register();
 
  //Marker
     public static void register(IEventBus modEventBus){
