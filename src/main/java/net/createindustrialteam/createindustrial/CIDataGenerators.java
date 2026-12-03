@@ -2,6 +2,7 @@
 package net.createindustrialteam.createindustrial;
 
 import net.createindustrialteam.createindustrial.data.CIBlockDataGen;
+import net.createindustrialteam.createindustrial.data.CIBlockTagsProvider;
 import net.minecraft.data.DataGenerator;
 
 import net.neoforged.bus.api.SubscribeEvent;
@@ -20,6 +21,12 @@ public class CIDataGenerators {
                         generator.getPackOutput(),
                         event.getExistingFileHelper()
                 )
+        );
+        generator.addProvider(event.includeServer(), new CIBlockTagsProvider(
+                generator.getPackOutput(),
+                event.getLookupProvider(),
+                event.getExistingFileHelper()
+        )
         );
     }
 }

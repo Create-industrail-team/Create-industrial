@@ -84,10 +84,10 @@ public class CIBlockDataGen extends BlockStateProvider {
         addSimpleBlock(CIBlocks.REFRACTORY_BRICKS.get(), "refractory_bricks");
 
         // Machine blocks (custom models)
-        simpleBlockItem(
-                CIBlocks.LASER_ENGRAVER.get(),
-                models().getExistingFile(modLoc("block/laser_engraver"))
-        );
+        //simpleBlockItem(
+        //        CIBlocks.LASER_ENGRAVER.get(),
+        //        models().getExistingFile(modLoc("block/laser_engraver"))
+        //);
 
 
 
