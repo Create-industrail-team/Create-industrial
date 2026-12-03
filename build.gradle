@@ -203,3 +203,7 @@ idea {
 kotlin {
     jvmToolchain(21)
 }
+
+tasks.named('processResources') {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

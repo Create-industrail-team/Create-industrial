@@ -5,7 +5,7 @@
 	"textures": {
 		"0": "create:block/axis",
 		"1": "create:block/axis_top",
-		"particle": "createindustrial:block/laser_engraver/body",
+		"particle": "create:block/brass_casing",
 		"body": "createindustrial:block/laser_engraver/body"
 	},
 	"elements": [

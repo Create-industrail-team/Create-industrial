@@ -8,6 +8,7 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import net.createindustrialteam.createindustrial.blockstates.BlastFurnaceHatch;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlock;
 import net.createindustrialteam.createindustrial.blockstates.ReactorFuelRodFrameBlock;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
@@ -180,6 +181,7 @@ public class CIBlocks {
                     .sound(SoundType.STONE)
                     .strength(0.5f,1f)
                     .requiresCorrectToolForDrops()
+
             )
     );
 
@@ -192,20 +194,22 @@ public class CIBlocks {
              )
     );
 
+    public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
+            REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
+                    .initialProperties(SharedProperties::stone)
+                    .properties(p -> p
+                            .noOcclusion())
+                    .transform(axeOrPickaxe())
+                    .blockstate(BlockStateGen.horizontalBlockProvider(true))
+                    .item(AssemblyOperatorBlockItem::new)
+                    .transform(customItemModel())
+                    .register();
+
+
     static {
         REGISTRATE.setCreativeTab(CICreativeModeTabs.CREATE_INDUSTRIAL_TAB);
     }
 
-    public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
-            REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
-                .initialProperties(SharedProperties::stone)
-                .properties(p -> p
-                        .noOcclusion())
-                .transform(axeOrPickaxe())
-                .blockstate(BlockStateGen.horizontalBlockProvider(true))
-                .item(AssemblyOperatorBlockItem::new)
-                .transform(customItemModel())
-                .register();
 
  //Marker
     public static void register(IEventBus modEventBus){
