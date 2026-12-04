@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial.ponder;
 
+import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIItems;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -20,5 +21,6 @@ public class PonderPlugin implements net.createmod.ponder.api.registration.Ponde
                 "welder_intro",
                 WelderPonderScenes::intro
         );
+        helper.forComponents(CIBlocks.LASER_ENGRAVER.getId()).addStoryBoard("laser_engraver/scene1", LaserEngraverScenes::first);
     }
 }

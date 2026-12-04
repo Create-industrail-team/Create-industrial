@@ -33,15 +33,15 @@ public class WelderPonderScenes extends PonderScene {
         );
         var sel = util.select().position(pos);
 
-        for (int y = 1; y <= 7; y++) {
+        for (int y = 1; y <= scene.getScene().getWorld().getBounds().maxY(); y++) {
             reveal(scene, util.select().layer(y), Direction.DOWN);
             scene.idle(2); // pause between layers
         }
         scene.idle(10);
         customShowTextAbove(scene, util, "blank 1", pos,15);
-        scene.idle(20);
+        scene.idleSeconds(1);
         customShowTextAbove(scene, util, "blank 2", pos,15);
-        scene.idle(20);
+        scene.idleSeconds(1);
         scene.overlay().chaseBoundingBoxOutline(
                 PonderPalette.OUTPUT, "glue", bb, 1
         );
