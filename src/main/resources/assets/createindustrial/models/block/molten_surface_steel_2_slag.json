@@ -1,0 +1,129 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "liquid": "createindustrial:block/molten_steel",
+    "particle": "createindustrial:block/molten_steel",
+    "slag": "createindustrial:block/slag_crust"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#liquid"
+        },
+        "down": {
+          "texture": "#liquid"
+        },
+        "north": {
+          "texture": "#liquid"
+        },
+        "south": {
+          "texture": "#liquid"
+        },
+        "east": {
+          "texture": "#liquid"
+        },
+        "west": {
+          "texture": "#liquid"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        8,
+        1
+      ],
+      "to": [
+        6,
+        8.5,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#slag"
+        },
+        "north": {
+          "texture": "#slag"
+        },
+        "south": {
+          "texture": "#slag"
+        },
+        "east": {
+          "texture": "#slag"
+        },
+        "west": {
+          "texture": "#slag"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        8,
+        8
+      ],
+      "to": [
+        14,
+        8.5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#slag"
+        },
+        "north": {
+          "texture": "#slag"
+        },
+        "south": {
+          "texture": "#slag"
+        },
+        "east": {
+          "texture": "#slag"
+        },
+        "west": {
+          "texture": "#slag"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        8,
+        10
+      ],
+      "to": [
+        6,
+        8.5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#slag"
+        },
+        "north": {
+          "texture": "#slag"
+        },
+        "south": {
+          "texture": "#slag"
+        },
+        "east": {
+          "texture": "#slag"
+        },
+        "west": {
+          "texture": "#slag"
+        }
+      }
+    }
+  ]
+}

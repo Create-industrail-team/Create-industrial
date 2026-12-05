@@ -1,6 +1,7 @@
 package net.createindustrialteam.createindustrial;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import net.createindustrialteam.createindustrial.items.WelderItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -83,8 +84,8 @@ public class CIItems {
     public static final DeferredItem<Item> ALUMINIUM_NUGGET =
         ITEMS.registerSimpleItem("aluminium_nugget");
 
-    public static final DeferredItem<Item> WELDER =
-    ITEMS.registerSimpleItem("welder");
+    public static final DeferredItem<WelderItem> WELDER =
+            ITEMS.register("welder", () -> new WelderItem(new Item.Properties().durability(256)));
 
     public static final DeferredItem<Item> SILICON_WAFER =
     ITEMS.registerSimpleItem("silicon_wafer");

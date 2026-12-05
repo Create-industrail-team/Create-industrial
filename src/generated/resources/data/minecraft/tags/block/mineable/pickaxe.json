@@ -1,5 +1,7 @@
 {
   "values": [
-    "createindustrial:laser_engraver"
+    "createindustrial:laser_engraver",
+    "createindustrial:refractory_bricks",
+    "createindustrial:blast_furnace_hatch"
   ]
 }

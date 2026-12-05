@@ -23,3 +23,8 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+      - name: Check Welder and furnace logic
+        run: bash tools/check-welder-logic.sh
+
+      - name: Run Minecraft GameTests
+        run: ./gradlew runGameTestServer

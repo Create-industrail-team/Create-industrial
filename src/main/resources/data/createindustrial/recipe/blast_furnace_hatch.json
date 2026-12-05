@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BFB",
+    "BIB"
+  ],
+  "key": {
+    "B": {
+      "item": "createindustrial:refractory_bricks"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "createindustrial:blast_furnace_hatch",
+    "count": 1
+  }
+}
