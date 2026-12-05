@@ -5,6 +5,7 @@ import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.providers.ProviderType;
 import net.createindustrialteam.createindustrial.blocks.BlastFurnaceHatchBlock;
 import net.createindustrialteam.createindustrial.blocks.IndustrialPortBlock;
 import net.createindustrialteam.createindustrial.blocks.MoltenSurfaceBlock;
@@ -223,6 +224,9 @@ public class CIBlocks {
 
     static {
         REGISTRATE.setCreativeTab(CICreativeModeTabs.CREATE_INDUSTRIAL_TAB);
+        REGISTRATE.addDataGenerator(ProviderType.BLOCK_TAGS, tags ->
+                tags.addTag(BlockTags.MINEABLE_WITH_PICKAXE)
+                        .add(REFRACTORY_BRICKS.getKey(), BLAST_FURNACE_HATCH.getKey()));
     }
 
 

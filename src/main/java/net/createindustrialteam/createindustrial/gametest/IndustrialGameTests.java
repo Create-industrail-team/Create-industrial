@@ -216,6 +216,11 @@ public final class IndustrialGameTests {
     public static void missingBrickAndMining(GameTestHelper h) {
         BlockPos hatch=build(h,Direction.SOUTH,false);
         BlockPos top=h.absolutePos(new BlockPos(4,5,3));
+        ItemStack pickaxe = Items.IRON_PICKAXE.getDefaultInstance();
+        h.assertTrue(pickaxe.isCorrectToolForDrops(h.getLevel().getBlockState(top)),
+                "a pickaxe should harvest the refractory casing");
+        h.assertTrue(pickaxe.isCorrectToolForDrops(h.getLevel().getBlockState(hatch)),
+                "a pickaxe should harvest the furnace hatch");
         h.getLevel().destroyBlock(top,false);
         h.assertTrue(!MachineRegistry.tryAssembleAt(h.getLevel(),hatch),"incomplete furnace formed");
         var inspection=new BlastFurnaceMultiblock().inspect(h.getLevel(),hatch);
