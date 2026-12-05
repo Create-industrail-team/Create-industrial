@@ -52,14 +52,14 @@ public class LaserEngraverScenes extends PonderScene {
         reveal(scene, DepotSel, Direction.UP);
         scene.idle(5);
 
-        customShowTextAbove(scene, util, "The Mechanical laser can be carve out microscopic shapes", laserEngraverPos, 25);
-        scene.idle(20);
+        customShowTextAbove(scene, util, "The Mechanical laser can be carve out microscopic shapes", laserEngraverPos, 40);
+        scene.idle(45);
         // showing shafts
         reveal(scene, ShaftAreaSel, Direction.NORTH);
-        scene.idle(5);
+        scene.idle(25);
 
-        customShowTextAbove(scene, util, "When powered, the machine creates a powerful laser beam", laserEngraverPos, 25);
-        scene.idle(5);
+        customShowTextAbove(scene, util, "When powered, the machine creates a powerful laser beam", laserEngraverPos, 40);
+        scene.idle(35);
 
         // put the item on the depot
         scene.world().modifyBlockEntity(DepotPos, DepotBlockEntity.class, depot->{depot.setHeldItem(item);});
