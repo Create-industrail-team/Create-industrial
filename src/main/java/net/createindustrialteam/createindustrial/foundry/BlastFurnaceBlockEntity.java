@@ -2,6 +2,7 @@ package net.createindustrialteam.createindustrial.foundry;
 
 import net.createindustrialteam.createindustrial.blocks.BlastFurnaceHatchBlock;
 import net.createindustrialteam.createindustrial.CIBlocks;
+import net.createindustrialteam.createindustrial.CIBlockEntities;
 import net.createindustrialteam.createindustrial.blocks.FurnaceScale;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import net.neoforged.neoforge.fluids.FluidStack;

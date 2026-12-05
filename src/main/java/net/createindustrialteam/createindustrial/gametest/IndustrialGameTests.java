@@ -3,6 +3,8 @@ package net.createindustrialteam.createindustrial.gametest;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
+import net.createindustrialteam.createindustrial.CIBlocks;
+import net.createindustrialteam.createindustrial.CIItems;
 import net.createindustrialteam.createindustrial.blocks.*;
 import net.createindustrialteam.createindustrial.foundry.*;
 import net.createindustrialteam.createindustrial.items.*;
