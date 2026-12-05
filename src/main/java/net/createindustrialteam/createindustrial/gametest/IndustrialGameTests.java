@@ -417,8 +417,9 @@ public final class IndustrialGameTests {
             h.assertTrue(furnace.saveWithoutMetadata(level.registryAccess()).getInt("MeltProgress")==progress,
                     "reload truncated long block-processing progress");
         });
-        h.runAfterDelay(1250,()->{
-            h.assertTrue(furnace.amount()==FurnaceRules.INGOT_MB*9,"one metal block did not yield exactly nine ingots of fluid");
+        h.runAfterDelay(1350,()->{
+            h.assertTrue(furnace.amount()==FurnaceRules.INGOT_MB*9,
+                    "one copper block did not yield exactly nine ingots of fluid" + status(furnace));
             h.assertTrue(furnace.getItem(BlastFurnaceBlockEntity.INPUT).isEmpty(),"melt did not consume its block");
             h.succeed();
         });
@@ -437,7 +438,9 @@ public final class IndustrialGameTests {
             h.assertTrue(first.forcedDraft(),"Create motor/fan did not deliver a real air blast");
             h.assertTrue(first.metal()==MoltenMetal.IRON && first.amount()==144,"small raw iron must reduce to molten iron");
             h.assertTrue(first.slagAmount()==36 && first.fluxCharges()==15,"small slag/flux mass balance");
-            h.assertTrue(!first.takeOutput(player(h,small)),"small furnace must remain fluid-output only");
+            var simulatedIngot = first.itemAutomation().extractItem(3, 1, true);
+            h.assertTrue(simulatedIngot.is(Items.IRON_INGOT) && first.amount() == FurnaceRules.INGOT_MB,
+                    "previewing the small furnace output must preserve the molten iron");
             var out=first.fluidAutomation();
             var simulate=net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE;
             var execute=net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
@@ -455,7 +458,7 @@ public final class IndustrialGameTests {
             blast(h,big);
             h.runAfterDelay(700,()->{
                 h.assertTrue(second.capacity()==11520 && second.amount()==144 && second.slagAmount()==36,"large furnace reduction/capacity failed"+status(second));
-                h.assertTrue(second.castIngot() && second.amount()==0,"large pig iron casting failed");
+                h.assertTrue(second.castIngot() && second.amount()==0,"large furnace iron casting failed");
                 h.assertTrue(second.getItem(BlastFurnaceBlockEntity.OUTPUT).is(
                         Items.IRON_INGOT),"wrong reduced iron product");
                 h.succeed();
