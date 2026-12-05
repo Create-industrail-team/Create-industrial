@@ -5,7 +5,12 @@ import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlockEntity;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverRenderer;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverVisual;
+import net.createindustrialteam.createindustrial.foundry.BlastFurnaceBlockEntity;
+import net.createindustrialteam.createindustrial.foundry.FurnaceConnections;
 import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -26,6 +31,27 @@ public class CIBlockEntities {
             .register();
 
 
-    public static void register(IEventBus modEventBus){
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlastFurnaceBlockEntity>> BLAST_FURNACE =
+            BLOCK_ENTITY_TYPES.register("blast_furnace", () -> BlockEntityType.Builder.of(
+                    BlastFurnaceBlockEntity::new, CIBlocks.BLAST_FURNACE_HATCH.get()).build(null));
+
+    public static void register(IEventBus modEventBus) {
+        BLOCK_ENTITY_TYPES.register(modEventBus);
+        modEventBus.addListener(CIBlockEntities::registerFurnaceCapabilities);
+    }
+
+    private static void registerFurnaceCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLAST_FURNACE.get(),
+                (furnace, side) -> furnace.automationAvailable() ? furnace.itemAutomation() : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BLAST_FURNACE.get(),
+                (furnace, side) -> furnace.automationAvailable() ? furnace.fluidAutomation() : null);
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> {
+            BlastFurnaceBlockEntity furnace = FurnaceConnections.resolve(level, pos);
+            return furnace == null ? null : furnace.itemAutomation();
+        }, CIBlocks.REFRACTORY_BRICKS.get());
+        event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> {
+            BlastFurnaceBlockEntity furnace = FurnaceConnections.resolve(level, pos);
+            return furnace == null ? null : furnace.fluidAutomation();
+        }, CIBlocks.REFRACTORY_BRICKS.get());
     }
 }

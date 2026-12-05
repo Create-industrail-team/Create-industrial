@@ -5,7 +5,10 @@ import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import net.createindustrialteam.createindustrial.blockstates.BlastFurnaceHatch;
+import net.createindustrialteam.createindustrial.blocks.BlastFurnaceHatchBlock;
+import net.createindustrialteam.createindustrial.blocks.IndustrialPortBlock;
+import net.createindustrialteam.createindustrial.blocks.MoltenSurfaceBlock;
+import net.createindustrialteam.createindustrial.blocks.RefractoryBricksBlock;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlock;
 import net.createindustrialteam.createindustrial.blockstates.ReactorFuelRodFrameBlock;
 import net.minecraft.tags.BlockTags;
@@ -39,14 +42,26 @@ public class CIBlocks {
 
     );
 
-    public static final DeferredBlock<BlastFurnaceHatch> BLAST_FURNACE_HATCH = BLOCKS.registerBlock(
+    public static final DeferredBlock<BlastFurnaceHatchBlock> BLAST_FURNACE_HATCH = BLOCKS.registerBlock(
             "blast_furnace_hatch",
-            BlastFurnaceHatch::new,
+            BlastFurnaceHatchBlock::new,
             BlockBehaviour.Properties.of()
                     .sound(SoundType.DEEPSLATE_BRICKS)
                     .strength(0.3f,6f)
                     .requiresCorrectToolForDrops()
+                    .lightLevel(state -> state.getValue(BlastFurnaceHatchBlock.LIT) ? 9 : 0)
     );
+    public static final DeferredBlock<MoltenSurfaceBlock> MOLTEN_SURFACE = BLOCKS.registerBlock(
+            "molten_surface", MoltenSurfaceBlock::new,
+            BlockBehaviour.Properties.of().noCollission().noOcclusion().noLootTable()
+                    .lightLevel(state -> 10).strength(0.2f).replaceable());
+
+    // Retained for V18 saves. The furnace converts these to refractory bricks.
+    public static final DeferredBlock<IndustrialPortBlock> INDUSTRIAL_PORT = BLOCKS.registerBlock(
+            "industrial_port", IndustrialPortBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.DEEPSLATE_BRICKS)
+                    .strength(0.3f, 6f).requiresCorrectToolForDrops().noLootTable());
+
     //basic blocks
 
     public static final DeferredBlock<Block> REINFORCED_CONCRETE = BLOCKS.registerSimpleBlock(
@@ -126,8 +141,8 @@ public class CIBlocks {
 
     );
 
-    public static final DeferredBlock<Block> REFRACTORY_BRICKS = BLOCKS.registerSimpleBlock(
-            "refractory_bricks",
+    public static final DeferredBlock<RefractoryBricksBlock> REFRACTORY_BRICKS = BLOCKS.registerBlock(
+            "refractory_bricks", RefractoryBricksBlock::new,
             BlockBehaviour.Properties.of()
                     .sound(SoundType.DEEPSLATE_BRICKS)
                     .strength(0.3f,6f)

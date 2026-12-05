@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "level=1,metal=iron,slag=false": {
+      "model": "createindustrial:block/molten_surface_iron_1"
+    },
+    "level=1,metal=iron,slag=true": {
+      "model": "createindustrial:block/molten_surface_iron_1_slag"
+    },
+    "level=2,metal=iron,slag=false": {
+      "model": "createindustrial:block/molten_surface_iron_2"
+    },
+    "level=2,metal=iron,slag=true": {
+      "model": "createindustrial:block/molten_surface_iron_2_slag"
+    },
+    "level=3,metal=iron,slag=false": {
+      "model": "createindustrial:block/molten_surface_iron_3"
+    },
+    "level=3,metal=iron,slag=true": {
+      "model": "createindustrial:block/molten_surface_iron_3_slag"
+    },
+    "level=4,metal=iron,slag=false": {
+      "model": "createindustrial:block/molten_surface_iron_4"
+    },
+    "level=4,metal=iron,slag=true": {
+      "model": "createindustrial:block/molten_surface_iron_4_slag"
+    },
+    "level=1,metal=copper,slag=false": {
+      "model": "createindustrial:block/molten_surface_copper_1"
+    },
+    "level=1,metal=copper,slag=true": {
+      "model": "createindustrial:block/molten_surface_copper_1_slag"
+    },
+    "level=2,metal=copper,slag=false": {
+      "model": "createindustrial:block/molten_surface_copper_2"
+    },
+    "level=2,metal=copper,slag=true": {
+      "model": "createindustrial:block/molten_surface_copper_2_slag"
+    },
+    "level=3,metal=copper,slag=false": {
+      "model": "createindustrial:block/molten_surface_copper_3"
+    },
+    "level=3,metal=copper,slag=true": {
+      "model": "createindustrial:block/molten_surface_copper_3_slag"
+    },
+    "level=4,metal=copper,slag=false": {
+      "model": "createindustrial:block/molten_surface_copper_4"
+    },
+    "level=4,metal=copper,slag=true": {
+      "model": "createindustrial:block/molten_surface_copper_4_slag"
+    },
+    "level=1,metal=gold,slag=false": {
+      "model": "createindustrial:block/molten_surface_gold_1"
+    },
+    "level=1,metal=gold,slag=true": {
+      "model": "createindustrial:block/molten_surface_gold_1_slag"
+    },
+    "level=2,metal=gold,slag=false": {
+      "model": "createindustrial:block/molten_surface_gold_2"
+    },
+    "level=2,metal=gold,slag=true": {
+      "model": "createindustrial:block/molten_surface_gold_2_slag"
+    },
+    "level=3,metal=gold,slag=false": {
+      "model": "createindustrial:block/molten_surface_gold_3"
+    },
+    "level=3,metal=gold,slag=true": {
+      "model": "createindustrial:block/molten_surface_gold_3_slag"
+    },
+    "level=4,metal=gold,slag=false": {
+      "model": "createindustrial:block/molten_surface_gold_4"
+    },
+    "level=4,metal=gold,slag=true": {
+      "model": "createindustrial:block/molten_surface_gold_4_slag"
+    },
+    "level=1,metal=zinc,slag=false": {
+      "model": "createindustrial:block/molten_surface_zinc_1"
+    },
+    "level=1,metal=zinc,slag=true": {
+      "model": "createindustrial:block/molten_surface_zinc_1_slag"
+    },
+    "level=2,metal=zinc,slag=false": {
+      "model": "createindustrial:block/molten_surface_zinc_2"
+    },
+    "level=2,metal=zinc,slag=true": {
+      "model": "createindustrial:block/molten_surface_zinc_2_slag"
+    },
+    "level=3,metal=zinc,slag=false": {
+      "model": "createindustrial:block/molten_surface_zinc_3"
+    },
+    "level=3,metal=zinc,slag=true": {
+      "model": "createindustrial:block/molten_surface_zinc_3_slag"
+    },
+    "level=4,metal=zinc,slag=false": {
+      "model": "createindustrial:block/molten_surface_zinc_4"
+    },
+    "level=4,metal=zinc,slag=true": {
+      "model": "createindustrial:block/molten_surface_zinc_4_slag"
+    },
+    "level=1,metal=steel,slag=false": {
+      "model": "createindustrial:block/molten_surface_steel_1"
+    },
+    "level=1,metal=steel,slag=true": {
+      "model": "createindustrial:block/molten_surface_steel_1_slag"
+    },
+    "level=2,metal=steel,slag=false": {
+      "model": "createindustrial:block/molten_surface_steel_2"
+    },
+    "level=2,metal=steel,slag=true": {
+      "model": "createindustrial:block/molten_surface_steel_2_slag"
+    },
+    "level=3,metal=steel,slag=false": {
+      "model": "createindustrial:block/molten_surface_steel_3"
+    },
+    "level=3,metal=steel,slag=true": {
+      "model": "createindustrial:block/molten_surface_steel_3_slag"
+    },
+    "level=4,metal=steel,slag=false": {
+      "model": "createindustrial:block/molten_surface_steel_4"
+    },
+    "level=4,metal=steel,slag=true": {
+      "model": "createindustrial:block/molten_surface_steel_4_slag"
+    }
+  }
+}

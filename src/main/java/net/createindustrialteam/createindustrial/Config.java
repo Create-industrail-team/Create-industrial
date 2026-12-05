@@ -28,6 +28,18 @@ public class Config {
             .comment("A list of items to log on common setup.")
             .defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), () -> "", Config::validateItemName);
 
+    public static final ModConfigSpec.IntValue MAX_WELD_SPAN = BUILDER
+            .comment("Maximum blocks allowed along any one axis of a weld selection.")
+            .defineInRange("welder.maxAxisSpan", 16, 2, 32);
+
+    public static final ModConfigSpec.IntValue MAX_WELD_REACH = BUILDER
+            .comment("Maximum distance between the two corners of a weld selection, in blocks.")
+            .defineInRange("welder.maxCornerDistance", 24, 2, 32);
+
+    public static final ModConfigSpec.IntValue BLAST_SMOKE = BUILDER
+            .comment("Particles per smoke burst for an active blast furnace. 0 disables the main plume.")
+            .defineInRange("foundry.smokeParticles", 8, 0, 24);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

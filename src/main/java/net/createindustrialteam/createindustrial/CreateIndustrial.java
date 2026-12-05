@@ -3,6 +3,8 @@ package net.createindustrialteam.createindustrial;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.createindustrialteam.createindustrial.data.CIDatagen;
+import net.createindustrialteam.createindustrial.foundry.ModMoltenFluids;
+import net.createindustrialteam.createindustrial.network.IndustrialNetwork;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -31,6 +33,8 @@ public class CreateIndustrial {
         CIItems.register(eventBus);
         CIBlockEntities.register(eventBus);
         CIRecipeTypes.register(eventBus);
+        ModMoltenFluids.register(eventBus);
+        eventBus.addListener(IndustrialNetwork::register);
 
         eventBus.addListener(this::commonSetup);
         eventBus.addListener(this::addCreative);
