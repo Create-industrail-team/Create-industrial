@@ -1,6 +1,8 @@
 package net.createindustrialteam.createindustrial.blocks.laser_engraver;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.simibubi.create.content.kinetics.base.ShaftVisual;
 import dev.engine_room.flywheel.api.instance.Instance;
 import dev.engine_room.flywheel.api.visual.DynamicVisual;
@@ -11,75 +13,47 @@ import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.visual.SimpleDynamicVisual;
 import net.createindustrialteam.createindustrial.CIPartialModels;
 import net.createmod.catnip.math.AngleHelper;
+import net.createmod.catnip.render.CachedBuffers;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Blocks;
 import org.joml.Quaternionf;
 
-import java.util.function.Consumer;
+// DISCLAIMER
+// The code here is modified version of "Create: new age" by Antacrtic Garden Studios
+// licesned under BSD-3-Clause license
 
-public class LaserEngraverVisual extends ShaftVisual<LaserEngraverBlockEntity> implements SimpleDynamicVisual {
 
-    // Issue: The laser model is *slightly* off centre, not important fix
-    private final TransformedInstance engraverLaser;
-
-    public LaserEngraverVisual(VisualizationContext context, LaserEngraverBlockEntity blockEntity, float partialTick) {
-        super(context, blockEntity, partialTick);
-
-        engraverLaser = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(CIPartialModels.LASER_ENGRAVER_LASER))
-                .createInstance();
-
-        transformModels(partialTick);
+public class LaserEngraverVisual extends ShaftRenderer<LaserEngraverBlockEntity> {
+    public LaserEngraverVisual(BlockEntityRendererProvider.Context context) {
+        super(context);
     }
+
 
     @Override
-    public void beginFrame(DynamicVisual.Context ctx) {
-        transformModels(ctx.partialTick());
-    }
+    protected void renderSafe(LaserEngraverBlockEntity blockEntity, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay) {
+        EngravingBehaviour behaviour = blockEntity.getEngravingBehaviour();
+        if ( behaviour.running && blockEntity.getLevel() != null) {
 
-    private void transformModels(float pt) {
-        float renderedLaserScale = getRenderedLaserScale(pt);
-        float renderedLaserWidth = getRenderedLaserWidth(pt);
+            var consumer = buffer.getBuffer(RenderType.lightning());
+            var scale = behaviour.getRenderedLaserWidth(partialTicks);
 
-        if (isRenderedLaserVisible()) {
-            engraverLaser.setIdentityTransform()
-                    .translate(getVisualPosition())
-                    .translate(1/2f, 0.125f, 1/2f)
-                    .scale(renderedLaserWidth, renderedLaserScale, renderedLaserWidth)
-                    .setChanged();
-            engraverLaser.setVisible(true);
-        } else {
-            engraverLaser.setVisible(false);
+            float scalar = (1 - scale * 0.05f) * 0.5f;
+            var buf = CachedBuffers.block(Blocks.WHITE_CONCRETE.defaultBlockState());
+
+            buf.color(100, 25, 25, 220)
+                    .translate(scalar, -1.15, scalar)
+                    .scale(scale * 0.05f, 1.4f, scale * 0.05f)
+                    .renderInto(poseStack, consumer);
+
         }
+
+        super.renderSafe(blockEntity, partialTicks, poseStack, buffer, light, overlay);
     }
 
-    private float getRenderedLaserScale(float pt) {
-        EngravingBehaviour engravingBehaviour = blockEntity.getEngravingBehaviour();
-        return engravingBehaviour.mode.laserOffset;
-    }
 
-    private float getRenderedLaserWidth(float pt) {
-        EngravingBehaviour engravingBehaviour = blockEntity.getEngravingBehaviour();
-        return engravingBehaviour.getRenderedLaserWidth(pt);
-    }
-
-    private boolean isRenderedLaserVisible() {
-        EngravingBehaviour engravingBehaviour = blockEntity.getEngravingBehaviour();
-        return engravingBehaviour.isVisible();
-    }
-
-    @Override
-    public void updateLight(float partialTick) {
-        super.updateLight(partialTick);
-        relight(engraverLaser);
-    }
-
-    @Override
-    protected void _delete() {
-        super._delete();
-        engraverLaser.delete();
-    }
-
-    @Override
-    public void collectCrumblingInstances(Consumer<Instance> consumer) {
-        super.collectCrumblingInstances(consumer);
-        consumer.accept(engraverLaser);
-    }
 }
+

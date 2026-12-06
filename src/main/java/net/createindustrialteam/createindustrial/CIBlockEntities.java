@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial;
 
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlockEntity;
@@ -25,9 +26,9 @@ public class CIBlockEntities {
 
     public static final BlockEntityEntry<LaserEngraverBlockEntity> LASER_ENGRAVER_BLOCK = REGISTRATE
             .blockEntity("laser_engraver", LaserEngraverBlockEntity::new)
-            .visual(() -> LaserEngraverVisual::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, true)
             .validBlocks(CIBlocks.LASER_ENGRAVER)
-            .renderer(() -> LaserEngraverRenderer::new)
+            .renderer(() -> LaserEngraverVisual::new)
             .register();
 
 

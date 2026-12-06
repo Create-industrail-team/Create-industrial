@@ -36,6 +36,8 @@ public class LaserEngraverRenderer extends KineticBlockEntityRenderer<LaserEngra
     @Override
     protected void renderSafe(LaserEngraverBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         // Do the rendering here.
+
+
         //super.renderSafe(blockEntity, partialTick, stack, bufferSource, packedLight, packedOverlay);
 
         /*VertexConsumer consumer = bufferSource.getBuffer(RenderType.LIGHTNING);

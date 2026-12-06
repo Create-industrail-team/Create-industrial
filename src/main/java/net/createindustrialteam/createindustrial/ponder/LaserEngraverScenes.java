@@ -2,16 +2,12 @@ package net.createindustrialteam.createindustrial.ponder;
 
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import net.createindustrialteam.createindustrial.CIItems;
-import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createindustrialteam.createindustrial.ponder.util.PonderScene;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 public class LaserEngraverScenes extends PonderScene {
     public static void customShowTextAbove(
@@ -39,8 +35,6 @@ public class LaserEngraverScenes extends PonderScene {
 
 
         // showing laser engraver and depot
-
-
         var ShaftAreaSel = util.select().fromTo(util.grid().at(2, 1, 4), util.grid().at(2, 3, 3));
         var laserEngraverSel = util.select().position(laserEngraverPos);
         var DepotSel = util.select().position(DepotPos);
