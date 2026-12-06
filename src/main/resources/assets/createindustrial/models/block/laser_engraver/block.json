@@ -84,5 +84,14 @@
 				"down": {"uv": [11.5, 1, 12.25, 1.75], "texture": "#0"}
 			}
 		}
+	],
+	"groups": [
+		{
+			"name": "group",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5]
+		}
 	]
 }
