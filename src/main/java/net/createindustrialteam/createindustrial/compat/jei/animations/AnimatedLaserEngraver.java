@@ -9,7 +9,9 @@ import net.createindustrialteam.createindustrial.CIPartialModels;
 import net.createindustrialteam.createindustrial.ponder.gui.GuiBlockPartialRenderBuilder;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 
 public class AnimatedLaserEngraver extends AnimatedKinetics {
 
@@ -33,7 +35,8 @@ public class AnimatedLaserEngraver extends AnimatedKinetics {
                 .render(graphics);
 
         blockElement(CIPartialModels.LASER_ENGRAVER_LASER)
-                .atLocal(1/2f / laserWidth, -0.125f, 1/2f / laserWidth)
+
+                .atLocal(1/2f / laserWidth, 0.8f, 1/2f / laserWidth)
                 .scale(scale * laserWidth, scale, scale * laserWidth)
                 .render(graphics);
 
@@ -44,6 +47,19 @@ public class AnimatedLaserEngraver extends AnimatedKinetics {
         float cycle = (AnimationTickHolder.getRenderTime() - offset) * 2;
 
         return (float)Math.sin(cycle / 10f) * 0.25f + 1.25f;
+    }
+
+    float laserTransition = 0f;
+
+    public float getRenderedLaserWidth(float partialTicks) {
+        float cycle = (AnimationTickHolder.getRenderTime() - offset) * 2;
+        if(Mth.sin(cycle / 10f) < 0) {
+            laserTransition = Mth.lerp(0.1f, laserTransition, 1.0f);
+        }else{
+            laserTransition = Mth.lerp(0.1f, laserTransition, 0.0f);
+        }
+
+        return ((float)Math.sin(cycle / 10f) * 0.25f + 0.75f) * laserTransition;
     }
 
     @Override

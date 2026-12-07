@@ -31,18 +31,6 @@ public class CIBlocks {
 
 
     //Custom renders/horisontal blocks
-    public static final DeferredBlock<ReactorFuelRodFrameBlock> REACTOR_FUEL_ROD_FRAME = BLOCKS.registerBlock(
-            "reactor_fuel_rod_frame",
-            ReactorFuelRodFrameBlock::new,
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.COPPER_GRATE)
-                    .strength(0.2f,0.5f)
-                    .requiresCorrectToolForDrops()
-                    .noOcclusion()
-
-
-    );
-
     public static final DeferredBlock<BlastFurnaceHatchBlock> BLAST_FURNACE_HATCH = BLOCKS.registerBlock(
             "blast_furnace_hatch",
             BlastFurnaceHatchBlock::new,
@@ -83,15 +71,6 @@ public class CIBlocks {
 
     );
 
-    public static final DeferredBlock<Block> KIRK_BLOCK = BLOCKS.registerSimpleBlock(
-            "kirk_block",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.5f,1f)
-                    .requiresCorrectToolForDrops()
-    );
-
-
 
     public static final DeferredBlock<Block> PLASTERED_REINFORCED_CONCRETE = BLOCKS.registerSimpleBlock(
             "plastered_reinforced_concrete",
@@ -99,37 +78,6 @@ public class CIBlocks {
                     .sound(SoundType.STONE)
                     .strength(0.9f,8f)
                     .requiresCorrectToolForDrops()
-
-    );
-
-    public static final DeferredBlock<Block> BLOCK_OF_URANIUM = BLOCKS.registerSimpleBlock(
-            "block_of_uranium",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.3f,6f)
-                    .requiresCorrectToolForDrops()
-                    .lightLevel(State -> 7)
-
-    );
-
-    public static final DeferredBlock<Block> BLOCK_OF_PLUTONIUM = BLOCKS.registerSimpleBlock(
-            "block_of_plutonium",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.3f,6f)
-                    .requiresCorrectToolForDrops()
-                    .lightLevel(State -> 7)
-
-    );
-
-    public static final DeferredBlock<Block> BLOCK_OF_CALIFORNIUM = BLOCKS.registerSimpleBlock(
-            "block_of_californium",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.3f,6f)
-                    .requiresCorrectToolForDrops()
-                    .lightLevel(State -> 7)
-
 
     );
 
@@ -213,8 +161,7 @@ public class CIBlocks {
     public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
             REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
                     .initialProperties(SharedProperties::stone)
-                    .properties(p -> p
-                            .noOcclusion())
+                    .properties(BlockBehaviour.Properties::noOcclusion)
                     .transform(axeOrPickaxe())
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item(AssemblyOperatorBlockItem::new)

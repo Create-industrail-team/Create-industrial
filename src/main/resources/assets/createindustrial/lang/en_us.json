@@ -1,12 +1,9 @@
 {
-  "creativetab.createindustrial.create_industrial": "Create Industrial",
+  "creativeTab.createindustrial.create_industrial": "Create Industrial",
   "block.createindustrial.block_of_aluminium": "Block Of Aluminium",
   "block.createindustrial.reinforced_concrete": "Reinforced Concrete",
   "block.createindustrial.plastered_reinforced_concrete": "Plastered Reinforced Concrete",
   "block.createindustrial.condensing_mesh": "Condensing Mesh",
-  "block.createindustrial.block_of_uranium": "Block Of Uranium",
-  "block.createindustrial.block_of_plutonium": "Block Of Plutonium",
-  "block.createindustrial.block_of_californium": "Block Of Californium",
   "block.createindustrial.block_of_steel": "Block Of Steel",
   "block.createindustrial.reactor_fuel_rod_frame": "Reactor Fuel Rod Frame",
   "block.createindustrial.laser_engraver": "Laser Engraver",
@@ -26,13 +23,23 @@
   "item.createindustrial.steel_plate": "Steel Plate",
   "item.createindustrial.silicon_chip": "Silicon Chip",
   "item.createindustrial.fireclay": "Fireclay",
-  "item.createindustrial.laser_engraver": "Laser Engraver",
-  "block.createindustrial.kirk_block": "Kirk Block",
+
+
+
   "createindustrial.ponder.welder_intro.header": "Welding machinery",
   "createindustrial.ponder.welder_intro.text_1": "Multiblocks dont assemble on their own",
   "createindustrial.ponder.welder_intro.text_2": "Instead, they require welding by using an industrial welder",
+
+
+  "createindustrial.ponder.laser_engraver_intro.header": "Engraving with lasers",
+  "createindustrial.ponder.laser_engraver_intro.text_1": "The Mechanical laser can be carve out microscopic shapes",
+  "createindustrial.ponder.laser_engraver_intro.text_2": "When powered, the machine creates a powerful laser beam",
+  "createindustrial.ponder.laser_engraver_intro.text_3": "Verity",
+
+
   "createindustrial.recipe.engraving": "Laser Engraving",
   "block.createindustrial.reinforced_concrete_slab": "Reinforced Concrete Slab",
   "block.createindustrial.reinforced_concrete_wall": "Reinforced Concrete Wall",
   "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs"
+
 }
