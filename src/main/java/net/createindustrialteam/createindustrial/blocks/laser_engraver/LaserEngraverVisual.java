@@ -14,6 +14,7 @@ import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.visual.SimpleDynamicVisual;
 import net.createindustrialteam.createindustrial.CIPartialModels;
+import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.render.CachedBuffers;
@@ -51,10 +52,13 @@ public class LaserEngraverVisual extends ShaftRenderer<LaserEngraverBlockEntity>
                               MultiBufferSource buffer, int light, int overlay) {
         EngravingBehaviour behaviour = blockEntity.getEngravingBehaviour();
 
-        if (behaviour.running && blockEntity.getLevel() != null) {
-            float s = behaviour.getRenderedLaserWidth(partialTicks);
-            float w = s / 0.5f;
-            float length = 1.3f;
+        float s = behaviour.getRenderedLaserWidth(partialTicks);
+        float w = s;
+        float length = 1.3f;
+
+        // i made a lil time buffer idk how its lowk called im proud of ts kinda
+
+        if (behaviour.isVisible() && blockEntity.getLevel() != null) {
 
             CachedBuffers.partial(CIPartialModels.LASER_ENGRAVER_LASER, blockEntity.getBlockState())
                     .light(LightTexture.FULL_BRIGHT)
@@ -63,6 +67,7 @@ public class LaserEngraverVisual extends ShaftRenderer<LaserEngraverBlockEntity>
                     .translate(-PIVOT_X, -PIVOT_Y, -PIVOT_Z)
                     .renderInto(poseStack, buffer.getBuffer(RenderType.solid()));
         }
+
 
         super.renderSafe(blockEntity, partialTicks, poseStack, buffer, light, overlay);
     }

@@ -15,7 +15,7 @@ import java.util.List;
 
 public class EngravingCategory extends CreateRecipeCategory<EngravingRecipe> {
 
-    private AnimatedLaserEngraver laserEngraver = new AnimatedLaserEngraver();
+    final private AnimatedLaserEngraver laserEngraver = new AnimatedLaserEngraver();
 
     public EngravingCategory(Info<EngravingRecipe> info) {
         super(info);

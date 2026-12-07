@@ -2,6 +2,8 @@ package net.createindustrialteam.createindustrial.ponder;
 
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import net.createindustrialteam.createindustrial.CIItems;
+import net.createindustrialteam.createindustrial.blocks.laser_engraver.EngravingBehaviour;
+import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlockEntity;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createindustrialteam.createindustrial.ponder.util.PonderScene;
@@ -57,6 +59,8 @@ public class LaserEngraverScenes extends PonderScene {
 
         // put the item on the depot
         scene.world().modifyBlockEntity(DepotPos, DepotBlockEntity.class, depot->{depot.setHeldItem(item);});
+        scene.idle(1);
+        scene.world().modifyBlockEntity(laserEngraverPos, LaserEngraverBlockEntity.class, blockent->{blockent.getEngravingBehaviour().start(EngravingBehaviour.Mode.BELT);});
         scene.idle(40);
 
 

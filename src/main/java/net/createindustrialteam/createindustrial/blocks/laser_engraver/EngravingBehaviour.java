@@ -94,9 +94,9 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
             laserWidth += partialTicks;
 
         if (running) {
-            laserTransition = laserTransition < 1 ? laserTransition + partialTicks / 3 : 1;
+            laserTransition = Mth.lerp(0.1f,laserTransition,1.0f);;
         } else {
-            laserTransition = laserTransition > 0 ? laserTransition - partialTicks / 3 : 0;
+            laserTransition = Mth.lerp(0.1f,laserTransition,0.0f);;
         }
 
         return ((float)Math.sin(laserWidth / 10f) * 0.25f + 0.75f) * laserTransition;
