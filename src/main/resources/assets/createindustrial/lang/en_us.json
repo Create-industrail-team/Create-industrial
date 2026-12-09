@@ -1,15 +1,16 @@
 {
   "creativeTab.createindustrial.create_industrial": "Create Industrial",
+
   "block.createindustrial.block_of_aluminium": "Block Of Aluminium",
   "block.createindustrial.reinforced_concrete": "Reinforced Concrete",
   "block.createindustrial.plastered_reinforced_concrete": "Plastered Reinforced Concrete",
-  "block.createindustrial.condensing_mesh": "Condensing Mesh",
   "block.createindustrial.block_of_steel": "Block Of Steel",
-  "block.createindustrial.reactor_fuel_rod_frame": "Reactor Fuel Rod Frame",
   "block.createindustrial.laser_engraver": "Laser Engraver",
-  "item.createindustrial.firebrick": "Firebrick",
   "block.createindustrial.refractory_bricks": "Refractory Bricks",
   "block.createindustrial.bauxite_ore": "Bauxite Ore",
+  "block.createindustrial.blast_furnace_hatch": "Blast Furnace Hatch",
+
+  "item.createindustrial.firebrick": "Firebrick",
   "item.createindustrial.bauxite_powder": "Bauxite Powder",
   "item.createindustrial.steel_ingot": "Steel Ingot",
   "item.createindustrial.quartzite_dust": "Quartzite Dust",
@@ -19,7 +20,6 @@
   "item.createindustrial.welder": "Welder",
   "item.createindustrial.silicon_wafer": "Silicon Wafer",
   "item.createindustrial.printed_silicon_wafer": "Printed Silicon Wafer",
-  "item.createindustrial.plutonium_ingot": "Plutonium Ingot",
   "item.createindustrial.steel_plate": "Steel Plate",
   "item.createindustrial.silicon_chip": "Silicon Chip",
   "item.createindustrial.fireclay": "Fireclay",
@@ -29,6 +29,7 @@
   "createindustrial.ponder.welder_intro.header": "Welding machinery",
   "createindustrial.ponder.welder_intro.text_1": "Multiblocks dont assemble on their own",
   "createindustrial.ponder.welder_intro.text_2": "Instead, they require welding by using an industrial welder",
+  "createindustrial.ponder.welder_intro.text_3": "Verity",
 
 
   "createindustrial.ponder.laser_engraver_intro.header": "Engraving with lasers",

@@ -10,6 +10,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
+//!NOTICE!
+// the items in creative menu appear in order they're registered in,
+// so if steel is registered first it will show up first in the creative tab
+
 public class CIItems {
     public static final CreateRegistrate REGISTRATE = CreateIndustrial.registrate();
 
@@ -29,8 +33,15 @@ public class CIItems {
     public static final DeferredItem<BlockItem> PLASTERED_REINFORCED_CONCRETE =
             ITEMS.registerSimpleBlockItem("plastered_reinforced_concrete", CIBlocks.PLASTERED_REINFORCED_CONCRETE);
 
-    public static final DeferredItem<BlockItem> CONDENSING_MESH =
-            ITEMS.registerSimpleBlockItem("condensing_mesh", CIBlocks.CONDENSING_MESH);
+    public static final DeferredItem<BlockItem> REINFORCED_CONCRETE_SLAB =
+            ITEMS.registerSimpleBlockItem("reinforced_concrete_slab", CIBlocks.REINFORCED_CONCRETE_SLAB );
+
+    public static final DeferredItem<BlockItem> REINFORCED_CONCRETE_WALL =
+            ITEMS.registerSimpleBlockItem("reinforced_concrete_wall", CIBlocks.REINFORCED_CONCRETE_WALL );
+
+    public static final DeferredItem<BlockItem> REINFORCED_CONCRETE_STAIRS =
+            ITEMS.registerSimpleBlockItem("reinforced_concrete_stairs", CIBlocks.REINFORCED_CONCRETE_STAIRS );
+
 
     public static final DeferredItem<BlockItem> BLOCK_OF_STEEL =
             ITEMS.registerSimpleBlockItem("block_of_steel", CIBlocks.BLOCK_OF_STEEL);
@@ -48,11 +59,14 @@ public class CIItems {
     public static final DeferredItem<Item> FIREBRICK =
         ITEMS.registerSimpleItem("firebrick");
 
-    public static final DeferredItem<Item> BAUXITE_POWDER =
-        ITEMS.registerSimpleItem("bauxite_powder");
+    public static final DeferredItem<Item> FIRECLAY =
+            ITEMS.registerSimpleItem("fireclay");
 
     public static final DeferredItem<Item> STEEL_INGOT =
         ITEMS.registerSimpleItem("steel_ingot");
+
+    public static final DeferredItem<Item> STEEL_PLATE =
+            ITEMS.registerSimpleItem("steel_plate");
 
     public static final DeferredItem<Item> QUARTZITE_DUST =
         ITEMS.registerSimpleItem("quartzite_dust");
@@ -63,41 +77,27 @@ public class CIItems {
     public static final DeferredItem<Item> PURE_SILICON_DUST =
         ITEMS.registerSimpleItem("pure_silicon_dust");
 
-    public static final DeferredItem<Item> ALUMINIUM_NUGGET =
-        ITEMS.registerSimpleItem("aluminium_nugget");
-
-    public static final DeferredItem<WelderItem> WELDER =
-            ITEMS.register("welder", () -> new WelderItem(new Item.Properties().durability(256)));
-
     public static final DeferredItem<Item> SILICON_WAFER =
-    ITEMS.registerSimpleItem("silicon_wafer");
+            ITEMS.registerSimpleItem("silicon_wafer");
 
     public static final DeferredItem<Item> PRINTED_SILICON_WAFER =
-    ITEMS.registerSimpleItem("printed_silicon_wafer");
-
-    public static final DeferredItem<Item> PLUTONIUM_INGOT =
-    ITEMS.registerSimpleItem("plutonium_ingot");
-
-    public static final DeferredItem<Item> STEEL_PLATE =
-    ITEMS.registerSimpleItem("steel_plate");
+            ITEMS.registerSimpleItem("printed_silicon_wafer");
 
     public static final DeferredItem<Item> SILICON_CHIP =
-    ITEMS.registerSimpleItem("silicon_chip");
+            ITEMS.registerSimpleItem("silicon_chip");
 
-    public static final DeferredItem<Item> FIRECLAY =
-    ITEMS.registerSimpleItem("fireclay");
+    public static final DeferredItem<Item> BAUXITE_POWDER =
+            ITEMS.registerSimpleItem("bauxite_powder");
+
+    public static final DeferredItem<Item> ALUMINIUM_NUGGET =
+        ITEMS.registerSimpleItem("aluminium_nugget");
 
     public static final DeferredItem<BlockItem> BLAST_FURNACE_HATCH =
             ITEMS.registerSimpleBlockItem(CIBlocks.BLAST_FURNACE_HATCH);
 
-    public static final DeferredItem<BlockItem> REINFORCED_CONCRETE_SLAB =
-        ITEMS.registerSimpleBlockItem("reinforced_concrete_slab", CIBlocks.REINFORCED_CONCRETE_SLAB );
+    public static final DeferredItem<WelderItem> WELDER =
+            ITEMS.register("welder", () -> new WelderItem(new Item.Properties().durability(256)));
 
-    public static final DeferredItem<BlockItem> REINFORCED_CONCRETE_WALL =
-        ITEMS.registerSimpleBlockItem("reinforced_concrete_wall", CIBlocks.REINFORCED_CONCRETE_WALL );
-
-    public static final DeferredItem<BlockItem> REINFORCED_CONCRETE_STAIRS =
-        ITEMS.registerSimpleBlockItem("reinforced_concrete_stairs", CIBlocks.REINFORCED_CONCRETE_STAIRS );
 
     //Marker
     public static void register(IEventBus modEventBus){

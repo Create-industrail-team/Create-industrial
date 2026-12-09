@@ -76,17 +76,8 @@ public class CIBlockDataGen extends BlockStateProvider {
         addSimpleBlock(CIBlocks.BLOCK_OF_ALUMINIUM.get(), "block_of_aluminium");
         addSimpleBlock(CIBlocks.BLOCK_OF_STEEL.get(), "block_of_steel");
         addSimpleBlock(CIBlocks.BAUXITE_ORE.get(), "bauxite_ore");
-        addSimpleBlock(CIBlocks.CONDENSING_MESH.get(), "condensing_mesh");
         addSimpleBlock(CIBlocks.REFRACTORY_BRICKS.get(), "refractory_bricks");
-        addSimpleBlock(CIBlocks.PLASTERED_REINFORCED_CONCRETE.get(), "plastereed_reinforced_concrete");
-
-        // Machine blocks (custom models)
-        //simpleBlockItem(
-        //        CIBlocks.LASER_ENGRAVER.get(),
-        //        models().getExistingFile(modLoc("block/laser_engraver"))
-        //);
-
-
+        addSimpleBlock(CIBlocks.PLASTERED_REINFORCED_CONCRETE.get(), "plastered_reinforced_concrete");
 
 
         // Custom sided

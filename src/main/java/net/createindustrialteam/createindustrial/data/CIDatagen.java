@@ -35,6 +35,11 @@ public class CIDatagen {
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
+        generator.addProvider(
+                event.includeClient(),
+                new CISoundProvider(output, existingFileHelper)
+        );
+
         if (event.includeServer()) {
             System.out.println("Create Industrial: Load Recipes");
 

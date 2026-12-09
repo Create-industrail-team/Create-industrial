@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import org.checkerframework.common.subtyping.qual.Bottom;
@@ -59,6 +60,8 @@ public class LaserEngraverVisual extends ShaftRenderer<LaserEngraverBlockEntity>
         // i made a lil time buffer idk how its lowk called im proud of ts kinda
 
         if (behaviour.isVisible() && blockEntity.getLevel() != null) {
+
+
 
             CachedBuffers.partial(CIPartialModels.LASER_ENGRAVER_LASER, blockEntity.getBlockState())
                     .light(LightTexture.FULL_BRIGHT)

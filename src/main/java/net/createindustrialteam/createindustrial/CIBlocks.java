@@ -101,17 +101,6 @@ public class CIBlocks {
 
 
 
-    public static final DeferredBlock<Block> CONDENSING_MESH = BLOCKS.registerSimpleBlock(
-            "condensing_mesh",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.COPPER_GRATE)
-                    .strength(0.2f,0.5f)
-                    .requiresCorrectToolForDrops()
-                    .noOcclusion()
-
-    );
-
-
 
  public static final DeferredBlock<Block> BAUXITE_ORE = BLOCKS.registerSimpleBlock(
         "bauxite_ore",

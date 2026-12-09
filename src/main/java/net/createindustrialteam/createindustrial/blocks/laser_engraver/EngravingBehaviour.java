@@ -8,10 +8,14 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CICreativeModeTabs;
+import net.createindustrialteam.createindustrial.CISoundsClass;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -155,12 +159,21 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
             return;
         }
 
+
+
+
         if (level.isClientSide && runningTicks == -CYCLE) {
             prevRunningTicks = CYCLE;
             return;
         }
 
         if (runningTicks == CYCLE && specifics.getKineticSpeed() != 0) {
+            blockEntity.getLevel().playLocalSound(
+                    blockEntity.getBlockPos().getX()+0.5,
+                    blockEntity.getBlockPos().getY()-1.4,
+                    blockEntity.getBlockPos().getZ()+0.5,
+                    SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.1f, 2.0f, false );
+
             if (inWorld())
                 applyInWorld();
 
@@ -169,6 +182,7 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         }
 
         if (!level.isClientSide && runningTicks > CYCLE) {
+
             finished = true;
             running = false;
             specifics.onEngravingCompleted();
