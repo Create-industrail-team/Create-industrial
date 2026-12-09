@@ -28,6 +28,8 @@ import java.util.List;
 
 public class EngravingBehaviour extends BeltProcessingBehaviour {
 
+    public static final int minSpeed = 32;
+
     public static final int CYCLE = 240;
     public static final int ENTITY_SCAN = 10;
 
@@ -117,6 +119,13 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         runningTicks = 0;
         laserWidth = 0;
         blockEntity.sendData();
+
+        blockEntity.getLevel().playLocalSound(
+                blockEntity.getBlockPos().getX()+0.5,
+                blockEntity.getBlockPos().getY()-1.4,
+                blockEntity.getBlockPos().getZ()+0.5,
+                SoundEvents.ALLAY_THROW, SoundSource.BLOCKS, 0.5f, 2.0f, false );
+
     }
 
     public boolean inWorld() {

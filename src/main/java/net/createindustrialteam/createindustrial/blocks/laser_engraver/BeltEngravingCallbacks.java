@@ -24,7 +24,7 @@ public class BeltEngravingCallbacks {
 
     static ProcessingResult onItemReceived(TransportedItemStack transported,
                                                                    TransportedItemStackHandlerBehaviour hander, EngravingBehaviour behaviour) {
-        if (behaviour.specifics.getKineticSpeed() == 0)
+        if (behaviour.specifics.getKineticSpeed() < EngravingBehaviour.minSpeed)
             return PASS;
         if (behaviour.running)
             return HOLD;
@@ -37,7 +37,7 @@ public class BeltEngravingCallbacks {
 
     static ProcessingResult whenItemHeld(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler,
                                          EngravingBehaviour behaviour) {
-        if (behaviour.specifics.getKineticSpeed() == 0)
+        if (behaviour.specifics.getKineticSpeed() < EngravingBehaviour.minSpeed)
             return PASS;
         if (!behaviour.running)
             return PASS;
