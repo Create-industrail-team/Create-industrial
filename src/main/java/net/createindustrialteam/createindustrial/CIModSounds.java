@@ -18,8 +18,8 @@ public class CIModSounds {
             DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, CreateIndustrial.MODID);
 
 
-    public static final Supplier<SoundEvent> KIRK_SONG = registerSoundEvent("kirk");
-    public static final ResourceKey<JukeboxSong> KIRK_SONG_KEY =  createSong("kirk");
+    public static final Supplier<SoundEvent> TERRA_SONG = registerSoundEvent("terra_song");
+    public static final ResourceKey<JukeboxSong> TERRA_SONG_KEY =  createSong("terra_song");
 
     private static Supplier<SoundEvent> registerSoundEvent(String name){
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CreateIndustrial.MODID, name);

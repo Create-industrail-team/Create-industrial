@@ -4,10 +4,10 @@
       "createindustrial:laser_engraver_sound"
     ]
   },
-  "kirk":{
+  "terra_song":{
     "sounds":[
       {
-        "name": "createindustrial:kirk",
+        "name": "createindustrial:terra_song",
         "stream": true
       }
     ]

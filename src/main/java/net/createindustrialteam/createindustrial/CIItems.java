@@ -4,6 +4,7 @@ import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.createindustrialteam.createindustrial.items.WelderItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -89,10 +90,9 @@ public class CIItems {
     public static final DeferredItem<Item> ALUMINIUM_NUGGET =
         ITEMS.registerSimpleItem("aluminium_nugget");
 
-    public static final DeferredItem<Item> KIRK_MUSIC_DISC =
-            ITEMS.register("kirk_music_disc",
-                    ()->new Item( new Item.Properties().jukeboxPlayable(CIModSounds.KIRK_SONG_KEY).stacksTo(1)));
-
+    public static final DeferredItem<Item> TERRA_MUSIC_DISC =
+            ITEMS.register("terra_music_disc",
+                    ()->new Item( new Item.Properties().rarity(Rarity.EPIC).jukeboxPlayable(CIModSounds.TERRA_SONG_KEY).stacksTo(1)));
 
     public static final DeferredItem<BlockItem> BLAST_FURNACE_HATCH =
             ITEMS.registerSimpleBlockItem(CIBlocks.BLAST_FURNACE_HATCH);

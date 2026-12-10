@@ -10,6 +10,9 @@
   "block.createindustrial.bauxite_ore": "Bauxite Ore",
   "block.createindustrial.blast_furnace_hatch": "Blast Furnace Hatch",
 
+  "item.createindustrial.terra_music_disc": "Music Disc",
+  "item.createindustrial.terra_music_disc.desc": "TerraDude - Music Factory",
+
   "item.createindustrial.firebrick": "Firebrick",
   "item.createindustrial.bauxite_powder": "Bauxite Powder",
   "item.createindustrial.steel_ingot": "Steel Ingot",

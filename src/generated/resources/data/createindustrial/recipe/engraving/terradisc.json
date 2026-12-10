@@ -1,0 +1,13 @@
+{
+  "type": "createindustrial:engraving",
+  "ingredients": [
+    {
+      "item": "createindustrial:steel_plate"
+    }
+  ],
+  "results": [
+    {
+      "id": "createindustrial:terra_music_disc"
+    }
+  ]
+}
