@@ -28,6 +28,7 @@ public class CreateIndustrial {
     public CreateIndustrial(IEventBus eventBus, ModContainer modContainer) {
        REGISTRATE.registerEventListeners(eventBus);
 
+        CIModSounds.SOUND_EVENTS.register(eventBus);
         CICreativeModeTabs.register(eventBus);
         CIBlocks.register(eventBus);
         CIItems.register(eventBus);

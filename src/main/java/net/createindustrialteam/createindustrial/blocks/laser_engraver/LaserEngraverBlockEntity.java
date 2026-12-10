@@ -1,6 +1,5 @@
 package net.createindustrialteam.createindustrial.blocks.laser_engraver;
 
-import com.simibubi.create.api.packager.InventoryIdentifier;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -79,7 +78,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
     public boolean tryProcessInWorld(ItemEntity itemEntity, boolean simulate) {
         ItemStack item = itemEntity.getItem();
         Optional<RecipeHolder<EngravingRecipe>> recipe = getRecipe(item);
-        if (!recipe.isPresent())
+        if (recipe.isEmpty())
             return false;
         if (simulate)
             return true;
@@ -104,13 +103,21 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
         }
 
         if (!itemCreated.isEmpty())
-            onItemPressed(itemCreated);
+        onItemPressed(itemCreated);
         return true;
     }
 
     @Override
     public void onEngravingCompleted() {
 
+        assert getEngravingBehaviour().blockEntity.getLevel() != null;
+        // i have no idea what this assert thing does
+        // intellij just really likes it
+
+
+
+        if (getLevel() == null)
+            return;
     }
 
     public Optional<RecipeHolder<EngravingRecipe>> getRecipe(ItemStack item) {
@@ -124,7 +131,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
 
     @Override
     public int getParticleAmount() {
-        return 0;
+        return 10;
     }
 
     @Override

@@ -12,8 +12,7 @@ import java.util.concurrent.CompletableFuture;
 public final class CIEngravingRecipeGen extends EngravingRecipeGen {
 
     GeneratedRecipe
-
-            PRINTED_SILICON_WAFER = create("printed_silicon", b -> b.require(CIItems.PRINTED_SILICON_WAFER).output(I.printedSiliconWafer()));
+            PRINTED_SILICON_WAFER = create("printed_silicon", b -> b.require(CIItems.SILICON_WAFER).output(I.printedSiliconWafer()));
 
     public CIEngravingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateIndustrial.MODID);

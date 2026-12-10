@@ -2,7 +2,7 @@
   "type": "createindustrial:engraving",
   "ingredients": [
     {
-      "item": "createindustrial:printed_silicon_wafer"
+      "item": "createindustrial:silicon_wafer"
     }
   ],
   "results": [

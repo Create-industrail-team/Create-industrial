@@ -31,7 +31,7 @@ public class EngravingRecipe extends StandardProcessingRecipe<SingleRecipeInput>
     public boolean matches(SingleRecipeInput inv, Level worldIn) {
         if (inv.isEmpty())
             return false;
-        return ingredients.get(0)
+        return ingredients.getFirst()
                 .test(inv.getItem(0));
     }
 

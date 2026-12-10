@@ -2,7 +2,6 @@ package net.createindustrialteam.createindustrial.blocks.laser_engraver;
 
 import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
-import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
@@ -40,6 +39,7 @@ public class BeltEngravingCallbacks {
         if (behaviour.specifics.getKineticSpeed() < EngravingBehaviour.minSpeed)
             return PASS;
         if (!behaviour.running)
+
             return PASS;
         if (behaviour.runningTicks != PressingBehaviour.CYCLE)
             return HOLD;

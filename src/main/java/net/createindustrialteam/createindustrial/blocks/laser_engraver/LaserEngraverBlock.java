@@ -25,11 +25,7 @@ public class LaserEngraverBlock extends HorizontalKineticBlock implements IBE<La
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
-        if (true || context instanceof EntityCollisionContext
-                && ((EntityCollisionContext) context).getEntity() instanceof Player)
-            return AllShapes.CASING_14PX.get(Direction.DOWN);
-
-        return AllShapes.MECHANICAL_PROCESSOR_SHAPE;
+        return AllShapes.CASING_14PX.get(Direction.DOWN);
     }
 
     @Override

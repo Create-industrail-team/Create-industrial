@@ -4,9 +4,12 @@ package net.createindustrialteam.createindustrial.data;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
 import net.createindustrialteam.createindustrial.CIBlocks;
+import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -71,6 +74,10 @@ public class CIBlockDataGen extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+
+        //Items (yes i know imtes in blockdatagens im too fucking lazy
+
+
 
         // Normal blocks
         addSimpleBlock(CIBlocks.BLOCK_OF_ALUMINIUM.get(), "block_of_aluminium");

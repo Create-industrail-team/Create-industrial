@@ -52,9 +52,6 @@ public class CIItems {
     public static final DeferredItem<BlockItem> BAUXITE_ORE =
             ITEMS.registerSimpleBlockItem("bauxite_ore", CIBlocks.BAUXITE_ORE);
 
-    //public static final DeferredItem<BlockItem> LASER_ENGRAVER =
-    //        ITEMS.registerSimpleBlockItem("laser_engraver", CIBlocks.LASER_ENGRAVER);
-
     // regular items
     public static final DeferredItem<Item> FIREBRICK =
         ITEMS.registerSimpleItem("firebrick");
@@ -91,6 +88,11 @@ public class CIItems {
 
     public static final DeferredItem<Item> ALUMINIUM_NUGGET =
         ITEMS.registerSimpleItem("aluminium_nugget");
+
+    public static final DeferredItem<Item> KIRK_MUSIC_DISC =
+            ITEMS.register("kirk_music_disc",
+                    ()->new Item( new Item.Properties().jukeboxPlayable(CIModSounds.KIRK_SONG_KEY).stacksTo(1)));
+
 
     public static final DeferredItem<BlockItem> BLAST_FURNACE_HATCH =
             ITEMS.registerSimpleBlockItem(CIBlocks.BLAST_FURNACE_HATCH);

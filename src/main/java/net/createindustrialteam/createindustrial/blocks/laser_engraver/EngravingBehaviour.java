@@ -5,21 +5,14 @@ import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackH
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.simibubi.create.foundation.data.CreateRegistrate;
-import net.createindustrialteam.createindustrial.CIBlocks;
-import net.createindustrialteam.createindustrial.CICreativeModeTabs;
-import net.createindustrialteam.createindustrial.CISoundsClass;
-import net.createindustrialteam.createindustrial.CreateIndustrial;
+import net.createindustrialteam.createindustrial.CIModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -27,6 +20,10 @@ import net.minecraft.world.phys.AABB;
 import java.util.List;
 
 public class EngravingBehaviour extends BeltProcessingBehaviour {
+
+    public final int x = blockEntity.getBlockPos().getX();
+    public final int y = blockEntity.getBlockPos().getY();
+    public final int z = blockEntity.getBlockPos().getZ();
 
     public static final int minSpeed = 32;
 
@@ -102,7 +99,7 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         if (running) {
             laserTransition = Mth.lerp(0.1f,laserTransition,1.0f);;
         } else {
-            laserTransition = Mth.lerp(0.1f,laserTransition,0.0f);;
+            laserTransition = Mth.lerp(0.2f,laserTransition,0.0f);;
         }
 
         return ((float)Math.sin(laserWidth / 10f) * 0.25f + 0.75f) * laserTransition;
@@ -118,13 +115,8 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         prevRunningTicks = 0;
         runningTicks = 0;
         laserWidth = 0;
-        blockEntity.sendData();
 
-        blockEntity.getLevel().playLocalSound(
-                blockEntity.getBlockPos().getX()+0.5,
-                blockEntity.getBlockPos().getY()-1.4,
-                blockEntity.getBlockPos().getZ()+0.5,
-                SoundEvents.ALLAY_THROW, SoundSource.BLOCKS, 0.5f, 2.0f, false );
+        blockEntity.sendData();
 
     }
 
@@ -177,11 +169,6 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         }
 
         if (runningTicks == CYCLE && specifics.getKineticSpeed() != 0) {
-            blockEntity.getLevel().playLocalSound(
-                    blockEntity.getBlockPos().getX()+0.5,
-                    blockEntity.getBlockPos().getY()-1.4,
-                    blockEntity.getBlockPos().getZ()+0.5,
-                    SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.1f, 2.0f, false );
 
             if (inWorld())
                 applyInWorld();
@@ -191,17 +178,35 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         }
 
         if (!level.isClientSide && runningTicks > CYCLE) {
-
             finished = true;
             running = false;
             specifics.onEngravingCompleted();
+            assert blockEntity.getLevel() != null;
+
+            blockEntity.getLevel().playLocalSound(
+                    x+0.5,
+                    y-1.4,
+                    z+0.5,
+                    CIModSounds.LASER_ENGRAVER_SOUND.get(), SoundSource.BLOCKS, 0.1f, 2.0f, false );
+
+
             blockEntity.sendData();
             return;
         }
 
         prevRunningTicks = runningTicks;
         runningTicks += getRunningTickSpeed();
+
+
         if (prevRunningTicks < CYCLE && runningTicks >= CYCLE) {
+            assert blockEntity.getLevel() != null;
+            blockEntity.getLevel().playLocalSound(
+                    x+0.5,
+                    y-1.4,
+                    z+0.5,
+                    CIModSounds.LASER_ENGRAVER_SOUND.get(), SoundSource.BLOCKS, 0.1f, 2.0f, true );
+
+
             runningTicks = CYCLE;
             // Pause the ticks until a packet is received
             if (level.isClientSide && !blockEntity.isVirtual())
@@ -218,7 +223,8 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
             return;
 
         for (Entity entity : level.getEntities(null, bb)) {
-            if (!(entity instanceof  ItemEntity itemEntity))
+
+            if (!(entity instanceof ItemEntity itemEntity))
                 continue;
             if (!entity.isAlive() || !entity.onGround())
                 continue;

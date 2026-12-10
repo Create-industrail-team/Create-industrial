@@ -57,8 +57,6 @@ public class LaserEngraverVisual extends ShaftRenderer<LaserEngraverBlockEntity>
         float w = s;
         float length = 1.3f;
 
-        // i made a lil time buffer idk how its lowk called im proud of ts kinda
-
         if (behaviour.isVisible() && blockEntity.getLevel() != null) {
 
 

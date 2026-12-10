@@ -111,15 +111,6 @@ public class CIBlocks {
 
 );
 
-    public static final DeferredBlock<Block> ALUMINA_DUST_LAYER = BLOCKS.registerSimpleBlock(
-            "alumina_dust_layer",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.SAND)
-                    .strength(0.5f,1f)
-                    .requiresCorrectToolForDrops()
-
-    );
-
      public static final DeferredBlock<SlabBlock> REINFORCED_CONCRETE_SLAB = BLOCKS.register(
             "reinforced_concrete_slab",
              () -> new SlabBlock(
@@ -128,6 +119,7 @@ public class CIBlocks {
                      .strength(0.5f,1f)
                      .requiresCorrectToolForDrops()
              ));
+
     public static final DeferredBlock<WallBlock> REINFORCED_CONCRETE_WALL = BLOCKS.register(
             "reinforced_concrete_wall",
             () -> new WallBlock(BlockBehaviour.Properties.of()

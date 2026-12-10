@@ -1,0 +1,16 @@
+{
+  "laser_engraver_sound": {
+    "sounds": [
+      "createindustrial:laser_engraver_sound"
+    ]
+  },
+  "kirk":{
+    "sounds":[
+      {
+        "name": "createindustrial:kirk",
+        "stream": true
+      }
+    ]
+  }
+}
+
