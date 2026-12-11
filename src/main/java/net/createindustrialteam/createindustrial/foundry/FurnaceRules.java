@@ -1,7 +1,21 @@
 package net.createindustrialteam.createindustrial.foundry;
 
+import net.minecraft.ChatFormatting;
+
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.TreeMap;
+
 /** Pure numeric foundry rules, independently unit-tested without Minecraft. */
 public final class FurnaceRules {
+    public static final NavigableMap<Integer, ChatFormatting> HEAT_PROCENT_COLOR_MAP = new TreeMap<>(Map.of(
+            0,  ChatFormatting.GRAY,
+            5,  ChatFormatting.DARK_RED,
+            20, ChatFormatting.RED,
+            40, ChatFormatting.GOLD,
+            65, ChatFormatting.YELLOW,
+            85, ChatFormatting.WHITE
+    ));
     public static final int CAPACITY_MB = 2880;
     public static final int INGOT_MB = 144;
     public static final int AMBIENT_C = 20;

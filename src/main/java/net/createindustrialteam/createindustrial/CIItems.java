@@ -60,6 +60,9 @@ public class CIItems {
     public static final DeferredItem<Item> FIRECLAY =
             ITEMS.registerSimpleItem("fireclay");
 
+    public static final DeferredItem<Item> STEEL_NUGGET =
+            ITEMS.registerSimpleItem("steel_nugget");
+
     public static final DeferredItem<Item> STEEL_INGOT =
         ITEMS.registerSimpleItem("steel_ingot");
 
@@ -89,6 +92,11 @@ public class CIItems {
 
     public static final DeferredItem<Item> ALUMINIUM_NUGGET =
         ITEMS.registerSimpleItem("aluminium_nugget");
+
+
+    public static final DeferredItem<Item> ALUMINIUM_INGOT =
+            ITEMS.registerSimpleItem("aluminium_ingot");
+
 
     public static final DeferredItem<Item> TERRA_MUSIC_DISC =
             ITEMS.register("terra_music_disc",

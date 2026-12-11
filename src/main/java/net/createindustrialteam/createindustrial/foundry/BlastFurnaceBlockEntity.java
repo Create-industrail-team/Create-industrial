@@ -5,6 +5,7 @@ import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIBlockEntities;
 import net.createindustrialteam.createindustrial.blocks.FurnaceScale;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import net.minecraft.util.Mth;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -176,18 +177,37 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
                 SoundSource.BLOCKS,0.25f,0.95f);
         return true;
     }
-    @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
+
+    // Progressbar
+
+    public static String makeProgressBar(int length, int MaxValue, int Value) {
+        int filled = Math.clamp(length, 0, Mth.roundToward(Value * 100 / MaxValue, 1) / length);
+        // i think this is the math sry i failed school math as yall can tell
+        return "█".repeat(filled) + "▒".repeat(length - filled);
+    }
+
+        @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
         if (!assembled()) return false;
-        tooltip.add(Component.literal(large() ? "Large Blast Furnace" : "Blast Furnace").withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.literal("Heat  " + temperatureC + " C").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.literal("Molten  " + (metal == MoltenMetal.NONE ? "Empty" : metal.getSerializedName())
-                + "  " + amountMb + " / " + capacity() + " mB")
+        tooltip.add(Component.literal("   " + (large() ? "Large Blast Furnace" : "Blast Furnace")).withStyle(ChatFormatting.GOLD));
+
+        int HeatProcent = Math.round((float) (temperatureC * 100) /FurnaceRules.MAX_C);
+        ChatFormatting HeatColor = FurnaceRules.HEAT_PROCENT_COLOR_MAP.floorEntry(HeatProcent).getValue();
+
+        tooltip.add(Component.literal("Heat:").withStyle(HeatColor));
+        tooltip.add(Component.literal("  "+makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)).withStyle(HeatColor));
+
+
+        String MetalAmountPrefix = (metal == MoltenMetal.NONE ? " " : amountMb + " / " + capacity() + " mB");
+        String MoltenTooltip = (metal == MoltenMetal.NONE ? "Empty" : "Molten:  " + metal.getSerializedName())
+                + MetalAmountPrefix;
+        tooltip.add(Component.literal(MoltenTooltip).withStyle(ChatFormatting.GRAY)
                 .withStyle(ChatFormatting.YELLOW));
-        tooltip.add(Component.literal("Fuel  " + (burnTicks > 0 ? "Burning" : "Idle"))
+        tooltip.add(Component.literal("Fuel:  " + (burnTicks > 0 ? "Burning" : "Empty"))
                 .withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.literal("Draft  " + (forcedDraft ? "Forced air" : "Natural")
+
+        tooltip.add(Component.literal("Draft:  " + (forcedDraft ? "Forced air" : "Natural")
                 + (exhaustOpen ? "" : " / Exhaust blocked")).withStyle(exhaustOpen ? ChatFormatting.AQUA : ChatFormatting.RED));
-        tooltip.add(Component.literal("Flux  " + fluxCharges + " charges  |  Slag  " + slagAmountMb + " / " + capacity() + " mB").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Flux:  " + fluxCharges + " charges  |  Slag:  " + slagAmountMb + " / " + capacity() + " mB").withStyle(ChatFormatting.GRAY));
         var recipe=FurnaceRecipes.find(inventory.get(INPUT));
         if(recipe!=null) {
             String status = !exhaustOpen ? "Exhaust blocked" : recipe.reduction() && !forcedDraft ? "Needs air blast (64+ RPM)"
@@ -195,7 +215,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
                     : slagAmountMb+recipe.slagMb()>capacity() ? "Tap slag" : amountMb+recipe.amountMb()>capacity() ? "Tap metal"
                     : metal!=MoltenMetal.NONE && metal!=recipe.metal() ? "Drain previous metal"
                     : temperatureC<recipe.requiredTemperature() ? "Heating" : "Processing";
-            tooltip.add(Component.literal(status + "  " + Math.min(100,meltProgress*100/recipe.ticks()) + "%").withStyle(ChatFormatting.YELLOW));
+            tooltip.add(Component.literal(status + "  " + Math.min(100,meltProgress*100/recipe.ticks()) + "%").withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD));
         }
         return true;
     }

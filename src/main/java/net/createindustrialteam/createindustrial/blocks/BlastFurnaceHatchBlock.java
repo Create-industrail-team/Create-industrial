@@ -98,6 +98,7 @@ public final class BlastFurnaceHatchBlock extends BaseEntityBlock implements com
         if (!state.getValue(ASSEMBLED)) return InteractionResult.PASS;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BlastFurnaceBlockEntity furnace)
             furnace.takeOutput(player);
+
         // No GUI, no actionbar text, no chat. Only world feedback.
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

@@ -1,6 +1,5 @@
 package net.createindustrialteam.createindustrial.data.recipe;
 
-import net.createindustrialteam.createindustrial.data.recipe.CIRecipeProvider.I;
 import net.createindustrialteam.createindustrial.CIItems;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.createindustrialteam.createindustrial.data.recipe.gen.EngravingRecipeGen;
@@ -14,11 +13,13 @@ public final class CIEngravingRecipeGen extends EngravingRecipeGen {
     GeneratedRecipe
             PRINTED_SILICON_WAFER = create("printed_silicon",
             b -> b.require(CIItems.SILICON_WAFER)
-                    .output(I.printedSiliconWafer()));
+                    .output(CIItems.PRINTED_SILICON_WAFER.get()));
+
     GeneratedRecipe
             TERRA_MUSIC_DISC = create("terradisc",
             b -> b.require(CIItems.STEEL_PLATE)
                     .output(CIItems.TERRA_MUSIC_DISC));
+
     public CIEngravingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateIndustrial.MODID);
     }
