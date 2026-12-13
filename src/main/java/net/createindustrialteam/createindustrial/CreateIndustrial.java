@@ -41,7 +41,6 @@ public class CreateIndustrial {
         eventBus.addListener(this::addCreative);
         eventBus.addListener(EventPriority.HIGHEST, CIDatagen::gatherDataHighPriority);
         eventBus.addListener(EventPriority.LOWEST, CIDatagen::gatherData);
-        eventBus.register(CIDataGenerators.class);
 
         NeoForge.EVENT_BUS.register(this);
 

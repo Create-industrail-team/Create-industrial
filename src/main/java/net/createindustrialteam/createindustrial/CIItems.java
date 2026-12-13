@@ -98,9 +98,15 @@ public class CIItems {
             ITEMS.registerSimpleItem("aluminium_ingot");
 
 
+    public static final DeferredItem<Item> SILICON_CRYSTAL =
+            ITEMS.registerSimpleItem("silicon_crystal");
+
+
+
+
     public static final DeferredItem<Item> TERRA_MUSIC_DISC =
             ITEMS.register("terra_music_disc",
-                    ()->new Item( new Item.Properties().rarity(Rarity.EPIC).jukeboxPlayable(CIModSounds.TERRA_SONG_KEY).stacksTo(1)));
+                    ()->new Item( new Item.Properties().rarity(Rarity.RARE).jukeboxPlayable(CIModSounds.TERRA_SONG_KEY).stacksTo(1)));
 
     public static final DeferredItem<BlockItem> BLAST_FURNACE_HATCH =
             ITEMS.registerSimpleBlockItem(CIBlocks.BLAST_FURNACE_HATCH);

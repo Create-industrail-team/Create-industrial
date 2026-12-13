@@ -1,15 +1,11 @@
 
-package net.createindustrialteam.createindustrial.data;
+package net.createindustrialteam.createindustrial.data.blocks;
 
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
 import net.createindustrialteam.createindustrial.CIBlocks;
-import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;

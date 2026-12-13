@@ -1,4 +1,4 @@
-package net.createindustrialteam.createindustrial.data;
+package net.createindustrialteam.createindustrial.data.blocks;
 
 import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
