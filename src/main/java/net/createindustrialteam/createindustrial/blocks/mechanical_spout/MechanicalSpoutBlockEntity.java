@@ -39,7 +39,7 @@ import static com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessing
 public class MechanicalSpoutBlockEntity extends KineticBlockEntity {
 
     // Filling time, divided by 1/16th of the rpm
-    public static final int FILLING_TIME = 20;
+    public static final int FILLING_TIME = 40;
     protected BeltProcessingBehaviour beltProcessing;
 
     public int processingTicks;
@@ -95,7 +95,7 @@ public class MechanicalSpoutBlockEntity extends KineticBlockEntity {
 
     protected ProcessingResult whenItemHeld(TransportedItemStack transported,
                                             TransportedItemStackHandlerBehaviour handler) {
-        if (processingTicks != -1 && processingTicks != -5)
+        if (processingTicks != -1 && processingTicks != 5)
             return HOLD;
         if (!FillingBySpout.canItemBeFilled(level, transported.stack))
             return PASS;
@@ -109,7 +109,7 @@ public class MechanicalSpoutBlockEntity extends KineticBlockEntity {
             return HOLD;
 
         if (processingTicks == -1) {
-            processingTicks = FILLING_TIME;
+            processingTicks = FILLING_TIME - (int)Math.ceil(getSpeed() * 0.1f);
             notifyUpdate();
             // TODO: Play sound
             return HOLD;
