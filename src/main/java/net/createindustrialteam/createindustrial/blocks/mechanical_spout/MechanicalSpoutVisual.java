@@ -18,7 +18,7 @@ public class MechanicalSpoutVisual extends SingleAxisRotatingVisual<MechanicalSp
 
 
     public MechanicalSpoutVisual(VisualizationContext context, MechanicalSpoutBlockEntity blockEntity, float partialTick) {
-        super(context, blockEntity, partialTick, Models.partial(CIPartialModels.MECHANICAL_SPOUT_LARGE_COGWHEEL));
+        super(context, blockEntity, partialTick, Models.partial(CIPartialModels.MECHANICAL_SPOUT_COGWHEEL));
     }
 
     @Override

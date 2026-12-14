@@ -8,7 +8,7 @@ public class CIPartialModels {
 
             LASER_ENGRAVER_LASER = block("laser_engraver/laser"),
 
-            MECHANICAL_SPOUT_LARGE_COGWHEEL = block("mechanical_spout_large_cogwheel");
+            MECHANICAL_SPOUT_COGWHEEL = block("mechanical_spout_cogwheel");
 
     // Taken from AllPartialModels in Create mod
     private static PartialModel block(String path) {

@@ -12,6 +12,7 @@ import net.createindustrialteam.createindustrial.blocks.laser_engraver.Engraving
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -36,6 +37,13 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
     protected AABB createRenderBoundingBox() {
         return new AABB(worldPosition).expandTowards(0, -1.125, 0)
                 .expandTowards(0, 1, 0);
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        boolean value = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        //System.out.println(value);
+        return value;
     }
 
     @Override

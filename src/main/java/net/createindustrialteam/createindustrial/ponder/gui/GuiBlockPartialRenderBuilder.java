@@ -39,17 +39,6 @@ public class GuiBlockPartialRenderBuilder extends GuiGameElement.GuiBlockPartial
     }
 
     protected void transformMatrix(PoseStack poseStack) {
-        /*poseStack.translate(x, y, z);
-        poseStack.scale((float) scaleX, (float) scaleY, (float) scaleZ);
-        poseStack.translate(xLocal, yLocal, zLocal);
-        UIRenderHelper.flipForGuiRender(poseStack);
-        poseStack.translate(rotationOffset.x, rotationOffset.y, rotationOffset.z);
-        poseStack.mulPose(Axis.ZP.rotationDegrees((float) zRot));
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) xRot));
-        poseStack.mulPose(Axis.YP.rotationDegrees((float) yRot));
-        poseStack.translate(-rotationOffset.x, -rotationOffset.y, -rotationOffset.z);*/
-
-        //super.transformMatrix(poseStack);
         poseStack.translate(x, y, z);
         poseStack.scale((float) scaleX, (float) scaleY, (float) scaleZ);
         poseStack.translate(xLocal, yLocal, zLocal);

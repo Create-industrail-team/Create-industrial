@@ -1,11 +1,16 @@
 package net.createindustrialteam.createindustrial;
 
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
+import com.simibubi.create.infrastructure.config.CStress;
+import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.nullness.NonNullConsumer;
+import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
 import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBlock;
 import net.createindustrialteam.createindustrial.blockstates.BlastFurnaceHatch;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlock;
@@ -16,6 +21,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.LinkedList;
+
 import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
 import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
@@ -23,8 +30,21 @@ import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 public class CIBlocks {
     public static final CreateRegistrate REGISTRATE = CreateIndustrial.registrate();
 
+    public static LinkedList<Runnable> doLater = new LinkedList<>();
+
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(MODID);
+
+    public static NonNullConsumer<? super Block> setImpact(double value) {
+        return (block) -> BlockStressValues.IMPACTS.register(block, () -> value);
+    }
+
+    public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setCapacity(double value) {
+        return builder -> {
+            doLater.add(() -> BlockStressValues.CAPACITIES.register(builder.getEntry(), () -> value));
+            return builder;
+        };
+    }
 
 
     //Custom renders/horisontal blocks
@@ -204,6 +224,7 @@ public class CIBlocks {
                 .properties(p -> p.noOcclusion())
                 .transform(axeOrPickaxe())
                 .blockstate(BlockStateGen.horizontalBlockProvider(true))
+                .onRegister(setImpact(4.0))
                 .item(AssemblyOperatorBlockItem::new)
                 .transform(customItemModel())
                 .register();
@@ -214,6 +235,7 @@ public class CIBlocks {
                     .properties(p -> p.noOcclusion())
                     .transform(axeOrPickaxe())
                     .blockstate(BlockStateGen.axisBlockProvider(false))
+                    .onRegister(setImpact(8.0))
                     .item(AssemblyOperatorBlockItem::new)
                     .transform(customItemModel())
                     .register();
