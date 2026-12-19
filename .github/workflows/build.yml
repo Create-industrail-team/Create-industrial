@@ -24,11 +24,23 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: Upload built JAR
+      
+      - name: some bullshit
+        id: upload
         uses: actions/upload-artifact@v4
         with:
           name: mod-jar
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
+
+      - name: Send JAR to Discord
+        if: success()
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          JAR_FILE=$(find build/libs -maxdepth 1 -name "*.jar" ! -name "*-sources.jar" | head -n 1)
+          curl -F "payload_json={\"content\": \"Build done! [View Actions Run](${{ steps.upload.outputs.artifact-url }})\"}" \
+               -F "file1=@$JAR_FILE" \
+               "$WEBHOOK_URL"
 
