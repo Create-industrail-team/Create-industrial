@@ -30,7 +30,7 @@ public class CIBlockEntities {
 
     public static final BlockEntityEntry<MechanicalSpoutBlockEntity> MECHANICAL_SPOUT_BLOCK = REGISTRATE
             .blockEntity("mechanical_spout", MechanicalSpoutBlockEntity::new)
-            .visual(() -> MechanicalSpoutVisual::new)
+            //.visual(() -> MechanicalSpoutVisual::new)
             .validBlocks(CIBlocks.MECHANICAL_SPOUT)
             .renderer(() -> MechanicalSpoutRenderer::new)
             .register();

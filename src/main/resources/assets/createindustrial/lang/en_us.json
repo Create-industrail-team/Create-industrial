@@ -34,5 +34,6 @@
   "createindustrial.recipe.engraving": "Laser Engraving",
   "block.createindustrial.reinforced_concrete_slab": "Reinforced Concrete Slab",
   "block.createindustrial.reinforced_concrete_wall": "Reinforced Concrete Wall",
-  "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs"
+  "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs",
+  "create.tooltip.createindustrial.test": "THIS IS A TEST"
 }

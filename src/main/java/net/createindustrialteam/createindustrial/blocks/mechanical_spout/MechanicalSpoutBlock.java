@@ -5,11 +5,13 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.ICogWheel;
 import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.blockEntity.ComparatorUtil;
 import net.createindustrialteam.createindustrial.CIBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -26,7 +28,7 @@ public class MechanicalSpoutBlock extends KineticBlock implements IBE<Mechanical
     public MechanicalSpoutBlock(Properties properties) {
         super(properties);
 
-        // Block needs a blockstate "AXIS" to let it have a large cogwheel, Y Axis is the only blockstate available
+        // Block needs a blockstate "AXIS" to let it have the cogwheel, Y Axis is the only blockstate available
         registerDefaultState(stateDefinition.any()
                 .setValue(AXIS, Axis.Y));
     }
@@ -39,12 +41,6 @@ public class MechanicalSpoutBlock extends KineticBlock implements IBE<Mechanical
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AXIS);
-    }
-
-    @Override
-    public boolean isLargeCog() {
-        return true;
-        //return false;
     }
 
     @Override
@@ -63,6 +59,16 @@ public class MechanicalSpoutBlock extends KineticBlock implements IBE<Mechanical
     }
 
     @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
+        return ComparatorUtil.levelOfSmartFluidTank(worldIn, pos);
+    }
+
+    @Override
     protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
         return false;
     }
@@ -70,5 +76,10 @@ public class MechanicalSpoutBlock extends KineticBlock implements IBE<Mechanical
     @Override
     public BlockEntityType<? extends MechanicalSpoutBlockEntity> getBlockEntityType() {
         return CIBlockEntities.MECHANICAL_SPOUT_BLOCK.get();
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        IBE.onRemove(state, level, pos, newState);
     }
 }
