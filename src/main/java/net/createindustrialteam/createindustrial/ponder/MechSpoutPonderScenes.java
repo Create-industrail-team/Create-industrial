@@ -24,7 +24,7 @@ public class MechSpoutPonderScenes extends PonderScene {
     }
     public static void intro(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("mech_spout_intro", "Mechanical spout");
-        zoom(scene, 0.4f);
+        zoom(scene, 0.7f);
         setupScene(7,scene);
 
         int maxY = scene.getScene().getWorld().getBounds().maxY();
@@ -33,6 +33,9 @@ public class MechSpoutPonderScenes extends PonderScene {
             reveal(scene, util.select().layer(y), Direction.DOWN);
             scene.idle(2); // pause between layers
         }
+
+        var mechSpoutPos = new BlockPos(3,3,3);
+        customShowTextAbove(scene,util,"blank 1", mechSpoutPos, 10);
 
 
     };

@@ -22,9 +22,8 @@ public class PonderPlugin implements net.createmod.ponder.api.registration.Ponde
                 WelderPonderScenes::intro
         );
 
-        // TODO: ADD PROPER SCENE
         helper.forComponents(CIBlocks.MECHANICAL_SPOUT.getId()).
-                addStoryBoard("mechanical_spout", // << here
+                addStoryBoard("mechanical_spout",
                         MechSpoutPonderScenes::intro);
 
     }
