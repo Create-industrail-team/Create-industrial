@@ -1,7 +1,6 @@
 package net.createindustrialteam.createindustrial.blocks.laser_engraver;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
-import com.simibubi.create.api.packager.InventoryIdentifier;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -54,7 +53,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
     }
 
     // TODO: at some point add an advancement to be awarded by this function, maybe some other function?
-    public void onItemPressed(ItemStack result) {
+    public void onItemEngraved(ItemStack result) {
 
     }
 
@@ -75,7 +74,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
 
         for (ItemStack created : outputs) {
             if (!created.isEmpty()) {
-                onItemPressed(created);
+                onItemEngraved(created);
                 break;
             }
         }
@@ -113,7 +112,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
         }
 
         if (!itemCreated.isEmpty())
-            onItemPressed(itemCreated);
+            onItemEngraved(itemCreated);
         return true;
     }
 

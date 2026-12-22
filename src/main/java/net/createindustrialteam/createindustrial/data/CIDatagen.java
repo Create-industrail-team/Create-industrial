@@ -17,7 +17,6 @@ import java.util.function.BiConsumer;
 
 public class CIDatagen {
     public static void gatherDataHighPriority(GatherDataEvent event ) {
-        System.out.println("AHHHHH");
         if (event.getMods().contains(CreateIndustrial.MODID))
             addExtraRegistrateData();
     }

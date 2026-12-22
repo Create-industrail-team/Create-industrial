@@ -155,6 +155,12 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
             return;
         }
 
+        if (running && specifics.getKineticSpeed() == 0) {
+            running = false;
+            blockEntity.sendData();
+            return;
+        }
+
         if (level.isClientSide && runningTicks == -CYCLE) {
             prevRunningTicks = CYCLE;
             return;

@@ -10,6 +10,7 @@
   "block.createindustrial.block_of_steel": "Block Of Steel",
   "block.createindustrial.reactor_fuel_rod_frame": "Reactor Fuel Rod Frame",
   "block.createindustrial.laser_engraver": "Laser Engraver",
+  "block.createindustrial.mechanical_spout": "Mechanical Spout",
   "item.createindustrial.firebrick": "Firebrick",
   "block.createindustrial.refractory_bricks": "Refractory Bricks",
   "block.createindustrial.bauxite_ore": "Bauxite Ore",
@@ -32,8 +33,17 @@
   "createindustrial.ponder.welder_intro.text_1": "Multiblocks dont assemble on their own",
   "createindustrial.ponder.welder_intro.text_2": "Instead, they require welding by using an industrial welder",
   "createindustrial.recipe.engraving": "Laser Engraving",
+  "createindustrial.recipe.pressure_cutting": "Pressure Cutting",
+  "createindustrial.recipe.super_pressure_cutting": "Super Pressure Cutting",
   "block.createindustrial.reinforced_concrete_slab": "Reinforced Concrete Slab",
   "block.createindustrial.reinforced_concrete_wall": "Reinforced Concrete Wall",
   "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs",
-  "create.tooltip.createindustrial.test": "THIS IS A TEST"
+  "createindustrial.tooltip.mechanical_spout.header": "Mechanical Spout Information",
+  "createindustrial.mechanical_spout.mode_selection": "Processing Modes",
+  "createindustrial.mechanical_spout.mode.filling": "Filling",
+  "createindustrial.mechanical_spout.mode.pressure_cutting": "Pressure Cutting",
+  "createindustrial.mechanical_spout.mode.super_pressure_cutting": "Super Pressure Cutting",
+  "createindustrial.tooltip.mechanical_spout.filling": "Mode: Filling",
+  "createindustrial.tooltip.mechanical_spout.pressure_cutting": "Mode: Pressure Cutting",
+  "createindustrial.tooltip.mechanical_spout.super_pressure_cutting": "Mode: Super Pressure Cutting"
 }

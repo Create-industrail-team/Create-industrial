@@ -28,6 +28,7 @@ public class CIRecipeProvider extends RecipeProvider {
 
     public static void registerAllProcessing(DataGenerator gen, PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         GENERATORS.add(new CIEngravingRecipeGen(output, registries));
+        GENERATORS.add(new CIPressureCuttingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
             @Override

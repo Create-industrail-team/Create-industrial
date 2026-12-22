@@ -220,14 +220,14 @@ public class CIBlocks {
 
     public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
             REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
-                .initialProperties(SharedProperties::stone)
-                .properties(p -> p.noOcclusion())
-                .transform(axeOrPickaxe())
-                .blockstate(BlockStateGen.horizontalBlockProvider(true))
-                .onRegister(setImpact(4.0))
-                .item(AssemblyOperatorBlockItem::new)
-                .transform(customItemModel())
-                .register();
+                    .initialProperties(SharedProperties::stone)
+                    .properties(p -> p.noOcclusion())
+                    .transform(axeOrPickaxe())
+                    .blockstate(BlockStateGen.horizontalBlockProvider(true))
+                    .onRegister(setImpact(4.0))
+                    .item(AssemblyOperatorBlockItem::new)
+                    .transform(customItemModel())
+                    .register();
 
     public static final BlockEntry<MechanicalSpoutBlock> MECHANICAL_SPOUT =
             REGISTRATE.block("mechanical_spout", MechanicalSpoutBlock::new)

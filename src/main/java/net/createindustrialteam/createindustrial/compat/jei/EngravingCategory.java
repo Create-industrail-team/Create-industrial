@@ -15,7 +15,7 @@ import java.util.List;
 
 public class EngravingCategory extends CreateRecipeCategory<EngravingRecipe> {
 
-    private AnimatedLaserEngraver laserEngraver = new AnimatedLaserEngraver();
+    private AnimatedLaserEngraver engraver = new AnimatedLaserEngraver();
 
     public EngravingCategory(Info<EngravingRecipe> info) {
         super(info);
@@ -31,7 +31,7 @@ public class EngravingCategory extends CreateRecipeCategory<EngravingRecipe> {
         List<ProcessingOutput> results = recipe.getRollableResults();
         int i = 0;
         for (ProcessingOutput output : results) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 131 + 19 * i, 50)
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 132 + 19 * i, 51)
                     .setBackground(getRenderedSlot(output), -1, -1)
                     .addItemStack(output.getStack())
                     .addRichTooltipCallback(addStochasticTooltip(output));
@@ -41,10 +41,10 @@ public class EngravingCategory extends CreateRecipeCategory<EngravingRecipe> {
 
     @Override
     public void draw(EngravingRecipe recipe, IRecipeSlotsView iRecipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
-        AllGuiTextures.JEI_SHADOW.render(graphics, 61, 41);
-        AllGuiTextures.JEI_LONG_ARROW.render(graphics, 52, 54);
+        AllGuiTextures.JEI_SHADOW.render(graphics, 62, 57);
+        AllGuiTextures.JEI_DOWN_ARROW.render(graphics, 126, 29);
 
-        laserEngraver.draw(graphics, getBackground().getWidth() / 2 - 17, 22);
+        engraver.draw(graphics, getBackground().getWidth() / 2 - 13, 22);
     }
 
 }

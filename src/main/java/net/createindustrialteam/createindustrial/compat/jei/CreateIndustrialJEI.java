@@ -12,6 +12,7 @@ import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIRecipeTypes;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.EngravingRecipe;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.recipe.PressureCuttingRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 
@@ -38,12 +39,18 @@ public class CreateIndustrialJEI implements IModPlugin {
 
         CreateRecipeCategory<?>
 
-                engraving = builder(EngravingRecipe.class)
+            engraving = builder(EngravingRecipe.class)
                 .addTypedRecipes(CIRecipeTypes.ENGRAVING)
                 .catalyst(CIBlocks.LASER_ENGRAVER::get)
                 .itemIcon(CIBlocks.LASER_ENGRAVER.get())
                 .emptyBackground(177, 70)
-                .build("engraving", EngravingCategory::new);
+                .build("engraving", EngravingCategory::new),
+            pressureCutting = builder(PressureCuttingRecipe.class)
+                .addTypedRecipes(CIRecipeTypes.PRESSURE_CUTTING)
+                    .catalyst(CIBlocks.MECHANICAL_SPOUT::get)
+                    .itemIcon(CIBlocks.MECHANICAL_SPOUT.get())
+                    .emptyBackground(177, 70)
+                    .build("pressure_cutting", PressureCuttingCategory::new);
     }
 
     @Override

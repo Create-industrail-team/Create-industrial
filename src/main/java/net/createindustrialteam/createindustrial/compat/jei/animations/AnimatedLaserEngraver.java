@@ -2,6 +2,7 @@ package net.createindustrialteam.createindustrial.compat.jei.animations;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.compat.jei.category.animations.AnimatedKinetics;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.createindustrialteam.createindustrial.CIBlocks;
@@ -17,10 +18,10 @@ public class AnimatedLaserEngraver extends AnimatedKinetics {
     public void draw(GuiGraphics graphics, int xOffset, int yOffset) {
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
-        matrixStack.translate(xOffset, yOffset, 200);
+        matrixStack.translate(xOffset, yOffset, 100);
         matrixStack.mulPose(Axis.XP.rotationDegrees(-15.5f));
         matrixStack.mulPose(Axis.YP.rotationDegrees(22.5f));
-        int scale = 24;
+        int scale = 20;
         float laserWidth = getAnimatedLaserWidth();
 
         blockElement(shaft(Direction.Axis.Z))
@@ -32,9 +33,14 @@ public class AnimatedLaserEngraver extends AnimatedKinetics {
                 .scale(scale)
                 .render(graphics);
 
+        blockElement(AllBlocks.DEPOT.getDefaultState())
+                .atLocal(0, 2, 0)
+                .scale(scale)
+                .render(graphics);
+
         blockElement(CIPartialModels.LASER_ENGRAVER_LASER)
                 .atLocal(1/2f / laserWidth, -0.125f, 1/2f / laserWidth)
-                .scale(scale * laserWidth, scale, scale * laserWidth)
+                .scale(scale * laserWidth, scale * 21/16f, scale * laserWidth)
                 .render(graphics);
 
         matrixStack.popPose();

@@ -24,7 +24,7 @@ public class CreateIndustrial {
     private static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MODID);
 
     public CreateIndustrial(IEventBus eventBus, ModContainer modContainer) {
-       REGISTRATE.registerEventListeners(eventBus);
+        REGISTRATE.registerEventListeners(eventBus);
 
         CICreativeModeTabs.register(eventBus);
         CIBlocks.register(eventBus);

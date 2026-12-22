@@ -1,56 +1,56 @@
 package net.createindustrialteam.createindustrial.blocks.mechanical_spout;
 
-import com.simibubi.create.api.behaviour.spouting.BlockSpoutingBehaviour;
-import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
-import com.simibubi.create.content.fluids.FluidFX;
-import com.simibubi.create.content.fluids.spout.FillingBySpout;
+import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour.ProcessingResult;
-import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
-import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
-import com.simibubi.create.foundation.fluid.FluidHelper;
-import com.simibubi.create.foundation.utility.CreateLang;
+import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour.TankSegment;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.INamedIconOptions;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
+import com.simibubi.create.foundation.fluid.SmartFluidTank;
 import net.createindustrialteam.createindustrial.CIBlockEntities;
-import net.createmod.catnip.math.VecHelper;
+import net.createindustrialteam.createindustrial.CILang;
+import net.createindustrialteam.createindustrial.CIRecipeTypes;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBehaviour.MechanicalSpoutSpecifics;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.recipe.PressureCuttingRecipe;
+import net.createindustrialteam.createindustrial.gui.CIIcons;
+import net.createmod.catnip.lang.Lang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
-import static com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour.ProcessingResult.*;
+import static net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBehaviour.Mode.FILLING;
+import static net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBehaviour.Mode.HIGH_PRESSURE_CUTTING;
+import static net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBehaviour.Mode.SUPER_HIGH_PRESSURE_CUTTING;
 
-public class MechanicalSpoutBlockEntity extends KineticBlockEntity {
+public class MechanicalSpoutBlockEntity extends KineticBlockEntity implements MechanicalSpoutSpecifics {
 
-    // Filling time, divided by 1/16th of the rpm
-    public static final int FILLING_TIME = 40;
-    protected BeltProcessingBehaviour beltProcessing;
+    protected MechanicalSpoutBehaviour mechanicalSpoutBehaviour;
 
-    public int processingTicks;
-    public boolean sendSplash;
-    public BlockSpoutingBehaviour customProcess;
+    protected ScrollOptionBehaviour<SelectionMode> selectionMode;
 
     SmartFluidTankBehaviour tank;
 
     public MechanicalSpoutBlockEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
         super(typeIn, pos, state);
-        processingTicks = -1;
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -72,164 +72,146 @@ public class MechanicalSpoutBlockEntity extends KineticBlockEntity {
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        tank = SmartFluidTankBehaviour.single(this, 1000);
+        tank = SmartFluidTankBehaviour.single(this, 8000);
         behaviours.add(tank);
 
-        beltProcessing = new BeltProcessingBehaviour(this).whenItemEnters(this::onItemReceived)
-                        .whileItemHeld(this::whenItemHeld);
-        behaviours.add(beltProcessing);
+        mechanicalSpoutBehaviour = new MechanicalSpoutBehaviour(this);
+        behaviours.add(mechanicalSpoutBehaviour);
+
+        selectionMode = new ScrollOptionBehaviour<>(SelectionMode.class,
+                CILang.translateDirect("mechanical_spout.mode_selection"), this, new MechanicalSpoutModeSlot()); //fix this
+        behaviours.add(selectionMode);
     }
 
-    protected ProcessingResult onItemReceived(TransportedItemStack transported,
-                                              TransportedItemStackHandlerBehaviour handler) {
-        if (handler.blockEntity.isVirtual())
-            return PASS;
-        if (!FillingBySpout.canItemBeFilled(level, transported.stack))
-            return PASS;
-        if (tank.isEmpty())
-            return HOLD;
-        if (FillingBySpout.getRequiredAmountForItem(level, transported.stack, getCurrentFluidInTank()) == -1)
-            return PASS;
-        return HOLD;
+    @Override
+    public boolean tryProcessFilling(TransportedItemStack input, List<ItemStack> outputList, boolean simulate) {
+        if (!MechanicalSpoutProcessingMethods.canItemBeProcessed(level, input.stack, FILLING))
+            return false;
+        if (MechanicalSpoutProcessingMethods.getRequiredAmountForItem(level, input.stack, getCurrentFluidInTank(), FILLING) == -1)
+            return false;
+        return true;
     }
 
-    protected ProcessingResult whenItemHeld(TransportedItemStack transported,
-                                            TransportedItemStackHandlerBehaviour handler) {
-        if (processingTicks != -1 && processingTicks != 5)
-            return HOLD;
-        if (!FillingBySpout.canItemBeFilled(level, transported.stack))
-            return PASS;
-        if (tank.isEmpty())
-            return HOLD;
-        FluidStack fluid = getCurrentFluidInTank();
-        int requiredAmountForItem = FillingBySpout.getRequiredAmountForItem(level, transported.stack, fluid.copy());
-        if (requiredAmountForItem == -1)
-            return PASS;
-        if (requiredAmountForItem > fluid.getAmount())
-            return HOLD;
-
-        if (processingTicks == -1) {
-            processingTicks = FILLING_TIME - (int)Math.ceil(getSpeed() * 0.1f);
-            notifyUpdate();
-            // TODO: Play sound
-            return HOLD;
-        }
-
-        // Process finished
-        ItemStack out = FillingBySpout.fillItem(level, requiredAmountForItem, transported.stack, fluid);
-        if (!out.isEmpty()) {
-            transported.clearFanProcessingData();
-            List<TransportedItemStack> outList = new ArrayList<>();
-            TransportedItemStack held = null;
-            TransportedItemStack result = transported.copy();
-            result.stack = out;
-            if (!transported.stack.isEmpty())
-                held = transported.copy();
-            outList.add(result);
-            handler.handleProcessingOnItem(transported, TransportedItemStackHandlerBehaviour.TransportedResult.convertToAndLeaveHeld(outList, held));
-        }
-
-        tank.getPrimaryHandler()
-                .setFluid(fluid);
-        sendSplash = true;
-        notifyUpdate();
-        return HOLD;
+    @Override
+    public boolean tryProcessPressureCutting(TransportedItemStack input, List<ItemStack> outputList, boolean simulate) {
+        if (!MechanicalSpoutProcessingMethods.canItemBeProcessed(level, input.stack, HIGH_PRESSURE_CUTTING))
+            return false;
+        if (MechanicalSpoutProcessingMethods.getRequiredAmountForItem(level, input.stack, getCurrentFluidInTank(), HIGH_PRESSURE_CUTTING) == -1)
+            return false;
+        return true;
     }
 
-    private FluidStack getCurrentFluidInTank() {
+    @Override
+    public boolean tryProcessSuperPressureCutting(TransportedItemStack input, List<ItemStack> outputList, boolean simulate) {
+        if (!MechanicalSpoutProcessingMethods.canItemBeProcessed(level, input.stack, SUPER_HIGH_PRESSURE_CUTTING))
+            return false;
+        if (MechanicalSpoutProcessingMethods.getRequiredAmountForItem(level, input.stack, getCurrentFluidInTank(), SUPER_HIGH_PRESSURE_CUTTING) == -1)
+            return false;
+        return true;
+    }
+
+    @Override
+    public boolean isSpeedRequirementFulfilled() {
+        float minSpeed = switch(mechanicalSpoutBehaviour.mode) {
+            case FILLING -> 0;
+            case HIGH_PRESSURE_CUTTING -> 32;
+            case SUPER_HIGH_PRESSURE_CUTTING -> 128;
+        };
+
+        if (Math.abs(getSpeed()) < minSpeed)
+            return false;
+
+        return super.isSpeedRequirementFulfilled();
+    }
+
+    @Override
+    public boolean isFastEnough() {
+        return isSpeedRequirementFulfilled();
+    }
+
+    public Optional<RecipeHolder<PressureCuttingRecipe>> getRecipe(ItemStack item) {
+        Optional<RecipeHolder<PressureCuttingRecipe>> assemblyRecipe =
+                SequencedAssemblyRecipe.getRecipe(level, item, CIRecipeTypes.PRESSURE_CUTTING.getType(), PressureCuttingRecipe.class);
+        if (assemblyRecipe.isPresent())
+            return assemblyRecipe;
+
+        return CIRecipeTypes.PRESSURE_CUTTING.find(new SingleRecipeInput(item), level);
+    }
+
+    @Override
+    public SelectionMode getMode() {
+        return selectionMode.get();
+    }
+
+    @Override
+    public FluidStack getCurrentFluidInTank() {
         return tank.getPrimaryHandler()
                 .getFluid();
     }
 
     @Override
-    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(compound, registries, clientPacket);
-
-        compound.putInt("ProcessingTicks", processingTicks);
-        if (sendSplash && clientPacket) {
-            compound.putBoolean("Splash", true);
-            sendSplash = false;
-        }
+    public SmartFluidTank getTankHandler() {
+        return tank.getPrimaryHandler();
     }
 
     @Override
-    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(compound, registries, clientPacket);
-        processingTicks = compound.getInt("ProcessingTicks");
-
-        if (!clientPacket)
-            return;
-        if (compound.contains("Splash"))
-            spawnSplash(tank.getPrimaryTank()
-                    .getRenderedFluid());
-    }
-
-    public void tick() {
-        super.tick();
-
-        FluidStack currentFluidInTank = getCurrentFluidInTank();
-        if (processingTicks == -1 && (isVirtual() || !level.isClientSide()) && !currentFluidInTank.isEmpty()) {
-            BlockPos filling = this.worldPosition.below(2);
-            BlockSpoutingBehaviour behaviour = BlockSpoutingBehaviour.get(this.level, filling);
-            if (behaviour != null && behaviour.fillBlock(this.level, filling, null, currentFluidInTank.copy(), true) > 0) {
-                processingTicks = FILLING_TIME;
-                customProcess = behaviour;
-                notifyUpdate();
-            }
-        }
-
-        if (processingTicks >= 0) {
-            processingTicks--;
-            if (processingTicks == 5 && customProcess != null) {
-                int fillBlock = customProcess.fillBlock(level, worldPosition.below(2), null, currentFluidInTank.copy(), false);
-                customProcess = null;
-                if (fillBlock > 0) {
-                    tank.getPrimaryHandler()
-                            .setFluid(FluidHelper.copyStackWithAmount(currentFluidInTank,
-                                    currentFluidInTank.getAmount() - fillBlock));
-                    sendSplash = true;
-                    notifyUpdate();
-                }
-            }
-        }
-
-        if (processingTicks >= 8 && level.isClientSide) {
-            spawnProcessingParticles(tank.getPrimaryTank()
-                    .getRenderedFluid());
-        }
-    }
-
-    protected void spawnProcessingParticles(FluidStack fluid) {
-        if (isVirtual() || fluid.isEmpty())
-            return;
-        Vec3 vec = VecHelper.getCenterOf(worldPosition);
-        vec = vec.subtract(0, 8/16f, 0);
-        ParticleOptions particle = FluidFX.getFluidParticle(fluid);
-        level.addAlwaysVisibleParticle(particle, vec.x, vec.y, vec.z, 0, -.1f, 0);
-    }
-
-    protected static int SPLASH_PARTICLE_COUNT = 20;
-
-    protected void spawnSplash(FluidStack fluid) {
-        if (isVirtual() || fluid.isEmpty())
-            return;
-        Vec3 vec = VecHelper.getCenterOf(worldPosition);
-        vec = vec.subtract(0, 2 - 5 / 16f, 0);
-        ParticleOptions particle = FluidFX.getFluidParticle(fluid);
-        for (int i = 0; i < SPLASH_PARTICLE_COUNT; i++) {
-            Vec3 m = VecHelper.offsetRandomly(Vec3.ZERO, level.random, 0.125f);
-            m = new Vec3(m.x, Math.abs(m.y), m.z);
-            level.addAlwaysVisibleParticle(particle, vec.x, vec.y, vec.z, m.x, m.y, m.z);
-        }
+    public TankSegment getTank() {
+        return tank.getPrimaryTank();
     }
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        boolean value = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        //CreateLang.translate("tooltip.createindustrial.test")
-        //        .style(ChatFormatting.WHITE).forGoggles(tooltip);
+        CILang.translate("tooltip.mechanical_spout.header").
+                forGoggles(tooltip);
+
+        MechanicalSpoutBehaviour.Mode mode = mechanicalSpoutBehaviour.mode;
+        if (mode != null) {
+            //System.out.println(mode.toString() + ", " + mode.name());
+            CILang.translate("tooltip.mechanical_spout." + mode.toString())
+                    .style(ChatFormatting.YELLOW)
+                    .forGoggles(tooltip);
+        }
+
         containedFluidTooltip(tooltip, isPlayerSneaking,
                 level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition, null));
-        return value;
+        // Change header for fluid info to gray
+        MutableComponent comp = (MutableComponent)tooltip.get(1);
+        comp.withStyle(s -> s.withColor(ChatFormatting.GRAY));
+
+        float stressAtBase = calculateStressApplied();
+        if (IRotate.StressImpact.isEnabled() && !Mth.equal(stressAtBase, 0)) {
+            tooltip.add(CommonComponents.EMPTY);
+            addStressImpactStats(tooltip, stressAtBase);
+        }
+        return true;
+    }
+
+    @Override
+    public float getKineticSpeed() {
+        return getSpeed();
+    }
+
+    public enum SelectionMode implements INamedIconOptions {
+        FILLING(CIIcons.I_MS_FILLING),
+        PRESSURE_CUTTING(CIIcons.I_MS_PRESSURE_CUTTING),
+        SUPER_PRESSURE_CUTTING(CIIcons.I_MS_SUPER_PRESSURE_CUTTING);
+
+        private final String translationKey;
+        private final CIIcons icon;
+
+        SelectionMode(CIIcons icon) {
+            this.icon = icon;
+            this.translationKey = "createindustrial.mechanical_spout.mode." + Lang.asId(name());
+        }
+
+        @Override
+        public CIIcons getIcon() {
+            return icon;
+        }
+
+        @Override
+        public String getTranslationKey() {
+            return translationKey;
+        }
     }
 }
