@@ -21,5 +21,24 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
       - name: Build with Gradle
         run: ./gradlew build
+
+      - name: Send JAR to Discord
+        env:
+          DISCORD_WEBHOOK: ${{secrets.DISCORD_WEBHOOK}}
+        run: |
+          # Find the built jar file (excluding -sources or -dev jars)
+          JAR_FILE=$(find build/libs -maxdepth 1 -name "*.jar" ! -name "*-sources.jar" ! -name "*-dev.jar" | head -n 1)
+          
+          if [ -z "$JAR_FILE" ]; then
+            echo "Error: No JAR file found!"
+            exit 1
+          fi
+
+          curl -f -X POST "$DISCORD_WEBHOOK" \
+            -F "payload_json={\"content\": \"New build ready for **${{ github.ref_name }}**!\"}" \
+            -F "file1=@$JAR_FILE"
