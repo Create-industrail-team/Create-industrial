@@ -1,19 +1,22 @@
 package net.createindustrialteam.createindustrial.ponder;
 
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
-import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
-import net.createindustrialteam.createindustrial.blocks.laser_engraver.EngravingBehaviour;
 import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBehaviour;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBehaviour.Mode;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBlockEntity;
 import net.createindustrialteam.createindustrial.ponder.util.PonderScene;
+import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public class MechSpoutPonderScenes extends PonderScene {
 
@@ -34,7 +37,7 @@ public class MechSpoutPonderScenes extends PonderScene {
     public static void intro(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("mech_spout_intro", "Mechanical spout");
-        setupScene(7, scene);
+        setupScene(5, scene);
 
         int maxY = scene.getScene().getWorld().getBounds().maxY();
 
@@ -43,9 +46,17 @@ public class MechSpoutPonderScenes extends PonderScene {
             scene.idle(2);
         }
 
+
+
         var mechSpoutPos = new BlockPos(2, 3, 2);
         var DepotPos = new BlockPos(2, 1, 2);
-        var item = new ItemStack(Items.DIAMOND);
+
+        ItemStack DepotItemStack = new ItemStack(Items.DIAMOND);
+        Item inputFluidBucketItem = Items.WATER_BUCKET;
+        FluidStack inputFluidStack = new FluidStack(Fluids.WATER, 1000);
+
+        // TODO: Figure out how to sync that without errors...
+        var SpoutProcessingMode = MechanicalSpoutBlockEntity.SelectionMode.PRESSURE_CUTTING;
 
         customShowTextAbove(scene, util, "The mechanical spout can spray water so much faster than a normal spout", mechSpoutPos, 40);
         scene.idle(50);
@@ -54,13 +65,30 @@ public class MechSpoutPonderScenes extends PonderScene {
         customShowTextAbove(scene, util, "The mechanical spout is useful for: \n - cutting an ingot into 2 sheets\n - unpacking blocks\n - deoxidizing copper\n - cutting silicon wafers into 8 chips", mechSpoutPos, 60);
         scene.idle(70);
 
-        scene.world().modifyBlockEntity(DepotPos, DepotBlockEntity.class, depot->{depot.setHeldItem(item);});
+        // show the bucket
+        scene.overlay().showControls(
+                util.vector().topOf(mechSpoutPos), // Position where the icon points (e.g., topOf, blockSurface, centerOf)
+                Pointing.DOWN,                     // Arrow direction pointing at the block
+                40                                 // Duration in ticks
+        ).withItem(new ItemStack(inputFluidBucketItem));
+
+        //fill the tank?? idk how to call it
+        // with the fluid (for now water)
+        scene.world().modifyBlockEntity(mechSpoutPos, MechanicalSpoutBlockEntity.class, be -> {
+            be.getTankHandler().fill(inputFluidStack, IFluidHandler.FluidAction.EXECUTE);
+        });
+
+        // set the item on the depot
+        scene.world().modifyBlockEntity(DepotPos, DepotBlockEntity.class, depot->{depot.setHeldItem(DepotItemStack);});
         scene.idle(1);
 
+        //change mode to pressure cutting
         scene.world().modifyBlockEntity(mechSpoutPos, MechanicalSpoutBlockEntity.class, be -> {
-            be.processingTicks = 50;
-            be.notifyUpdate();
+            be.setMode(MechanicalSpoutBlockEntity.SelectionMode.PRESSURE_CUTTING);
+            //Start the spout
+            be.getMechanicalSpoutBehaviour().start(MechanicalSpoutBehaviour.Mode.getMode(SpoutProcessingMode));
         });
+
         scene.idle(40);
     }
 }
