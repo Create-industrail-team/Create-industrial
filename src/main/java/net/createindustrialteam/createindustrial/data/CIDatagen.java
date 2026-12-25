@@ -87,7 +87,15 @@ public class CIDatagen {
         if (event.includeServer()) {
             System.out.println("Create Industrial: Load Recipes");
             CIRecipeProvider.registerAllProcessing(generator, output, lookupProvider);
+            System.out.println("Create Industrial: Finished Loading Recipes");
         }
+
+
+        System.out.println("Create Industrial: Advancements");
+        generator.addProvider(
+                event.includeServer(),
+                new CIAdvancementDatagen(output, lookupProvider, existingFileHelper));
+
     }
 
     private static void addExtraRegistrateData() {

@@ -1,0 +1,34 @@
+{
+  "parent": "createindustrial:steel_ingot",
+  "criteria": {
+    "has_reinfconc": {
+      "conditions": {
+        "items": [
+          {
+            "items": "createindustrial:plastered_reinforced_concrete"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.createindustrial.reinf_concrete.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "createindustrial:plastered_reinforced_concrete"
+    },
+    "title": {
+      "translate": "advancements.createindustrial.reinf_concrete.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_reinfconc"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

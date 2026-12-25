@@ -1,0 +1,34 @@
+{
+  "parent": "createindustrial:mech_spout_adv",
+  "criteria": {
+    "sili_chip_adv": {
+      "conditions": {
+        "items": [
+          {
+            "items": "createindustrial:silicon_chip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.createindustrial.silicon_chip.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "createindustrial:silicon_chip"
+    },
+    "title": {
+      "translate": "advancements.createindustrial.silicon_chip.title"
+    }
+  },
+  "requirements": [
+    [
+      "sili_chip_adv"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

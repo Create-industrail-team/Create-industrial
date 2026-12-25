@@ -1,0 +1,34 @@
+{
+  "parent": "createindustrial:laser_engr",
+  "criteria": {
+    "mech_spout_adv": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:dirt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.createindustrial.mech_spout.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:dirt"
+    },
+    "title": {
+      "translate": "advancements.createindustrial.mech_spout.title"
+    }
+  },
+  "requirements": [
+    [
+      "mech_spout_adv"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

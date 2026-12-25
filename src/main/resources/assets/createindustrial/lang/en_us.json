@@ -29,6 +29,23 @@
   "item.createindustrial.fireclay": "Fireclay",
 
 
+  "advancements.createindustrial.root.title": "The Industrial Age",
+  "advancements.createindustrial.root.description": "Craft a Welder to Enter the Age of Multiblock",
+
+  "advancements.createindustrial.aluminium_ingot.title": "Light and sturdy",
+  "advancements.createindustrial.aluminium_ingot.description": "Refine Bauxite to Aluminium",
+
+  "advancements.createindustrial.steel_ingot.title": "Heavy Metal",
+  "advancements.createindustrial.steel_ingot.description": "Smelt Iron in a Large Blast Furnace to Obtain Steel",
+
+  "advancements.createindustrial.first_machine.title": "Blasting It",
+  "advancements.createindustrial.first_machine.description": "Craft a Welder to Enter the Age of Multiblock",
+
+  "advancements.createindustrial.reinf_concrete.title": "Stronger Concrete",
+  "advancements.createindustrial.reinf_concrete.description": "Make Reinforced Concrete which they have an higher Blast Resistance to Regular Concrete",
+
+
+
 
   "createindustrial.ponder.welder_intro.header": "Welding machinery",
   "createindustrial.ponder.welder_intro.text_1": "Multiblocks dont assemble on their own",
