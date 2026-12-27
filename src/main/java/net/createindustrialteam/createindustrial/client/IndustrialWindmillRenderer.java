@@ -19,7 +19,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-/** Create's metal bearing animation, always drawn because this BE has no Flywheel visualizer. */
 public final class IndustrialWindmillRenderer extends KineticBlockEntityRenderer<IndustrialWindmillBearingBlockEntity> {
     public IndustrialWindmillRenderer(BlockEntityRendererProvider.Context context) { super(context); }
 

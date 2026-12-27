@@ -30,7 +30,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Rigid aluminum rotor panel, attached through Create's public contraption API. */
 public final class IndustrialSailBlock extends WrenchableDirectionalBlock {
     private static final VoxelShape Z_PANEL = Block.box(0, 0, 6, 16, 16, 10);
     private static final VoxelShape X_PANEL = Block.box(6, 0, 0, 10, 16, 16);
@@ -38,7 +37,6 @@ public final class IndustrialSailBlock extends WrenchableDirectionalBlock {
     private static final int PLACEMENT = PlacementHelpers.register(new PlacementHelper());
 
     static {
-        // These are the exact two rules used for SailBlock in Create's movement checks.
         BlockMovementChecks.registerAttachedCheck((state, level, pos, direction) ->
                 state.getBlock() instanceof IndustrialSailBlock
                         ? CheckResult.of(direction.getAxis() != state.getValue(FACING).getAxis()) : CheckResult.PASS);

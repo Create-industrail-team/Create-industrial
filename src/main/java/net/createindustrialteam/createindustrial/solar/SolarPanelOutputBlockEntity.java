@@ -9,7 +9,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Create multiplies capacity-per-RPM by generated speed exactly once. */
 public final class SolarPanelOutputBlockEntity extends GeneratingKineticBlockEntity {
     private int generatedCapacity, selected, owned, exposed;
     private double effective;
@@ -55,7 +54,7 @@ public final class SolarPanelOutputBlockEntity extends GeneratingKineticBlockEnt
     public void initialize() {
         super.initialize();
         if (level != null && !level.isClientSide()) {
-            // Let Create reconcile its saved network contribution, then discard old environmental output.
+            // Clear the saved output after Create restores the network.
             generatedCapacity = 0;
             selected = 0;
             owned = 0;
@@ -69,16 +68,19 @@ public final class SolarPanelOutputBlockEntity extends GeneratingKineticBlockEnt
     @Override
     public void tick() {
         super.tick();
-        // All outputs sample the same world tick; new controllers wait at most one second.
         if (level == null || level.isClientSide() || level.getGameTime() % SolarRules.CHECK_INTERVAL != 0) return;
         refreshGeneration();
     }
-    /** Also used by GameTests; ordinary gameplay samples only once per second. */
+
     public void refreshGeneration() {
         if (level == null || level.isClientSide()) return;
         SolarArrayResolver.Result result = SolarArrayResolver.inspect(level, worldPosition);
-        boolean changed = generatedCapacity != result.capacity() || selected != result.selectedPanels() || owned != result.ownedPanels()
-                || exposed != result.exposedPanels() || effective != result.effectivePanels();
+        boolean changed = generatedCapacity != result.capacity()
+                || selected != result.selectedPanels()
+                || owned != result.ownedPanels()
+                || exposed != result.exposedPanels()
+                || effective != result.effectivePanels();
+
         generatedCapacity = result.capacity();
         selected = result.selectedPanels();
         owned = result.ownedPanels();
@@ -95,7 +97,7 @@ public final class SolarPanelOutputBlockEntity extends GeneratingKineticBlockEnt
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
-        // Kept on disk only for Create's unloaded-network accounting, cleared in initialize().
+        // Create needs the last capacity while the chunk is unloaded.
         tag.putInt("SolarCapacity", generatedCapacity);
         tag.putInt("SolarSelected", selected);
         tag.putInt("SolarOwned", owned);

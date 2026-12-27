@@ -13,7 +13,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
-/** Successful translucent previews use Create's placement renderer; blocked targets get a red frame. */
 @EventBusSubscriber(modid = CreateIndustrial.MODID, value = Dist.CLIENT)
 public final class SolarPlacementClient {
     private static final Object INVALID_GHOST = new Object();
@@ -32,7 +31,9 @@ public final class SolarPlacementClient {
         var preview = SolarPanelBlock.preview(mc.player, mc.level, state, hit.getBlockPos(), hit);
         if (preview != null && !preview.valid()) {
             var pos = preview.pos();
-            Outliner.getInstance().showAABB(INVALID_GHOST, new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + .125, pos.getZ() + 1))
+            Outliner.getInstance().showAABB(INVALID_GHOST, new AABB(
+                    pos.getX(), pos.getY(), pos.getZ(),
+                    pos.getX() + 1, pos.getY() + .125, pos.getZ() + 1))
                     .colored(0xE64A3F).disableLineNormals().lineWidth(1 / 32f);
         }
     }

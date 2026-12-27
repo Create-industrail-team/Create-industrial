@@ -24,7 +24,6 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** One staged test owns time/weather changes, avoiding competing solar fixtures. */
 @GameTestHolder(CreateIndustrial.MODID)
 @PrefixGameTestTemplate(false)
 public final class SolarGameTests {
@@ -45,7 +44,9 @@ public final class SolarGameTests {
         h.assertTrue(be.ownedPanels() == panels, "owned panel count: " + be.ownedPanels() + " expected " + panels);
         h.assertTrue(be.totalCapacity() == expected, "solar SU: " + be.totalCapacity() + " expected " + expected);
         h.assertTrue(be.calculateAddedStressCapacity() * SolarRules.RPM == expected, "capacity/RPM conversion is wrong");
-        if (expected > 0) h.assertTrue(be.getOrCreateNetwork().calculateCapacity() == expected, "Create network does not receive exact total SU");
+        if (expected > 0)
+            h.assertTrue(be.getOrCreateNetwork().calculateCapacity() == expected,
+                    "Create network does not receive exact total SU");
     }
 
     @GameTest(template = "empty", timeoutTicks = 260, batch = "solar")
@@ -63,7 +64,9 @@ public final class SolarGameTests {
         for (Direction face : Direction.Plane.HORIZONTAL) {
             var state = CIBlocks.SOLAR_PANEL_OUTPUT.get().defaultBlockState().setValue(SolarPanelOutputBlock.HORIZONTAL_FACING, face);
             h.assertTrue(CIBlocks.SOLAR_PANEL_OUTPUT.get().getRotationAxis(state) == face.getAxis(), "incorrect kinetic output axis");
-            for (Direction side : Direction.values()) h.assertTrue(CIBlocks.SOLAR_PANEL_OUTPUT.get().hasShaftTowards(level, generator, state, side) == (side == face), "unexpected shaft face");
+            for (Direction side : Direction.values())
+                h.assertTrue(CIBlocks.SOLAR_PANEL_OUTPUT.get().hasShaftTowards(level, generator, state, side)
+                        == (side == face), "unexpected shaft face");
         }
         h.runAfterDelay(25, () -> {
             var be = output(h, generator);
@@ -102,7 +105,8 @@ public final class SolarGameTests {
             capacity(h, output(h, generator), 33, 0);
             for (int i = 0; i < 33; i++) level.removeBlock(panel(origin, i).above(2), false);
             BlockPos second = panel(origin, 32).below();
-            level.setBlock(second, CIBlocks.SOLAR_PANEL_OUTPUT.get().defaultBlockState().setValue(SolarPanelOutputBlock.HORIZONTAL_FACING, Direction.SOUTH), 3);
+            level.setBlock(second, CIBlocks.SOLAR_PANEL_OUTPUT.get().defaultBlockState()
+                    .setValue(SolarPanelOutputBlock.HORIZONTAL_FACING, Direction.SOUTH), 3);
         });
         h.runAfterDelay(125, () -> {
             var first = output(h, generator);
@@ -121,7 +125,6 @@ public final class SolarGameTests {
             var saved = be.saveWithFullMetadata(level.registryAccess());
             var restored = BlockEntity.loadStatic(generator, level.getBlockState(generator), saved, level.registryAccess());
             h.assertTrue(restored instanceof SolarPanelOutputBlockEntity, "saved output failed to load");
-            // Replace the actual entity through normal removal; its old network is detached first.
             level.removeBlockEntity(generator);
             level.setBlockEntity(restored);
             level.setDayTime(18000);
@@ -129,7 +132,6 @@ public final class SolarGameTests {
         h.runAfterDelay(175, () -> {
             capacity(h, output(h, generator), 33, 0);
             level.setDayTime(6000);
-            // Break the sole connector to the remote row: disconnected decoration cannot contribute.
             for (int i = 1; i < 33; i++) level.removeBlock(panel(origin, i), false);
         });
         h.runAfterDelay(200, () -> {
@@ -169,7 +171,8 @@ public final class SolarGameTests {
         var hit = new BlockHitResult(Vec3.atCenterOf(panel).add(.49, 0, 0), Direction.UP, panel, false);
         var preview = SolarPanelBlock.preview(player, level, state, panel, hit);
         h.assertTrue(preview != null && preview.valid(), "adjacent panel ghost missing");
-        h.assertTrue(preview.pos().getY() == panel.getY() && preview.facing() == Direction.EAST, "panel ghost failed to snap/match orientation");
+        h.assertTrue(preview.pos().getY() == panel.getY() && preview.facing() == Direction.EAST,
+                "panel ghost failed to snap/match orientation");
         h.assertTrue(level.getBlockState(preview.pos()).isAir(), "ghost created a real block");
         for (Direction side : Direction.Plane.HORIZONTAL) level.setBlock(panel.relative(side), Blocks.STONE.defaultBlockState(), 3);
         var blocked = SolarPanelBlock.preview(player, level, state, panel, hit);

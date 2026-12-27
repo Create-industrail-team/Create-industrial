@@ -6,7 +6,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Bounded planar connectivity, independent of Minecraft so ownership can be tested exhaustively. */
 public final class SolarTopology {
     public record Cell(int x, int z) implements Comparable<Cell> {
         public List<Cell> neighbors() {
@@ -37,7 +36,7 @@ public final class SolarTopology {
 
     private SolarTopology() {}
 
-    /** Select the first 33 nearest connected panels; equal-distance cells use world coordinates. */
+    // Break distance ties by coordinate so the same panels win after a reload.
     public static List<Cell> selected(Access world, List<Cell> seeds) {
         List<Cell> selected = new ArrayList<>();
         Set<Cell> seen = new HashSet<>();
@@ -57,7 +56,7 @@ public final class SolarTopology {
         return List.copyOf(selected);
     }
 
-    /** Closest eligible output wins. A 33-panel chain can reach at most 32 panel-to-panel steps. */
+    // Stop at the first distance with an eligible output.
     public static Output owner(Access world, Cell panel) {
         Set<Cell> seen = new HashSet<>();
         List<Cell> frontier = List.of(panel);

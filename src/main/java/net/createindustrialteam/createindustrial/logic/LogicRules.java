@@ -2,7 +2,6 @@ package net.createindustrialteam.createindustrial.logic;
 
 import java.util.Objects;
 
-/** Truth tables for 0-15 redstone inputs and 0/15 output. */
 public final class LogicRules {
     public enum Operation {
         AND, OR, XOR, NOT, NAND, NOR, XNOR

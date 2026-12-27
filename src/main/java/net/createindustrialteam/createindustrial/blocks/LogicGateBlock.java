@@ -36,7 +36,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.event.EventHooks;
 
-/** Redstone logic gate with rear and side inputs and a front output. */
 public class LogicGateBlock extends HorizontalDirectionalBlock {
     public enum Mode implements StringRepresentable {
         AND(LogicRules.Operation.AND),
@@ -100,7 +99,6 @@ public class LogicGateBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        // The saved facing points out of the gate.
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection());
     }
 
@@ -140,7 +138,7 @@ public class LogicGateBlock extends HorizontalDirectionalBlock {
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos,
                             Direction requestedSide) {
-        // Minecraft queries the side opposite the physical output.
+        // Minecraft queries signals from the receiver's side.
         return state.getValue(POWERED)
                 && requestedSide == state.getValue(FACING).getOpposite() ? 15 : 0;
     }
