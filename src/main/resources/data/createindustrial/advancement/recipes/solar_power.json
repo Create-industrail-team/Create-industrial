@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createindustrial:silicon_wafer",
+              "createindustrial:solar_panel"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "createindustrial:solar_panel",
+      "createindustrial:solar_panel_from_ingots",
+      "createindustrial:solar_panel_output",
+      "createindustrial:solar_panel_output_from_ingots"
+    ]
+  }
+}

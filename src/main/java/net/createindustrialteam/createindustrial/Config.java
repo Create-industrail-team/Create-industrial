@@ -6,8 +6,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-// An example config class. This is not required, but it's a good idea to have one to keep your config organized.
-// Demonstrates how to use Neo's config APIs
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
@@ -39,6 +37,35 @@ public class Config {
     public static final ModConfigSpec.IntValue BLAST_SMOKE = BUILDER
             .comment("Particles per smoke burst for an active blast furnace. 0 disables the main plume.")
             .defineInRange("foundry.smokeParticles", 8, 0, 24);
+
+    public static final ModConfigSpec.DoubleValue WIND_PLAINS = windMultiplier("plains", 1.0);
+    public static final ModConfigSpec.DoubleValue WIND_MOUNTAINS = windMultiplier("mountains", 1.3);
+    public static final ModConfigSpec.DoubleValue WIND_OCEAN = windMultiplier("ocean", 1.15);
+    public static final ModConfigSpec.DoubleValue WIND_FOREST = windMultiplier("forest", 0.65);
+    public static final ModConfigSpec.DoubleValue WIND_OTHER = windMultiplier("other", 0.8);
+    public static final ModConfigSpec.IntValue WIND_LOW_HEIGHT = BUILDER
+            .comment("Altitude at or below which the low wind factor applies.")
+            .defineInRange("wind.lowHeight", 48, -64, 319);
+    public static final ModConfigSpec.IntValue WIND_HIGH_HEIGHT = BUILDER
+            .comment("Altitude at or above which the high wind factor applies; must exceed lowHeight.")
+            .defineInRange("wind.highHeight", 192, -63, 320);
+    public static final ModConfigSpec.DoubleValue WIND_LOW_FACTOR = BUILDER
+            .defineInRange("wind.lowHeightFactor", 0.65, 0.0, 2.0);
+    public static final ModConfigSpec.DoubleValue WIND_HIGH_FACTOR = BUILDER
+            .defineInRange("wind.highHeightFactor", 1.25, 0.0, 2.0);
+    public static final ModConfigSpec.IntValue WIND_MAX_RPM = BUILDER
+            .comment("Absolute industrial windmill speed limit. Create capacity is multiplied by RPM once.")
+            .defineInRange("wind.maxRpm", 64, 1, 64);
+    public static final ModConfigSpec.IntValue WIND_CHECK_TICKS = BUILDER
+            .comment("Ticks between server-side biome/altitude checks; rotor blocks are counted only on attachment.")
+            .defineInRange("wind.checkTicks", 40, 20, 60);
+    public static final ModConfigSpec.BooleanValue WIND_DISABLE_CEILING = BUILDER
+            .comment("Disable industrial wind generation in dimensions with a ceiling, including the Nether.")
+            .define("wind.disableInCeilingDimensions", true);
+
+    private static ModConfigSpec.DoubleValue windMultiplier(String biome, double value) {
+        return BUILDER.defineInRange("wind.biome." + biome, value, 0.0, 2.0);
+    }
 
     static final ModConfigSpec SPEC = BUILDER.build();
 

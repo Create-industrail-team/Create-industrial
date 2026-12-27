@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "createindustrial:logic_gates",
+  "pattern": [" T ", " R ", "SSS"],
+  "key": {
+    "R": {"item": "minecraft:redstone"},
+    "T": {"item": "minecraft:redstone_torch"},
+    "S": {"item": "minecraft:smooth_stone"}
+  },
+  "result": {"id": "createindustrial:logic_gate_not", "count": 1}
+}

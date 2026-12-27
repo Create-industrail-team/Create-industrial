@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 0
+    },
+    "facing=east,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 270
+    },
+    "facing=north,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 0
+    },
+    "facing=east,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 90
+    },
+    "facing=south,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 180
+    },
+    "facing=west,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 270
+    }
+  }
+}

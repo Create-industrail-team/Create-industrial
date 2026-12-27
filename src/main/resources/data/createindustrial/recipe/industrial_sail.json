@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createindustrial:turbine_blade"
+    },
+    {
+      "item": "createindustrial:aluminium_sheet"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "id": "createindustrial:industrial_sail",
+    "count": 2
+  }
+}

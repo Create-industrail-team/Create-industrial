@@ -1,0 +1,132 @@
+{
+  "variants": {
+    "facing=north,mode=and,powered=false": {
+      "model": "createindustrial:block/logic_gate_and",
+      "y": 0
+    },
+    "facing=east,mode=and,powered=false": {
+      "model": "createindustrial:block/logic_gate_and",
+      "y": 90
+    },
+    "facing=south,mode=and,powered=false": {
+      "model": "createindustrial:block/logic_gate_and",
+      "y": 180
+    },
+    "facing=west,mode=and,powered=false": {
+      "model": "createindustrial:block/logic_gate_and",
+      "y": 270
+    },
+    "facing=north,mode=and,powered=true": {
+      "model": "createindustrial:block/logic_gate_and_on",
+      "y": 0
+    },
+    "facing=east,mode=and,powered=true": {
+      "model": "createindustrial:block/logic_gate_and_on",
+      "y": 90
+    },
+    "facing=south,mode=and,powered=true": {
+      "model": "createindustrial:block/logic_gate_and_on",
+      "y": 180
+    },
+    "facing=west,mode=and,powered=true": {
+      "model": "createindustrial:block/logic_gate_and_on",
+      "y": 270
+    },
+    "facing=north,mode=or,powered=false": {
+      "model": "createindustrial:block/logic_gate_or",
+      "y": 0
+    },
+    "facing=east,mode=or,powered=false": {
+      "model": "createindustrial:block/logic_gate_or",
+      "y": 90
+    },
+    "facing=south,mode=or,powered=false": {
+      "model": "createindustrial:block/logic_gate_or",
+      "y": 180
+    },
+    "facing=west,mode=or,powered=false": {
+      "model": "createindustrial:block/logic_gate_or",
+      "y": 270
+    },
+    "facing=north,mode=or,powered=true": {
+      "model": "createindustrial:block/logic_gate_or_on",
+      "y": 0
+    },
+    "facing=east,mode=or,powered=true": {
+      "model": "createindustrial:block/logic_gate_or_on",
+      "y": 90
+    },
+    "facing=south,mode=or,powered=true": {
+      "model": "createindustrial:block/logic_gate_or_on",
+      "y": 180
+    },
+    "facing=west,mode=or,powered=true": {
+      "model": "createindustrial:block/logic_gate_or_on",
+      "y": 270
+    },
+    "facing=north,mode=xor,powered=false": {
+      "model": "createindustrial:block/logic_gate_xor",
+      "y": 0
+    },
+    "facing=east,mode=xor,powered=false": {
+      "model": "createindustrial:block/logic_gate_xor",
+      "y": 90
+    },
+    "facing=south,mode=xor,powered=false": {
+      "model": "createindustrial:block/logic_gate_xor",
+      "y": 180
+    },
+    "facing=west,mode=xor,powered=false": {
+      "model": "createindustrial:block/logic_gate_xor",
+      "y": 270
+    },
+    "facing=north,mode=xor,powered=true": {
+      "model": "createindustrial:block/logic_gate_xor_on",
+      "y": 0
+    },
+    "facing=east,mode=xor,powered=true": {
+      "model": "createindustrial:block/logic_gate_xor_on",
+      "y": 90
+    },
+    "facing=south,mode=xor,powered=true": {
+      "model": "createindustrial:block/logic_gate_xor_on",
+      "y": 180
+    },
+    "facing=west,mode=xor,powered=true": {
+      "model": "createindustrial:block/logic_gate_xor_on",
+      "y": 270
+    },
+    "facing=north,mode=not,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 0
+    },
+    "facing=east,mode=not,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 90
+    },
+    "facing=south,mode=not,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 180
+    },
+    "facing=west,mode=not,powered=false": {
+      "model": "createindustrial:block/logic_gate_not",
+      "y": 270
+    },
+    "facing=north,mode=not,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 0
+    },
+    "facing=east,mode=not,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 90
+    },
+    "facing=south,mode=not,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 180
+    },
+    "facing=west,mode=not,powered=true": {
+      "model": "createindustrial:block/logic_gate_not_on",
+      "y": 270
+    }
+  }
+}

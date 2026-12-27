@@ -1,0 +1,6 @@
+{
+  "parent": "createindustrial:block/logic_gate_base",
+  "textures": {
+    "symbol": "createindustrial:block/logic_gate_and"
+  }
+}

@@ -4,18 +4,17 @@ import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlockEntity;
-import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverRenderer;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverVisual;
 import net.createindustrialteam.createindustrial.foundry.BlastFurnaceBlockEntity;
 import net.createindustrialteam.createindustrial.foundry.FurnaceConnections;
+import net.createindustrialteam.createindustrial.solar.SolarPanelOutputBlockEntity;
+import net.createindustrialteam.createindustrial.wind.IndustrialWindmillBearingBlockEntity;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class CIBlockEntities {
@@ -31,10 +30,17 @@ public class CIBlockEntities {
             .renderer(() -> LaserEngraverVisual::new)
             .register();
 
-
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlastFurnaceBlockEntity>> BLAST_FURNACE =
             BLOCK_ENTITY_TYPES.register("blast_furnace", () -> BlockEntityType.Builder.of(
                     BlastFurnaceBlockEntity::new, CIBlocks.BLAST_FURNACE_HATCH.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelOutputBlockEntity>> SOLAR_OUTPUT =
+            BLOCK_ENTITY_TYPES.register("solar_panel_output", () -> BlockEntityType.Builder.of(
+                    SolarPanelOutputBlockEntity::new, CIBlocks.SOLAR_PANEL_OUTPUT.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IndustrialWindmillBearingBlockEntity>> INDUSTRIAL_WINDMILL =
+            BLOCK_ENTITY_TYPES.register("industrial_windmill_bearing", () -> BlockEntityType.Builder.of(
+                    IndustrialWindmillBearingBlockEntity::new, CIBlocks.INDUSTRIAL_WINDMILL_BEARING.get()).build(null));
 
     public static void register(IEventBus modEventBus) {
         BLOCK_ENTITY_TYPES.register(modEventBus);

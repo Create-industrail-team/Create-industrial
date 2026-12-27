@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createindustrial:aluminium_sheet",
+              "createindustrial:turbine_blade"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "createindustrial:turbine_blade",
+      "createindustrial:blade_windmill_sail",
+      "createindustrial:industrial_sail",
+      "createindustrial:industrial_windmill_bearing"
+    ]
+  }
+}

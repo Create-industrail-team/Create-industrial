@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createindustrial:block/industrial_windmill_bearing",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "createindustrial:block/industrial_windmill_bearing",
+      "y": 90,
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createindustrial:block/industrial_windmill_bearing",
+      "y": 180,
+      "x": 90
+    },
+    "facing=west": {
+      "model": "createindustrial:block/industrial_windmill_bearing",
+      "y": 270,
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createindustrial:block/industrial_windmill_bearing"
+    },
+    "facing=down": {
+      "model": "createindustrial:block/industrial_windmill_bearing",
+      "x": 180
+    }
+  }
+}

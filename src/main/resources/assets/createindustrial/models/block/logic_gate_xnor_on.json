@@ -1,0 +1,6 @@
+{
+  "parent": "createindustrial:block/logic_gate_xnor",
+  "textures": {
+    "output_trace": "minecraft:block/redstone_block"
+  }
+}

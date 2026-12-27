@@ -86,19 +86,19 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                     .addCriterion("has_aluminium", InventoryChangeTrigger.TriggerInstance.hasItems(CIItems.ALUMINIUM_INGOT.get()))
                     .save(saver, ResourceLocation.fromNamespaceAndPath("createindustrial", "aluminium_ingot"), existingFileHelper);
 
-            AdvancementHolder WindTurbo= Advancement.Builder.advancement()
+            Advancement.Builder.advancement()
                     .parent(AlumAdv)
                     .display(
-                            Items.DIRT, // TODO: add once commited!!!
+                            CIItems.INDUSTRIAL_SAIL.get(),
                             Component.translatable("advancements.createindustrial.wind_turbine.title"),
                             Component.translatable("advancements.createindustrial.wind_turbine.description"),
-                            null, // Background is always null for non-root advancements
+                            null,
                             AdvancementType.GOAL,
-                            true,  // showToast
-                            true,  // announceToChat
-                            false  // hidden
+                            true,
+                            true,
+                            false
                     )
-                    .addCriterion("has_wind_turbine", InventoryChangeTrigger.TriggerInstance.hasItems(Items.DIRT))
+                    .addCriterion("has_wind_turbine", InventoryChangeTrigger.TriggerInstance.hasItems(CIItems.INDUSTRIAL_SAIL.get()))
                     .save(saver, ResourceLocation.fromNamespaceAndPath("createindustrial", "wind_turbine"), existingFileHelper);
 
 
@@ -180,19 +180,19 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                     .addCriterion("sili_chip_adv", InventoryChangeTrigger.TriggerInstance.hasItems(CIItems.SILICON_CHIP.get()))
                     .save(saver, ResourceLocation.fromNamespaceAndPath("createindustrial", "sili_chip_adv"), existingFileHelper);
 
-            AdvancementHolder SolarPanel = Advancement.Builder.advancement()
+            Advancement.Builder.advancement()
                     .parent(SiliconAdv)
                     .display(
-                            Items.DIRT, //TODO:add once commited
+                            CIItems.SOLAR_PANEL_OUTPUT.get(),
                             Component.translatable("advancements.createindustrial.solar_panel.title"),
                             Component.translatable("advancements.createindustrial.solar_panel.description"),
-                            null, // Background is always null for non-root advancements
+                            null,
                             AdvancementType.GOAL,
-                            true,  // showToast
-                            true,  // announceToChat
-                            false  // hidden
+                            true,
+                            true,
+                            false
                     )
-                    .addCriterion("solar_panel", InventoryChangeTrigger.TriggerInstance.hasItems(Items.DIRT))
+                    .addCriterion("solar_panel", InventoryChangeTrigger.TriggerInstance.hasItems(CIItems.SOLAR_PANEL_OUTPUT.get()))
                     .save(saver, ResourceLocation.fromNamespaceAndPath("createindustrial", "solar_panel"), existingFileHelper);
 
 
