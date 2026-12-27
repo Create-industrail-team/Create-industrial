@@ -126,7 +126,8 @@ public class CIItems {
 
     public static final DeferredItem<Item> TERRA_MUSIC_DISC =
             ITEMS.register("terra_music_disc",
-                    ()->new Item( new Item.Properties().rarity(Rarity.RARE).jukeboxPlayable(CIModSounds.TERRA_SONG_KEY).stacksTo(1)));
+                    () -> new Item(new Item.Properties().rarity(Rarity.RARE)
+                            .jukeboxPlayable(CIModSounds.TERRA_SONG_KEY).stacksTo(1)));
 
     public static final DeferredItem<BlockItem> BLAST_FURNACE_HATCH =
             ITEMS.registerSimpleBlockItem(CIBlocks.BLAST_FURNACE_HATCH);
@@ -135,6 +136,6 @@ public class CIItems {
             ITEMS.register("welder", () -> new WelderItem(new Item.Properties().durability(256)));
 
     public static void register(IEventBus modEventBus) {
-            ITEMS.register(modEventBus);
+        ITEMS.register(modEventBus);
     }
 }

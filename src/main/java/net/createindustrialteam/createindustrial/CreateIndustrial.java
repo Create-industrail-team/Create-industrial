@@ -26,7 +26,7 @@ public class CreateIndustrial {
     private static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MODID);
 
     public CreateIndustrial(IEventBus eventBus, ModContainer modContainer) {
-       REGISTRATE.registerEventListeners(eventBus);
+        REGISTRATE.registerEventListeners(eventBus);
 
         CIModSounds.SOUND_EVENTS.register(eventBus);
         CICreativeModeTabs.register(eventBus);
@@ -39,7 +39,6 @@ public class CreateIndustrial {
 
         eventBus.addListener(this::commonSetup);
         eventBus.addListener(this::addCreative);
-        eventBus.addListener(EventPriority.HIGHEST, CIDatagen::gatherDataHighPriority);
         eventBus.addListener(EventPriority.LOWEST, CIDatagen::gatherData);
 
         NeoForge.EVENT_BUS.register(this);

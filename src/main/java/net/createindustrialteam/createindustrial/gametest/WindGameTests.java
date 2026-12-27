@@ -158,7 +158,11 @@ public final class WindGameTests {
         for (Direction facing : Direction.values()) {
             var state = northPanel.setValue(BlockStateProperties.FACING, facing);
             var shape = state.getCollisionShape(level, panel, CollisionContext.empty()).bounds();
-            double size = switch (facing.getAxis()) { case X -> shape.getXsize(); case Y -> shape.getYsize(); case Z -> shape.getZsize(); };
+            double size = switch (facing.getAxis()) {
+                case X -> shape.getXsize();
+                case Y -> shape.getYsize();
+                case Z -> shape.getZsize();
+            };
             helper.assertTrue(Math.abs(size - .25) < .00001, "panel collision does not match the four-pixel blade for " + facing);
         }
         level.setBlock(clothPos, AllBlocks.SAIL.getDefaultState().setValue(BlockStateProperties.FACING, Direction.NORTH), 3);
