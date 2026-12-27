@@ -4,6 +4,7 @@ package net.createindustrialteam.createindustrial.data.blocks;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
 import net.createindustrialteam.createindustrial.CIBlocks;
+import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
@@ -71,11 +72,7 @@ public class CIBlockDataGen extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
 
-        //Items (yes i know imtes in blockdatagens im too fucking lazy
 
-
-
-        // Normal blocks
         addSimpleBlock(CIBlocks.BLOCK_OF_ALUMINIUM.get(), "block_of_aluminium");
         addSimpleBlock(CIBlocks.BLOCK_OF_STEEL.get(), "block_of_steel");
         addSimpleBlock(CIBlocks.BAUXITE_ORE.get(), "bauxite_ore");

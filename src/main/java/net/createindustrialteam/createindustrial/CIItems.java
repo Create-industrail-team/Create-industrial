@@ -8,6 +8,7 @@ import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.apache.logging.log4j.core.appender.DefaultErrorHandler;
 
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
@@ -102,6 +103,8 @@ public class CIItems {
             ITEMS.registerSimpleItem("silicon_crystal");
 
 
+    public static final DeferredItem<BlockItem> LASER_ENGRAVER =
+            ITEMS.registerSimpleBlockItem("laser_engraver", CIBlocks.LASER_ENGRAVER);
 
 
     public static final DeferredItem<Item> TERRA_MUSIC_DISC =

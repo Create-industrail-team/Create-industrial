@@ -44,6 +44,21 @@
   "advancements.createindustrial.reinf_concrete.title": "Stronger Concrete",
   "advancements.createindustrial.reinf_concrete.description": "Make Reinforced Concrete which they have an higher Blast Resistance to Regular Concrete",
 
+  "advancements.createindustrial.solar_panel.title": "Taste the Sun!",
+  "advancements.createindustrial.solar_panel.description": "Start a Solar Panel Array by Adding a Solar Panel Output at the bottom of the Panels",
+
+  "advancements.createindustrial.silicon_chip.title": "Smart Rocks",
+  "advancements.createindustrial.silicon_chip.description": "Refine Sand into Silicon Wafers Print them and Cut them into Chips",
+
+  "advancements.createindustrial.mech_spout.title": "Who needs Mechanical Saws?",
+  "advancements.createindustrial.mech_spout.description": "Craft a Mechanical Spout, Your first very useful Machine",
+
+
+  "advancements.createindustrial.wind_turbine.title": "Fancy Windmill",
+  "advancements.createindustrial.wind_turbine.description": " Start a Wind Turbine by Adding Wind Turbine Sails to a Windmill Bearing",
+
+  "advancements.createindustrial.laser_engraver.title": "Inkless Printer",
+  "advancements.createindustrial.laser_engraver.description": "Craft the Laser Engraver",
 
 
 

@@ -145,8 +145,6 @@ public class CIBlocks {
                     .properties(BlockBehaviour.Properties::noOcclusion)
                     .transform(axeOrPickaxe())
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
-                    .item(AssemblyOperatorBlockItem::new)
-                    .transform(customItemModel())
                     .register();
 
 
