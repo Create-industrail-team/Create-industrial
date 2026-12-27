@@ -3,6 +3,7 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [64, 64],
 	"textures": {
+		"panels": "createindustrial:block/laser_engraver/panels",
 		"0": "create:block/axis",
 		"1": "create:block/axis_top",
 		"particle": "create:block/brass_casing",
@@ -14,9 +15,9 @@
 			"to": [2, 16, 16],
 			"faces": {
 				"north": {"uv": [11, 0, 11.5, 3.5], "texture": "#body"},
-				"east": {"uv": [0, 0, 4, 3.5], "texture": "#body"},
+				"east": {"uv": [0, 0, 4, 3.5], "texture": "#panels"},
 				"south": {"uv": [2, 11, 2.5, 14.5], "texture": "#body"},
-				"west": {"uv": [0, 3.5, 4, 7], "texture": "#body"},
+				"west": {"uv": [0, 0, 4, 3.5], "texture": "#panels"},
 				"up": {"uv": [0, 11, 0.5, 15], "texture": "#body"},
 				"down": {"uv": [0.5, 11, 1, 15], "texture": "#body"}
 			}
@@ -27,9 +28,9 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [14, 0, 0]},
 			"faces": {
 				"north": {"uv": [2.5, 11, 3, 14.5], "texture": "#body"},
-				"east": {"uv": [4, 0, 8, 3.5], "texture": "#body"},
+				"east": {"uv": [0, 0, 4, 3.5], "texture": "#panels"},
 				"south": {"uv": [3, 11, 3.5, 14.5], "texture": "#body"},
-				"west": {"uv": [4, 3.5, 8, 7], "texture": "#body"},
+				"west": {"uv": [0, 0, 4, 3.5], "texture": "#panels"},
 				"up": {"uv": [1, 11, 1.5, 15], "texture": "#body"},
 				"down": {"uv": [1.5, 11, 2, 15], "texture": "#body"}
 			}

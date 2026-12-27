@@ -5,7 +5,6 @@ import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIBlockEntities;
 import net.createindustrialteam.createindustrial.blocks.FurnaceScale;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -178,24 +177,30 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         return true;
     }
 
-    // Progressbar
-
-    public static String makeProgressBar(int length, int MaxValue, int Value) {
-        int filled = Math.clamp(length, 0, Mth.roundToward(Value * 100 / MaxValue, 1) / length);
-        // i think this is the math sry i failed school math as yall can tell
+    public static String makeProgressBar(int length, int maxValue, int value) {
+        int filled = Math.clamp((long) value * length / maxValue, 0, length);
         return "█".repeat(filled) + "▒".repeat(length - filled);
     }
 
-        @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
+    private ChatFormatting heatColor() {
+        int percent = Math.round(temperatureC * 100f / FurnaceRules.MAX_C);
+        if (percent >= 85) return ChatFormatting.WHITE;
+        if (percent >= 65) return ChatFormatting.YELLOW;
+        if (percent >= 40) return ChatFormatting.GOLD;
+        if (percent >= 20) return ChatFormatting.RED;
+        if (percent >= 5) return ChatFormatting.DARK_RED;
+        return ChatFormatting.GRAY;
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
         if (!assembled()) return false;
-        tooltip.add(Component.literal("   " + (large() ? "Large Blast Furnace" : "Blast Furnace")).withStyle(ChatFormatting.GOLD));
+        String title = large() ? "Large Blast Furnace" : "Blast Furnace";
+        tooltip.add(Component.literal("   " + title).withStyle(ChatFormatting.GOLD));
 
-        int HeatProcent = Math.round((float) (temperatureC * 100) /FurnaceRules.MAX_C);
-        ChatFormatting HeatColor = FurnaceRules.HEAT_PROCENT_COLOR_MAP.floorEntry(HeatProcent).getValue();
-
-        tooltip.add(Component.literal("Heat:").withStyle(HeatColor));
-        tooltip.add(Component.literal("  "+makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)).withStyle(HeatColor));
-
+        ChatFormatting color = heatColor();
+        tooltip.add(Component.literal("Heat:").withStyle(color));
+        tooltip.add(Component.literal("  " + makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)).withStyle(color));
 
         String MetalAmountPrefix = (metal == MoltenMetal.NONE ? " " : amountMb + " / " + capacity() + " mB");
         String MoltenTooltip = (metal == MoltenMetal.NONE ? "Empty" : "Molten:  " + metal.getSerializedName())

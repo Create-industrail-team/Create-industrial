@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:smooth_stone"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "createindustrial:logic_gate_and",
+      "createindustrial:logic_gate_or",
+      "createindustrial:logic_gate_xor",
+      "createindustrial:logic_gate_not",
+      "createindustrial:logic_gate_nand",
+      "createindustrial:logic_gate_nor",
+      "createindustrial:logic_gate_xnor"
+    ]
+  }
+}

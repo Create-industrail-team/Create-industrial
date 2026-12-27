@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "SBS",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "createindustrial:aluminium_sheet"
+    },
+    "S": {
+      "item": "createindustrial:steel_ingot"
+    },
+    "B": {
+      "item": "create:windmill_bearing"
+    }
+  },
+  "result": {
+    "id": "createindustrial:industrial_windmill_bearing"
+  }
+}

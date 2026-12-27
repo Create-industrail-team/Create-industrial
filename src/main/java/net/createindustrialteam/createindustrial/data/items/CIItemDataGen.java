@@ -12,7 +12,8 @@ public class CIItemDataGen extends ItemModelProvider {
 
         @Override
         protected void registerModels() {
-            basicItem(CIItems.FIRECLAY.get());
+            withExistingParent("fireclay", mcLoc("block/cube_all"))
+                    .texture("all", modLoc("block/fireclay"));
             basicItem(CIItems.FIREBRICK.get());
 
             basicItem(CIItems.STEEL_PLATE.get());

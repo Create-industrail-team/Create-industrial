@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "createindustrial:silicon_chip"
+    },
+    "A": {
+      "item": "createindustrial:aluminium_ingot"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "CCC",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createindustrial:solar_panel"
+  }
+}

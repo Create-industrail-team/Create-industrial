@@ -2,6 +2,10 @@
   "values": [
     "createindustrial:laser_engraver",
     "createindustrial:refractory_bricks",
-    "createindustrial:blast_furnace_hatch"
+    "createindustrial:blast_furnace_hatch",
+    "createindustrial:solar_panel",
+    "createindustrial:solar_panel_output",
+    "createindustrial:industrial_windmill_bearing",
+    "createindustrial:industrial_sail"
   ]
 }
