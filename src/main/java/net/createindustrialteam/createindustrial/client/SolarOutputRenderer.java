@@ -17,7 +17,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-/** A half shaft matches the only face advertised to Create's kinetic propagation. */
 public final class SolarOutputRenderer extends KineticBlockEntityRenderer<SolarPanelOutputBlockEntity> {
     public SolarOutputRenderer(BlockEntityRendererProvider.Context context) {
         super(context);
@@ -31,6 +30,7 @@ public final class SolarOutputRenderer extends KineticBlockEntityRenderer<SolarP
                 state.getValue(SolarPanelOutputBlock.HORIZONTAL_FACING)),
                 stack, buffers.getBuffer(RenderType.solid()), light);
     }
+
     @EventBusSubscriber(modid = CreateIndustrial.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Registration {
         @SubscribeEvent

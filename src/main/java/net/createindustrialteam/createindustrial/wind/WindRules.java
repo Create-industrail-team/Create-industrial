@@ -1,8 +1,5 @@
 package net.createindustrialteam.createindustrial.wind;
 
-
-
-/** Pure wind calculations: no world, client, time-of-day, randomness, or network state. */
 public final class WindRules {
     public static final int ABSOLUTE_MAX_RPM = 64;
 

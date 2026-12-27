@@ -26,7 +26,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Panels share the orientation of the row being extended. */
 public final class SolarPanelBlock extends Block {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 6, 16);
@@ -47,7 +46,9 @@ public final class SolarPanelBlock extends Block {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         if (!context.getLevel().getFluidState(context.getClickedPos()).isEmpty()) return null;
         var source = context.getLevel().getBlockState(context.getClickedPos().relative(context.getClickedFace().getOpposite()));
-        Direction facing = source.getBlock() instanceof SolarPanelBlock ? source.getValue(FACING) : context.getHorizontalDirection().getOpposite();
+        Direction facing = source.getBlock() instanceof SolarPanelBlock
+                ? source.getValue(FACING)
+                : context.getHorizontalDirection().getOpposite();
         return defaultBlockState().setValue(FACING, facing);
     }
 
@@ -73,7 +74,8 @@ public final class SolarPanelBlock extends Block {
         IPlacementHelper helper = PlacementHelpers.get(PLACEMENT_HELPER);
         if (helper.matchesItem(stack)) {
             // BlockItem.place rechecks the preview against the server world.
-            return helper.getOffset(player, level, state, pos, hit).placeInWorld(level, (BlockItem) stack.getItem(), player, hand, hit);
+            return helper.getOffset(player, level, state, pos, hit)
+                    .placeInWorld(level, (BlockItem) stack.getItem(), player, hand, hit);
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -112,7 +114,9 @@ public final class SolarPanelBlock extends Block {
         @Override
         public PlacementOffset getOffset(Player player, Level level, BlockState state, BlockPos pos, BlockHitResult hit) {
             Preview preview = preview(player, level, state, pos, hit);
-            return preview != null && preview.valid() ? PlacementOffset.success(preview.pos(), s -> s.setValue(FACING, preview.facing())) : PlacementOffset.fail();
+            return preview != null && preview.valid()
+                    ? PlacementOffset.success(preview.pos(), s -> s.setValue(FACING, preview.facing()))
+                    : PlacementOffset.fail();
         }
     }
 }

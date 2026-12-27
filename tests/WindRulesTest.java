@@ -1,6 +1,5 @@
 package net.createindustrialteam.createindustrial.wind;
 
-/** Standalone regression checks; runs with JDK 21 without the Minecraft dependency graph. */
 public final class WindRulesTest {
     private static void check(boolean test, String message) {
         if (!test) throw new AssertionError(message);
@@ -33,7 +32,6 @@ public final class WindRulesTest {
         close(0, WindRules.generatedSpeed(16, 128, 128, Double.NaN, 64), "NaN rejected");
         close(0, WindRules.generatedSpeed(Float.POSITIVE_INFINITY, 128, 128, 1, 64), "infinite speed rejected");
         close(0, WindRules.generatedSpeed(16, 128, 0, 1, 64), "no sails means no generation");
-        // No time or daylight argument exists: identical rotor/environment yields identical day/night output.
         for (int hour = 0; hour < 24; hour++)
             close(metal, WindRules.generatedSpeed(16, 128, 128, 1, 64), "night does not reduce wind");
         for (int y = -100; y <= 400; y++) {

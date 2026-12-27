@@ -1,6 +1,5 @@
 package net.createindustrialteam.createindustrial.solar;
 
-/** Pure production rules: capacity is a total in SU, never a per-RPM value. */
 public final class SolarRules {
     public static final int MAX_PANELS = 33;
     public static final int MAX_CAPACITY = 8192;
@@ -18,7 +17,6 @@ public final class SolarRules {
         return Math.clamp(totalCapacity, 0, MAX_CAPACITY) / (float) RPM;
     }
 
-    /** Vanilla sun angle, with a short smooth dawn/dusk ramp; artificial light is absent. */
     public static double sunlight(boolean dimensionHasSkylight, boolean daytime, double sunAngle,
                                   double rain, double thunder) {
         if (!dimensionHasSkylight || !daytime) return 0;

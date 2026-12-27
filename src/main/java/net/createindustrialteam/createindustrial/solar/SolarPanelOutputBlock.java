@@ -18,7 +18,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The facing property is the single shaft/output face, with solar input on top and other sides. */
 public final class SolarPanelOutputBlock extends HorizontalKineticBlock
         implements IBE<SolarPanelOutputBlockEntity>, IWrenchable {
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
@@ -46,7 +45,6 @@ public final class SolarPanelOutputBlock extends HorizontalKineticBlock
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        // The supplied output housing fills the block behind its front frame.
         return Shapes.block();
     }
 

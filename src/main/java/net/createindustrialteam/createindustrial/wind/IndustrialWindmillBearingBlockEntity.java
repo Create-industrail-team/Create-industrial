@@ -16,7 +16,6 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A real Create rotor; environmental sampling does not replace Create's assembly or kinetic network. */
 public final class IndustrialWindmillBearingBlockEntity extends WindmillBearingBlockEntity {
     private ControlledContraptionEntity countedContraption;
     private int industrialSails, totalSails;
@@ -50,7 +49,6 @@ public final class IndustrialWindmillBearingBlockEntity extends WindmillBearingB
     @Override
     public void attach(ControlledContraptionEntity contraption) {
         super.attach(contraption);
-        // Reconcile the restored kinetic source as soon as Create reconnects an unloaded entity.
         if (level != null && !level.isClientSide() && movedContraption == contraption && running) {
             sampleEnvironment();
             countAttachedRotor();
@@ -61,7 +59,7 @@ public final class IndustrialWindmillBearingBlockEntity extends WindmillBearingB
     @Override
     public float getGeneratedSpeed() {
         if (!running) return 0;
-        // LastGenerated already contains both factors. During reload, multiplying it again compounds output.
+        // The saved speed already includes the sail and wind multipliers.
         if (movedContraption == null) return lastGeneratedSpeed;
         if (!environmentSampled && level != null && !level.isClientSide()) sampleEnvironment();
         countAttachedRotor();
@@ -96,12 +94,15 @@ public final class IndustrialWindmillBearingBlockEntity extends WindmillBearingB
 
     @Override
     protected Block getStressConfigKey() {
-        // Create multiplies the base capacity (normally 512 SU/RPM) by our actual RPM once.
-        // Doubling this value as well as speed would accidentally produce four times the total SU.
+        // The sail bonus already affects RPM, so keep the standard capacity per RPM.
         return AllBlocks.WINDMILL_BEARING.get();
     }
 
-    @Override public boolean isWoodenTop() { return false; }
+    @Override
+    public boolean isWoodenTop() {
+        return false;
+    }
+
     public int industrialSails() { return industrialSails; }
     public int totalSails() { return totalSails; }
     public double environmentMultiplier() { return environment; }
@@ -121,7 +122,6 @@ public final class IndustrialWindmillBearingBlockEntity extends WindmillBearingB
         industrialSails = Math.clamp(tag.getInt("IndustrialSails"), 0, totalSails);
         double stored = tag.getDouble("WindEnvironment");
         environment = Double.isFinite(stored) ? Math.clamp(stored, 0, 4) : 0;
-        // The server resamples after loading; clients only display server-provided values.
         environmentSampled = false;
     }
 
