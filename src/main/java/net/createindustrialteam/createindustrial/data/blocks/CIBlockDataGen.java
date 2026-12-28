@@ -4,7 +4,6 @@ package net.createindustrialteam.createindustrial.data.blocks;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
 import net.createindustrialteam.createindustrial.CIBlocks;
-import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
@@ -78,7 +77,7 @@ public class CIBlockDataGen extends BlockStateProvider {
         addSimpleBlock(CIBlocks.BAUXITE_ORE.get(), "bauxite_ore");
         addSimpleBlock(CIBlocks.REFRACTORY_BRICKS.get(), "refractory_bricks");
         addSimpleBlock(CIBlocks.PLASTERED_REINFORCED_CONCRETE.get(), "plastered_reinforced_concrete");
-        addSimpleBlock(CIBlocks.FIRECLAY_BLOCK.get(), "fireclay_block");
+        addSimpleBlock(CIBlocks.FIRECLAY.get(), "fireclay_block");
 
 
         // Custom sided

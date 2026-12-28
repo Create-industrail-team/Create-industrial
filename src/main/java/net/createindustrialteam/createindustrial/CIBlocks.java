@@ -15,6 +15,9 @@ import net.createindustrialteam.createindustrial.solar.SolarPanelBlock;
 import net.createindustrialteam.createindustrial.solar.SolarPanelOutputBlock;
 import net.createindustrialteam.createindustrial.wind.IndustrialSailBlock;
 import net.createindustrialteam.createindustrial.wind.IndustrialWindmillBearingBlock;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -22,6 +25,8 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.Optional;
 
 import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
@@ -49,8 +54,10 @@ public class CIBlocks {
             BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(2f, 4f)
                     .requiresCorrectToolForDrops().noOcclusion());
 
-    public static final DeferredBlock<LogicGateBlock> LOGIC_GATE =
-            BLOCKS.registerBlock("logic_gate", LogicGateBlock::new, logicGateProperties());
+    // commented out by yassino's request
+
+    //public static final DeferredBlock<LogicGateBlock> LOGIC_GATE = BLOCKS.registerBlock("logic_gate", LogicGateBlock::new, logicGateProperties());
+
     public static final DeferredBlock<LogicGateBlock.Fixed> LOGIC_GATE_AND = gate(LogicGateBlock.Mode.AND);
     public static final DeferredBlock<LogicGateBlock.Fixed> LOGIC_GATE_OR = gate(LogicGateBlock.Mode.OR);
     public static final DeferredBlock<LogicGateBlock.Fixed> LOGIC_GATE_XOR = gate(LogicGateBlock.Mode.XOR);
@@ -93,10 +100,10 @@ public class CIBlocks {
             "reinforced_concrete", BlockBehaviour.Properties.of().sound(SoundType.STONE)
                     .strength(0.9f, 8f).requiresCorrectToolForDrops());
 
-    public static final DeferredBlock<Block> FIRECLAY_BLOCK = BLOCKS.registerSimpleBlock(
-            "fireclay_block", BlockBehaviour.Properties.of().sound(SoundType.SAND)
-                    .strength(0.4f, 2f));
-
+    public static final DeferredBlock<Block> FIRECLAY = BLOCKS.register(
+            "fireclay",
+            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(Blocks.CLAY).noLootTable())
+    );
 
     public static final DeferredBlock<Block> BLOCK_OF_ALUMINIUM = BLOCKS.registerSimpleBlock(
             "block_of_aluminium", BlockBehaviour.Properties.of().sound(SoundType.METAL)

@@ -24,4 +24,5 @@ public class CIBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.WALLS)
                 .add(CIBlocks.REINFORCED_CONCRETE_WALL.get());
     }
+
 }

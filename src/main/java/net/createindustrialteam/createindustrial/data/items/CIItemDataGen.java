@@ -2,10 +2,8 @@ package net.createindustrialteam.createindustrial.data.items;
 
 import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.world.item.BlockItem;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.registries.DeferredItem;
 
 public class CIItemDataGen extends ItemModelProvider {
         public CIItemDataGen(PackOutput output, String modId, ExistingFileHelper existingFileHelper) {
@@ -15,7 +13,7 @@ public class CIItemDataGen extends ItemModelProvider {
         @Override
         protected void registerModels() {
             basicItem(CIItems.FIREBRICK.get());
-            basicItem(CIItems.FIRECLAY.get());
+            basicItem(CIItems.FIRECLAY_BALL.get());
 
             basicItem(CIItems.STEEL_PLATE.get());
             basicItem(CIItems.STEEL_NUGGET.get());
