@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "R": {
-      "item": "createindustrial:silicon_chip"
-    },
     "C": {
       "item": "minecraft:glass"
     },
     "G": {
-      "item": "createindustrial:aluminium_ingot"
+      "item": "createindustrial:aluminium_sheet"
+    },
+    "R": {
+      "item": "createindustrial:silicon_chip"
     },
     "S": {
       "item": "createindustrial:steel_nugget"

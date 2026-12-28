@@ -16,7 +16,6 @@
     "description": {
       "translate": "advancements.createindustrial.silicon_chip.description"
     },
-    "frame": "goal",
     "icon": {
       "count": 1,
       "id": "createindustrial:silicon_chip"

@@ -16,7 +16,6 @@
     "description": {
       "translate": "advancements.createindustrial.mech_spout.description"
     },
-    "frame": "goal",
     "icon": {
       "count": 1,
       "id": "minecraft:dirt"

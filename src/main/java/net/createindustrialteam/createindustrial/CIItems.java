@@ -21,6 +21,9 @@ public class CIItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(MODID);
 
+    public static final DeferredItem<BlockItem> FIRECLAY_BLOCK =
+            ITEMS.registerSimpleBlockItem("fireclay_block", CIBlocks.FIRECLAY_BLOCK);
+
     public static final DeferredItem<BlockItem> BLOCK_OF_ALUMINIUM =
             ITEMS.registerSimpleBlockItem("block_of_aluminium", CIBlocks.BLOCK_OF_ALUMINIUM);
 
@@ -56,6 +59,8 @@ public class CIItems {
             ITEMS.registerSimpleBlockItem(CIBlocks.INDUSTRIAL_WINDMILL_BEARING);
     public static final DeferredItem<BlockItem> INDUSTRIAL_SAIL =
             ITEMS.registerSimpleBlockItem(CIBlocks.INDUSTRIAL_SAIL);
+
+    //TODO: optimise this shi with like a state or smth idk
     public static final DeferredItem<BlockItem> LOGIC_GATE =
             ITEMS.registerSimpleBlockItem(CIBlocks.LOGIC_GATE);
     public static final DeferredItem<BlockItem> LOGIC_GATE_AND =
@@ -76,11 +81,11 @@ public class CIItems {
     public static final DeferredItem<Item> ALUMINIUM_SHEET = ITEMS.registerSimpleItem("aluminium_sheet");
     public static final DeferredItem<Item> TURBINE_BLADE = ITEMS.registerSimpleItem("turbine_blade");
 
-    public static final DeferredItem<Item> FIREBRICK =
-            ITEMS.registerSimpleItem("firebrick");
-
     public static final DeferredItem<Item> FIRECLAY =
             ITEMS.registerSimpleItem("fireclay");
+
+    public static final DeferredItem<Item> FIREBRICK =
+            ITEMS.registerSimpleItem("firebrick");
 
     public static final DeferredItem<Item> STEEL_NUGGET =
             ITEMS.registerSimpleItem("steel_nugget");
@@ -122,7 +127,7 @@ public class CIItems {
             ITEMS.registerSimpleItem("silicon_crystal");
 
     public static final DeferredItem<BlockItem> LASER_ENGRAVER =
-            ITEMS.registerSimpleBlockItem("laser_engraver", CIBlocks.LASER_ENGRAVER);
+            ITEMS.registerSimpleBlockItem(CIBlocks.LASER_ENGRAVER);
 
     public static final DeferredItem<Item> TERRA_MUSIC_DISC =
             ITEMS.register("terra_music_disc",

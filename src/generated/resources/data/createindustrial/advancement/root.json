@@ -13,7 +13,7 @@
   },
   "display": {
     "announce_to_chat": false,
-    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "background": "createindustrial:textures/gui/advancements/backgrounds/root.png",
     "description": {
       "translate": "advancements.createindustrial.root.description"
     },

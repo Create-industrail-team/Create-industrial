@@ -16,7 +16,6 @@
     "description": {
       "translate": "advancements.createindustrial.solar_panel.description"
     },
-    "frame": "goal",
     "icon": {
       "count": 1,
       "id": "createindustrial:solar_panel_output"

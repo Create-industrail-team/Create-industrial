@@ -2,6 +2,7 @@ package net.createindustrialteam.createindustrial.data;
 
 import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIItems;
+import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
@@ -41,7 +42,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                             CIItems.WELDER.get(),
                             Component.translatable("advancements.createindustrial.root.title"),
                             Component.translatable("advancements.createindustrial.root.description"),
-                            ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
+                            ResourceLocation.fromNamespaceAndPath(CreateIndustrial.MODID,"textures/gui/advancements/backgrounds/root.png"),
                             AdvancementType.TASK,
                             false,
                             false,
@@ -102,7 +103,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                             Component.translatable("advancements.createindustrial.steel_ingot.title"),
                             Component.translatable("advancements.createindustrial.steel_ingot.description"),
                             null,
-                            AdvancementType.GOAL,
+                            AdvancementType.TASK,
                             true,
                             true,
                             false
@@ -147,7 +148,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                             Component.translatable("advancements.createindustrial.mech_spout.title"),
                             Component.translatable("advancements.createindustrial.mech_spout.description"),
                             null,
-                            AdvancementType.GOAL,
+                            AdvancementType.TASK,
                             true,
                             true,
                             false
@@ -162,7 +163,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                             Component.translatable("advancements.createindustrial.silicon_chip.title"),
                             Component.translatable("advancements.createindustrial.silicon_chip.description"),
                             null,
-                            AdvancementType.GOAL,
+                            AdvancementType.TASK,
                             true,
                             true,
                             false
@@ -177,7 +178,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                             Component.translatable("advancements.createindustrial.solar_panel.title"),
                             Component.translatable("advancements.createindustrial.solar_panel.description"),
                             null,
-                            AdvancementType.GOAL,
+                            AdvancementType.TASK,
                             true,
                             true,
                             false

@@ -2,8 +2,10 @@ package net.createindustrialteam.createindustrial.data.items;
 
 import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.BlockItem;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 public class CIItemDataGen extends ItemModelProvider {
         public CIItemDataGen(PackOutput output, String modId, ExistingFileHelper existingFileHelper) {
@@ -12,9 +14,8 @@ public class CIItemDataGen extends ItemModelProvider {
 
         @Override
         protected void registerModels() {
-            withExistingParent("fireclay", mcLoc("block/cube_all"))
-                    .texture("all", modLoc("block/fireclay"));
             basicItem(CIItems.FIREBRICK.get());
+            basicItem(CIItems.FIRECLAY.get());
 
             basicItem(CIItems.STEEL_PLATE.get());
             basicItem(CIItems.STEEL_NUGGET.get());
@@ -34,7 +35,9 @@ public class CIItemDataGen extends ItemModelProvider {
 
             basicItem(CIItems.TERRA_MUSIC_DISC.get());
 
-
             handheldItem(CIItems.WELDER.get());
-        }
+
+
+    }
+
     }

@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "item": "minecraft:glass"
+    "A": {
+      "item": "createindustrial:aluminium_ingot"
     },
     "C": {
       "item": "createindustrial:silicon_chip"
     },
-    "A": {
-      "item": "createindustrial:aluminium_ingot"
+    "G": {
+      "item": "minecraft:glass"
     }
   },
   "pattern": [

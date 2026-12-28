@@ -78,6 +78,7 @@ public class CIBlockDataGen extends BlockStateProvider {
         addSimpleBlock(CIBlocks.BAUXITE_ORE.get(), "bauxite_ore");
         addSimpleBlock(CIBlocks.REFRACTORY_BRICKS.get(), "refractory_bricks");
         addSimpleBlock(CIBlocks.PLASTERED_REINFORCED_CONCRETE.get(), "plastered_reinforced_concrete");
+        addSimpleBlock(CIBlocks.FIRECLAY_BLOCK.get(), "fireclay_block");
 
 
         // Custom sided

@@ -16,7 +16,6 @@
     "description": {
       "translate": "advancements.createindustrial.steel_ingot.description"
     },
-    "frame": "goal",
     "icon": {
       "count": 1,
       "id": "createindustrial:steel_ingot"

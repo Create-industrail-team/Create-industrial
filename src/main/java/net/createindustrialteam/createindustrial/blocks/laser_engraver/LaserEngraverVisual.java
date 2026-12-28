@@ -33,7 +33,7 @@ import org.joml.Quaternionf;
 
 
 
-// TODO: FIX LASER
+
 
 public class LaserEngraverVisual extends ShaftRenderer<LaserEngraverBlockEntity> {
     public LaserEngraverVisual(BlockEntityRendererProvider.Context context) {

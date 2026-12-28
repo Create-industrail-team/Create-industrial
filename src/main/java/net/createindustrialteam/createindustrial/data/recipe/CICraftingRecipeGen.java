@@ -29,7 +29,7 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
             .shaped(recipe -> recipe
                     .define('R', CIItems.SILICON_CHIP.get())
                     .define('C', Blocks.GLASS)
-                    .define('G', CIItems.ALUMINIUM_INGOT.get())
+                    .define('G', CIItems.ALUMINIUM_SHEET.get())
                     .define('S', CIItems.STEEL_NUGGET.get())
                     .pattern("GSG")
                     .pattern("CRC")

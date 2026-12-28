@@ -93,6 +93,11 @@ public class CIBlocks {
             "reinforced_concrete", BlockBehaviour.Properties.of().sound(SoundType.STONE)
                     .strength(0.9f, 8f).requiresCorrectToolForDrops());
 
+    public static final DeferredBlock<Block> FIRECLAY_BLOCK = BLOCKS.registerSimpleBlock(
+            "fireclay_block", BlockBehaviour.Properties.of().sound(SoundType.SAND)
+                    .strength(0.4f, 2f));
+
+
     public static final DeferredBlock<Block> BLOCK_OF_ALUMINIUM = BLOCKS.registerSimpleBlock(
             "block_of_aluminium", BlockBehaviour.Properties.of().sound(SoundType.METAL)
                     .strength(0.5f, 1f).requiresCorrectToolForDrops());

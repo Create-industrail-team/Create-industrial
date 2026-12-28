@@ -5,7 +5,7 @@
     "createindustrial:blast_furnace_hatch",
     "createindustrial:solar_panel",
     "createindustrial:solar_panel_output",
-    "createindustrial:industrial_windmill_bearing",
-    "createindustrial:industrial_sail"
+    "createindustrial:industrial_sail",
+    "createindustrial:industrial_windmill_bearing"
   ]
 }
