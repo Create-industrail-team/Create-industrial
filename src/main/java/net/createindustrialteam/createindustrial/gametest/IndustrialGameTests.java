@@ -9,6 +9,9 @@ import net.createindustrialteam.createindustrial.blocks.*;
 import net.createindustrialteam.createindustrial.foundry.*;
 import net.createindustrialteam.createindustrial.items.*;
 import net.createindustrialteam.createindustrial.multiblock.*;
+import net.createindustrialteam.createindustrial.multiblock.BlastFurnace.BlastFurnaceLayout;
+import net.createindustrialteam.createindustrial.multiblock.BlastFurnace.BlastFurnaceMultiblock;
+import net.createindustrialteam.createindustrial.multiblock.BlastFurnace.LargeBlastFurnaceLayout;
 import net.createindustrialteam.createindustrial.network.WelderClickRequest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -66,7 +69,7 @@ public final class IndustrialGameTests {
         for (int y=0;y<4;y++) for (int z=-1;z<=1;z++) for (int x=-1;x<=1;x++)
             level.setBlock(base.offset(x,y,z),Blocks.AIR.defaultBlockState(),3);
         for (int y=0;y<4;y++) for (int z=-1;z<=1;z++) for (int x=-1;x<=1;x++) {
-            var cell=BlastFurnaceLayout.at(x,y,z,facing.getStepX(),facing.getStepZ());
+            var cell= BlastFurnaceLayout.at(x,y,z,facing.getStepX(),facing.getStepZ());
             if (hollow && x==0 && y==1 && z==0) continue;
             if (cell==BlastFurnaceLayout.Cell.FIRECLAY)
                 level.setBlock(base.offset(x,y,z),CIBlocks.REFRACTORY_BRICKS.get().defaultBlockState(),3);

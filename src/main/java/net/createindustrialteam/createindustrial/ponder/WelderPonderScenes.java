@@ -45,13 +45,13 @@ public class WelderPonderScenes extends PonderScene {
         scene.overlay().chaseBoundingBoxOutline(
                 PonderPalette.OUTPUT, "glue", bb, 1
         );
-
         scene.overlay().chaseBoundingBoxOutline(
                 PonderPalette.OUTPUT,
                 "glue",
                 bb.expandTowards(7, 8, 7),
                 60
         );
-        customShowTextAbove(scene, util, "blank 3", pos,15);
+
+        scene.idleSeconds(2);
     };
 };

@@ -1,4 +1,6 @@
-package net.createindustrialteam.createindustrial.multiblock;
+package net.createindustrialteam.createindustrial.multiblock.BlastFurnace;
+
+import net.createindustrialteam.createindustrial.multiblock.VoxelPattern;
 
 /**
  * Blast Furnace blueprint: 29 fireclay bricks, one hatch, six air spaces.

@@ -1,4 +1,6 @@
-package net.createindustrialteam.createindustrial.multiblock;
+package net.createindustrialteam.createindustrial.multiblock.BlastFurnace;
+
+import net.createindustrialteam.createindustrial.multiblock.VoxelPattern;
 
 import java.util.LinkedHashSet;
 import java.util.List;

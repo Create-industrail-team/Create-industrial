@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.Set;
 import net.createindustrialteam.createindustrial.blocks.FurnaceScale;
 
+import net.createindustrialteam.createindustrial.multiblock.BlastFurnace.BlastFurnaceMultiblock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;

@@ -1,4 +1,4 @@
-package net.createindustrialteam.createindustrial.multiblock;
+package net.createindustrialteam.createindustrial.multiblock.BlastFurnace;
 
 /**
  * The actual cell rules for both in-world blast furnaces. Keep this independent

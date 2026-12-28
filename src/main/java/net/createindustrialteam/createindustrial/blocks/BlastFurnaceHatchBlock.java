@@ -3,7 +3,7 @@ package net.createindustrialteam.createindustrial.blocks;
 import com.mojang.serialization.MapCodec;
 import net.createindustrialteam.createindustrial.foundry.BlastFurnaceBlockEntity;
 import net.createindustrialteam.createindustrial.foundry.FurnaceRecipes;
-import net.minecraft.world.item.Items;
+import net.createindustrialteam.createindustrial.multiblock.BlastFurnace.BlastFurnaceMultiblock;
 import net.createindustrialteam.createindustrial.CIBlockEntities;
 import net.createindustrialteam.createindustrial.multiblock.MachineRegistry;
 import net.minecraft.core.BlockPos;
@@ -83,6 +83,7 @@ public final class BlastFurnaceHatchBlock extends BaseEntityBlock implements com
     @Override protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level,
                 BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!state.getValue(ASSEMBLED)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
         // Do not swallow Create wrench actions or normal block placement when
         // holding anything other than recognised coal or raw metal.
         if (!(BlastFurnaceBlockEntity.isFuel(held) || BlastFurnaceBlockEntity.isFlux(held)
@@ -108,7 +109,7 @@ public final class BlastFurnaceHatchBlock extends BaseEntityBlock implements com
     }
     @Override protected void onRemove(BlockState old, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!old.is(next.getBlock()) && level instanceof ServerLevel server) {
-            net.createindustrialteam.createindustrial.multiblock.BlastFurnaceMultiblock
+            BlastFurnaceMultiblock
                     .restorePortsOnControllerBreak(server, pos, old);
             if (level.getBlockEntity(pos) instanceof BlastFurnaceBlockEntity furnace) {
                 furnace.removeSurfaces(server);

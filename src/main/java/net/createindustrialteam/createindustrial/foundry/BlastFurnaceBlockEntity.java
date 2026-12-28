@@ -5,18 +5,23 @@ import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIBlockEntities;
 import net.createindustrialteam.createindustrial.blocks.FurnaceScale;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import net.createindustrialteam.createindustrial.multiblock.BlastFurnace.BlastFurnaceLayout;
+import net.minecraft.core.*;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.InteractionHand;
+
+import java.io.Console;
 import java.util.List;
 import net.createindustrialteam.createindustrial.multiblock.MachineRegistry;
-import net.createindustrialteam.createindustrial.multiblock.BlastFurnaceMultiblock;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
+import net.createindustrialteam.createindustrial.multiblock.BlastFurnace.BlastFurnaceMultiblock;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,6 +37,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.apache.logging.log4j.core.jmx.Server;
 
 /** Server-owned inventory, temperature, melt tank and safe visual-surface lifecycle. */
 public final class BlastFurnaceBlockEntity extends BlockEntity implements WorldlyContainer, IHaveGoggleInformation {
@@ -147,8 +153,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
     }
     /** Item/coal feeding through the hatch, without opening any screen. */
     public boolean acceptHeld(net.minecraft.world.entity.player.Player player, InteractionHand hand) {
-        if (!assembled() || level == null || level.isClientSide()) return false;
-        ItemStack held = player.getItemInHand(hand);
+        if (!assembled() || !(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) return false;        ItemStack held = player.getItemInHand(hand);
         if (held.isEmpty()) return false;
         int slot;
         if (canPlaceItem(FUEL,held)) slot = FUEL;
@@ -162,8 +167,54 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         else inside.grow(1);
         if (!player.getAbilities().instabuild) held.shrink(1);
         setChanged();
+        Direction facing = getBlockState().getValue(BlastFurnaceHatchBlock.FACING);
+        Vec3i normal = facing.getNormal();
+        RandomSource random = level.random;
+
+        int particleCount = 12;
+
+        for (int i = 0; i < particleCount; i++) {
+            double spreadX = (normal.getX() == 0) ? (random.nextDouble() - 0.5) * 0.7 : 0;
+            double spreadY = (random.nextDouble() - 0.5) * 0.7;
+            double spreadZ = (normal.getZ() == 0) ? (random.nextDouble() - 0.5) * 0.7 : 0;
+
+            double spawnX = worldPosition.getX() + 0.5 + (normal.getX() * 0.55) + spreadX;
+            double spawnY = worldPosition.getY() + 0.5 + spreadY;
+            double spawnZ = worldPosition.getZ() + 0.5 + (normal.getZ() * 0.55) + spreadZ;
+
+            double speed = 0.08 + (random.nextDouble() * 0.12);
+            double speedX = normal.getX() * speed + (random.nextDouble() - 0.5) * 0.03;
+            double speedY = 0.02 + (random.nextDouble() * 0.04);
+            double speedZ = normal.getZ() * speed + (random.nextDouble() - 0.5) * 0.03;
+
+
+            ItemParticleOption blockParticle = new ItemParticleOption(
+                    ParticleTypes.ITEM,
+                    held.copyWithCount(1)
+            );
+            serverLevel.sendParticles(
+                    i % 3 == 0 ? blockParticle : ParticleTypes.ASH,
+                    spawnX, spawnY, spawnZ,
+                    0,
+                    speedX, speedY, speedZ,
+                    1.0
+            );
+        }
+
+
+        /*System.out.println("Trying to spawn particles at:" + "\n" +
+                worldPosition.getX() + "\n"+
+                worldPosition.getY() + "\n"+
+                worldPosition.getZ()); */
+
+
+
         level.playSound(null,worldPosition,net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE,
-                SoundSource.BLOCKS,0.35f,1.28f);
+                SoundSource.BLOCKS,0.35f,0.78f);
+
+
+
+
         return true;
     }
     /** Bare-hand click takes an existing ingot, or casts one directly if hot. */
@@ -182,19 +233,22 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
 
     public static String makeProgressBar(int length, int MaxValue, int Value) {
         int filled = Math.clamp(length, 0, Mth.roundToward(Value * 100 / MaxValue, 1) / length);
-        // i think this is the math sry i failed school math as yall can tell
+        // i think this is the math sry
+        // i failed school math as yall can tell
         return "█".repeat(filled) + "▒".repeat(length - filled);
     }
 
         @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
         if (!assembled()) return false;
-        tooltip.add(Component.literal("   " + (large() ? "Large Blast Furnace" : "Blast Furnace")).withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal("      " + (large() ? "Large Blast Furnace" : "Blast Furnace")).withStyle(ChatFormatting.GOLD));
 
         int HeatProcent = Math.round((float) (temperatureC * 100) /FurnaceRules.MAX_C);
-        ChatFormatting HeatColor = FurnaceRules.HEAT_PROCENT_COLOR_MAP.floorEntry(HeatProcent).getValue();
+        String HeatColor = FurnaceRules.HEAT_PROCENT_COLOR_MAP.floorEntry(HeatProcent).getValue() ;
 
-        tooltip.add(Component.literal("Heat:").withStyle(HeatColor));
-        tooltip.add(Component.literal("  "+makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)).withStyle(HeatColor));
+        tooltip.add(Component.literal( HeatColor + "Heat:"));
+
+        //TODO: figure out how to make proper spacings
+        tooltip.add(Component.literal(HeatColor + "   " +makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)));
 
 
         String MetalAmountPrefix = (metal == MoltenMetal.NONE ? " " : amountMb + " / " + capacity() + " mB");
@@ -205,11 +259,17 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         tooltip.add(Component.literal("Fuel:  " + (burnTicks > 0 ? "Burning" : "Empty"))
                 .withStyle(ChatFormatting.DARK_GRAY));
 
-        tooltip.add(Component.literal("Draft:  " + (forcedDraft ? "Forced air" : "Natural")
-                + (exhaustOpen ? "" : " / Exhaust blocked")).withStyle(exhaustOpen ? ChatFormatting.AQUA : ChatFormatting.RED));
-        tooltip.add(Component.literal("Flux:  " + fluxCharges + " charges  |  Slag:  " + slagAmountMb + " / " + capacity() + " mB").withStyle(ChatFormatting.GRAY));
+
+        // Removed for now
+        //tooltip.add(Component.literal("Draft:  " + (forcedDraft ? "Forced air" : "Natural")
+                //+ (exhaustOpen ? "" : " / Exhaust blocked")).withStyle(exhaustOpen ? ChatFormatting.AQUA : ChatFormatting.RED));
+
+            tooltip.add(Component.literal("Flux:  " + fluxCharges + " charges  |  Slag:  " + slagAmountMb + " / " + capacity() + " mB").withStyle(ChatFormatting.GRAY));
+
+
+
         var recipe=FurnaceRecipes.find(inventory.get(INPUT));
-        if(recipe!=null) {
+        if (recipe!=null) {
             String status = !exhaustOpen ? "Exhaust blocked" : recipe.reduction() && !forcedDraft ? "Needs air blast (64+ RPM)"
                     : recipe.reduction() && fluxCharges<recipe.charges() && !isFlux(inventory.get(FLUX)) ? "Needs calcite / limestone"
                     : slagAmountMb+recipe.slagMb()>capacity() ? "Tap slag" : amountMb+recipe.amountMb()>capacity() ? "Tap metal"
@@ -385,6 +445,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         if (level.getGameTime() % 40 == 0) furnace.syncSurface(server);
         if (level.getGameTime() % 20 == 0) {
             furnace.setChanged();
+
             // Client goggles read the real server temperature and molten tank.
             server.sendBlockUpdated(pos,server.getBlockState(pos),server.getBlockState(pos),3);
         }
@@ -473,13 +534,13 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         amountMb = Math.max(0, Math.min(capacity(), tag.getInt("AmountMb")));
         metal = amountMb == 0 ? MoltenMetal.NONE : MoltenMetal.byId(tag.getString("Metal"));
         if (metal == MoltenMetal.NONE) amountMb = 0;
-        temperatureC = Math.max(FurnaceRules.AMBIENT_C, Math.min(FurnaceRules.MAX_C, tag.getInt("TemperatureC")));
-        burnTicks = Math.max(0, Math.min(14400, tag.getInt("BurnTicks")));
-        meltProgress = Math.max(0, Math.min(FurnaceRules.MAX_PROCESS_TICKS, tag.getInt("MeltProgress")));
+        temperatureC = Math.clamp(tag.getInt("TemperatureC"), FurnaceRules.AMBIENT_C, FurnaceRules.MAX_C);
+        burnTicks = Math.clamp(tag.getInt("BurnTicks"), 0, 14400);
+        meltProgress = Math.clamp(tag.getInt("MeltProgress"), 0, FurnaceRules.MAX_PROCESS_TICKS);
         processingItem=tag.contains("ProcessingItem") ? tag.getString("ProcessingItem")
                 : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(inventory.get(INPUT).getItem()).toString();
         slagAmountMb=Math.max(0,Math.min(capacity(),tag.getInt("SlagMb")));
-        fluxCharges=Math.max(0,Math.min(64,tag.getInt("FluxCharges")));
+        fluxCharges= Math.clamp(tag.getInt("FluxCharges"), 0, 64);
         forcedDraft=tag.getBoolean("ForcedDraft");
         exhaustOpen=!tag.contains("ExhaustOpen") || tag.getBoolean("ExhaustOpen");
     }

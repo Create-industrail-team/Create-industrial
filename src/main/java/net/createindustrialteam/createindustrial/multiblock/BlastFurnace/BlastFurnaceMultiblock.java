@@ -1,4 +1,4 @@
-package net.createindustrialteam.createindustrial.multiblock;
+package net.createindustrialteam.createindustrial.multiblock.BlastFurnace;
 
 import java.util.EnumMap;
 import java.util.HashSet;
@@ -12,6 +12,9 @@ import net.createindustrialteam.createindustrial.blocks.IndustrialPortBlock;
 import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.blocks.PortMode;
 import net.createindustrialteam.createindustrial.foundry.BlastFurnaceBlockEntity;
+import net.createindustrialteam.createindustrial.multiblock.MachineDefinition;
+import net.createindustrialteam.createindustrial.multiblock.MachineInspection;
+import net.createindustrialteam.createindustrial.multiblock.VoxelPattern;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
