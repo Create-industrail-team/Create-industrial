@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:dirt"
+            "items": "createindustrial:industrial_sail"
           }
         ]
       },
@@ -19,7 +19,7 @@
     "frame": "goal",
     "icon": {
       "count": 1,
-      "id": "minecraft:dirt"
+      "id": "createindustrial:industrial_sail"
     },
     "title": {
       "translate": "advancements.createindustrial.wind_turbine.title"

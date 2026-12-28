@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createindustrial:block/industrial_sail"
+    },
+    "facing=east": {
+      "model": "createindustrial:block/industrial_sail",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createindustrial:block/industrial_sail",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createindustrial:block/industrial_sail",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createindustrial:block/industrial_sail",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createindustrial:block/industrial_sail",
+      "x": 90
+    }
+  }
+}

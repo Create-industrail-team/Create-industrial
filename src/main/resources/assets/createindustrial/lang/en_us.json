@@ -10,6 +10,35 @@
   "block.createindustrial.bauxite_ore": "Bauxite Ore",
   "block.createindustrial.blast_furnace_hatch": "Blast Furnace Hatch",
 
+  "item.createindustrial.aluminium_sheet": "Aluminium Sheet",
+  "item.createindustrial.turbine_blade": "Turbine Blade",
+  "block.createindustrial.solar_panel": "Solar Panel",
+  "block.createindustrial.solar_panel_output": "Solar Panel Output",
+  "block.createindustrial.industrial_windmill_bearing": "Industrial Windmill Bearing",
+  "block.createindustrial.industrial_sail": "Industrial Turbine Sail",
+  "goggle.createindustrial.solar.panels": "Panels: %s / %s",
+  "goggle.createindustrial.solar.exposure": "Sky exposure: %s / %s",
+  "goggle.createindustrial.solar.capacity": "Capacity: %s / %s SU",
+  "goggle.createindustrial.solar.no_panels": "Connect panels to the top or a side without a shaft",
+  "goggle.createindustrial.solar.no_sun": "Direct daylight required",
+  "goggle.createindustrial.wind.sails": "Industrial sails: %s / %s",
+  "goggle.createindustrial.wind.environment": "Wind exposure: %s%%",
+  "goggle.createindustrial.wind.no_wind": "No wind in this dimension or exposure",
+  "block.createindustrial.logic_gate": "Industrial Logic Gate",
+  "block.createindustrial.logic_gate_and": "AND Gate",
+  "block.createindustrial.logic_gate_or": "OR Gate",
+  "block.createindustrial.logic_gate_xor": "XOR Gate",
+  "block.createindustrial.logic_gate_not": "NOT Gate",
+  "block.createindustrial.logic_gate_nand": "NAND Gate",
+  "block.createindustrial.logic_gate_nor": "NOR Gate",
+  "block.createindustrial.logic_gate_xnor": "XNOR Gate",
+  "mode.createindustrial.logic_gate.and": "AND",
+  "mode.createindustrial.logic_gate.or": "OR",
+  "mode.createindustrial.logic_gate.xor": "XOR",
+  "mode.createindustrial.logic_gate.not": "NOT",
+  "message.createindustrial.logic_gate.mode": "Logic gate mode: %s",
+  "item.createindustrial.aluminium_ingot": "Aluminium Ingot",
+
   "item.createindustrial.terra_music_disc": "Music Disc",
   "item.createindustrial.terra_music_disc.desc": "TerraDude - Music Factory",
 
@@ -45,7 +74,7 @@
   "advancements.createindustrial.reinf_concrete.description": "Make Reinforced Concrete which they have an higher Blast Resistance to Regular Concrete",
 
   "advancements.createindustrial.solar_panel.title": "Taste the Sun!",
-  "advancements.createindustrial.solar_panel.description": "Start a Solar Panel Array by Adding a Solar Panel Output at the bottom of the Panels",
+  "advancements.createindustrial.solar_panel.description": "Obtain a Solar Panel Output to connect an array to a shaft",
 
   "advancements.createindustrial.silicon_chip.title": "Smart Rocks",
   "advancements.createindustrial.silicon_chip.description": "Refine Sand into Silicon Wafers Print them and Cut them into Chips",
@@ -55,7 +84,7 @@
 
 
   "advancements.createindustrial.wind_turbine.title": "Fancy Windmill",
-  "advancements.createindustrial.wind_turbine.description": " Start a Wind Turbine by Adding Wind Turbine Sails to a Windmill Bearing",
+  "advancements.createindustrial.wind_turbine.description": "Obtain an Industrial Turbine Sail for a windmill bearing",
 
   "advancements.createindustrial.laser_engraver.title": "Inkless Printer",
   "advancements.createindustrial.laser_engraver.description": "Craft the Laser Engraver",

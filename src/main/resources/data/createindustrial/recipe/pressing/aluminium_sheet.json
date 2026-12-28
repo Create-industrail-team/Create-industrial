@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "createindustrial:aluminium_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createindustrial:aluminium_sheet"
+    }
+  ]
+}

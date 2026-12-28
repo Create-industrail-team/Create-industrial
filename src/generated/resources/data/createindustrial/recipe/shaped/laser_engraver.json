@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "createindustrial:silicon_chip"
+    },
+    "C": {
+      "item": "minecraft:glass"
+    },
+    "G": {
+      "item": "createindustrial:aluminium_ingot"
+    },
+    "S": {
+      "item": "createindustrial:steel_nugget"
+    }
+  },
+  "pattern": [
+    "GSG",
+    "CRC",
+    "GSG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createindustrial:laser_engraver"
+  }
+}
