@@ -10,13 +10,13 @@ import java.util.TreeMap;
 public final class FurnaceRules {
 
     //TODO: Move from this to enums or something else
-    public static final NavigableMap<Integer, String> HEAT_PROCENT_COLOR_MAP = new TreeMap<>(Map.of(
-            0,   "§7",//ChatFormatting.GRAY,
-            5,   "§4",//ChatFormatting.DARK_RED,
-            20,  "§c",//ChatFormatting.RED,
-            40,  "§6",//ChatFormatting.GOLD,
-            65,  "§e",//ChatFormatting.YELLOW,
-            85,  "§f"//ChatFormatting.WHITE
+    public static final NavigableMap<Integer, ChatFormatting> HEAT_PROCENT_COLOR_MAP = new TreeMap<>(Map.of(
+            0,   ChatFormatting.GRAY,
+            5,   ChatFormatting.DARK_RED,
+            20,  ChatFormatting.RED,
+            40,  ChatFormatting.GOLD,
+            65,  ChatFormatting.YELLOW,
+            85,  ChatFormatting.WHITE
     ));
     public static final int CAPACITY_MB = 2880;
     public static final int INGOT_MB = 144;
@@ -39,7 +39,7 @@ public final class FurnaceRules {
     }
     public static int fillLevel(int amount, int capacity) {
         if (amount <= 0) return 0;
-        return Math.min(4, Math.max(1, (amount * 4 + capacity - 1) / capacity));
+        return Math.clamp((amount * 4L + capacity - 1) / capacity, 1, 4);
     }
 
     public static boolean canAccept(int currentAmount, int incoming, boolean sameMetal) {

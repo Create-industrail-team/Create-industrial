@@ -243,12 +243,12 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         tooltip.add(Component.literal("      " + (large() ? "Large Blast Furnace" : "Blast Furnace")).withStyle(ChatFormatting.GOLD));
 
         int HeatProcent = Math.round((float) (temperatureC * 100) /FurnaceRules.MAX_C);
-        String HeatColor = FurnaceRules.HEAT_PROCENT_COLOR_MAP.floorEntry(HeatProcent).getValue() ;
+        ChatFormatting HeatColor = FurnaceRules.HEAT_PROCENT_COLOR_MAP.floorEntry(HeatProcent).getValue() ;
 
-        tooltip.add(Component.literal( HeatColor + "Heat:"));
+        tooltip.add(Component.literal("Heat:").withStyle(HeatColor));
 
         //TODO: figure out how to make proper spacings
-        tooltip.add(Component.literal(HeatColor + "   " +makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)));
+        tooltip.add(Component.literal( "   " +makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)).withStyle(HeatColor));
 
 
         String MetalAmountPrefix = (metal == MoltenMetal.NONE ? " " : amountMb + " / " + capacity() + " mB");
