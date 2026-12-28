@@ -49,6 +49,15 @@ public class MechanicalSpoutBlockEntity extends KineticBlockEntity implements Me
 
     SmartFluidTankBehaviour tank;
 
+
+    public MechanicalSpoutBehaviour getMechanicalSpoutBehaviour() {
+        return mechanicalSpoutBehaviour;
+    }
+
+    public void setMode(SelectionMode mode) {
+        selectionMode.setValue(mode.ordinal());
+    }
+
     public MechanicalSpoutBlockEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
         super(typeIn, pos, state);
     }
