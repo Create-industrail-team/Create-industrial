@@ -7,10 +7,9 @@ import com.simibubi.create.content.processing.sequenced.IAssemblyRecipe;
 import com.simibubi.create.foundation.utility.CreateLang;
 import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIRecipeTypes;
-import net.createindustrialteam.createindustrial.compat.jei.EngravingAssemblySubCategory;
+import net.createindustrialteam.createindustrial.compat.jei.sequencedAssembly.AssemblyEngraving;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -62,6 +61,6 @@ public class EngravingRecipe extends StandardProcessingRecipe<SingleRecipeInput>
 
     @Override
     public Supplier<Supplier<SequencedAssemblySubCategory>> getJEISubCategory() {
-        return () -> EngravingAssemblySubCategory::new;
+        return () -> AssemblyEngraving::new;
     }
 }

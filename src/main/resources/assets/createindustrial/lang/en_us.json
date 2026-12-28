@@ -1,11 +1,13 @@
 {
-  "creativeTab.createindustrial.create_industrial": "Create Industrial",
-
+  "creativetab.createindustrial.create_industrial": "Create Industrial",
   "block.createindustrial.block_of_aluminium": "Block Of Aluminium",
   "block.createindustrial.reinforced_concrete": "Reinforced Concrete",
   "block.createindustrial.plastered_reinforced_concrete": "Plastered Reinforced Concrete",
+
   "block.createindustrial.block_of_steel": "Block Of Steel",
   "block.createindustrial.laser_engraver": "Laser Engraver",
+  "block.createindustrial.mechanical_spout": "Mechanical Spout",
+  "item.createindustrial.firebrick": "Firebrick",
   "block.createindustrial.refractory_bricks": "Refractory Bricks",
   "block.createindustrial.bauxite_ore": "Bauxite Ore",
   "block.createindustrial.blast_furnace_hatch": "Blast Furnace Hatch",
@@ -52,8 +54,8 @@
   "item.createindustrial.welder": "Welder",
   "item.createindustrial.silicon_wafer": "Silicon Wafer",
   "item.createindustrial.printed_silicon_wafer": "Printed Silicon Wafer",
+  "item.createindustrial.plutonium_ingot": "Plutonium Ingot",
   "item.createindustrial.steel_plate": "Steel Plate",
-  "item.createindustrial.silicon_crystal": "Silicon Crystal",
   "item.createindustrial.silicon_chip": "Silicon Chip",
   "item.createindustrial.fireclay": "Fireclay",
 
@@ -94,7 +96,6 @@
   "createindustrial.ponder.welder_intro.header": "Welding machinery",
   "createindustrial.ponder.welder_intro.text_1": "Multiblocks dont assemble on their own",
   "createindustrial.ponder.welder_intro.text_2": "Instead, they require welding by using an industrial welder",
-  "createindustrial.ponder.welder_intro.text_3": "Verity",
 
 
   "createindustrial.ponder.laser_engraver_intro.header": "Engraving with lasers",
@@ -103,8 +104,19 @@
 
 
   "createindustrial.recipe.engraving": "Laser Engraving",
+  "createindustrial.recipe.pressure_cutting": "Pressure Cutting",
+  "createindustrial.recipe.super_pressure_cutting": "Super Pressure Cutting",
   "block.createindustrial.reinforced_concrete_slab": "Reinforced Concrete Slab",
   "block.createindustrial.reinforced_concrete_wall": "Reinforced Concrete Wall",
+  "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs",
+  "createindustrial.tooltip.mechanical_spout.header": "Mechanical Spout Information",
+  "createindustrial.mechanical_spout.mode_selection": "Processing Modes",
+  "createindustrial.mechanical_spout.mode.filling": "Filling",
+  "createindustrial.mechanical_spout.mode.pressure_cutting": "Pressure Cutting",
+  "createindustrial.mechanical_spout.mode.super_pressure_cutting": "Super Pressure Cutting",
+  "createindustrial.tooltip.mechanical_spout.filling": "Mode: Filling",
+  "createindustrial.tooltip.mechanical_spout.pressure_cutting": "Mode: Pressure Cutting",
+  "createindustrial.tooltip.mechanical_spout.super_pressure_cutting": "Mode: Super Pressure Cutting"
   "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs"
 
 }

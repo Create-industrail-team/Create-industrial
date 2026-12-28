@@ -34,6 +34,11 @@ public class AnimatedLaserEngraver extends AnimatedKinetics {
                 .scale(scale)
                 .render(graphics);
 
+        blockElement(AllBlocks.DEPOT.getDefaultState())
+                .atLocal(0, 2, 0)
+                .scale(scale)
+                .render(graphics);
+
         blockElement(CIPartialModels.LASER_ENGRAVER_LASER)
 
                 .atLocal(1/2f / laserWidth, 0.8f, 1/2f / laserWidth)

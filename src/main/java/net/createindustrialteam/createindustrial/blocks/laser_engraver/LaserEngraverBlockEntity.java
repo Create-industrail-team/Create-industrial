@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial.blocks.laser_engraver;
 
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -10,6 +11,7 @@ import net.createindustrialteam.createindustrial.blocks.laser_engraver.Engraving
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -22,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Optional;
 
-public class LaserEngraverBlockEntity extends KineticBlockEntity implements EngraverBehaviourSpecifics {
+public class LaserEngraverBlockEntity extends KineticBlockEntity implements EngraverBehaviourSpecifics, IHaveGoggleInformation {
 
     public EngravingBehaviour engravingBehaviour;
 
@@ -37,6 +39,13 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
     }
 
     @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        boolean value = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        //System.out.println(value);
+        return value;
+    }
+
+    @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
         engravingBehaviour = new EngravingBehaviour(this);
@@ -44,7 +53,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
     }
 
     // TODO: at some point add an advancement to be awarded by this function, maybe some other function?
-    public void onItemPressed(ItemStack result) {
+    public void onItemEngraved(ItemStack result) {
 
     }
 
@@ -65,7 +74,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
 
         for (ItemStack created : outputs) {
             if (!created.isEmpty()) {
-                onItemPressed(created);
+                onItemEngraved(created);
                 break;
             }
         }
@@ -103,7 +112,7 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
         }
 
         if (!itemCreated.isEmpty())
-        onItemPressed(itemCreated);
+            onItemEngraved(itemCreated);
         return true;
     }
 

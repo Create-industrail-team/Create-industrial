@@ -1,0 +1,66 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:stick"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "minecraft:oak_planks"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 50,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:stick"
+        }
+      ]
+    },
+    {
+      "type": "createindustrial:pressure_cutting",
+      "ingredients": [
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 500,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:stick"
+        }
+      ]
+    },
+    {
+      "type": "createindustrial:engraving",
+      "ingredients": [
+        {
+          "item": "minecraft:stick"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:stick"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "minecraft:stick"
+  }
+}

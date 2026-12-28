@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial.data.recipe;
 
+import net.createindustrialteam.createindustrial.data.recipe.CIRecipeProvider.I;
 import net.createindustrialteam.createindustrial.CIItems;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.createindustrialteam.createindustrial.data.recipe.gen.EngravingRecipeGen;
@@ -15,7 +16,11 @@ public final class CIEngravingRecipeGen extends EngravingRecipeGen {
             b -> b.require(CIItems.SILICON_WAFER)
                     .output(CIItems.PRINTED_SILICON_WAFER.get()));
 
-    GeneratedRecipe
+            GeneratedRecipe STONE = create("stone",
+                    b -> b.require(CIItems.BLOCK_OF_ALUMINIUM_ITEM)
+                            .output(Items.GLOWSTONE, 2));
+
+            GeneratedRecipe
             TERRA_MUSIC_DISC = create("terradisc",
             b -> b.require(CIItems.STEEL_PLATE)
                     .output(CIItems.TERRA_MUSIC_DISC));

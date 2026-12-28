@@ -9,12 +9,14 @@ import net.createindustrialteam.createindustrial.foundry.BlastFurnaceBlockEntity
 import net.createindustrialteam.createindustrial.foundry.FurnaceConnections;
 import net.createindustrialteam.createindustrial.solar.SolarPanelOutputBlockEntity;
 import net.createindustrialteam.createindustrial.wind.IndustrialWindmillBearingBlockEntity;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutBlockEntity;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutRenderer;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.MechanicalSpoutVisual;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class CIBlockEntities {
@@ -25,9 +27,16 @@ public class CIBlockEntities {
 
     public static final BlockEntityEntry<LaserEngraverBlockEntity> LASER_ENGRAVER_BLOCK = REGISTRATE
             .blockEntity("laser_engraver", LaserEngraverBlockEntity::new)
-            .visual(() -> SingleAxisRotatingVisual::shaft, true)
+            .visual(() -> LaserEngraverVisual::new)
             .validBlocks(CIBlocks.LASER_ENGRAVER)
-            .renderer(() -> LaserEngraverVisual::new)
+            .renderer(() -> LaserEngraverRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<MechanicalSpoutBlockEntity> MECHANICAL_SPOUT_BLOCK = REGISTRATE
+            .blockEntity("mechanical_spout", MechanicalSpoutBlockEntity::new)
+            .visual(() -> MechanicalSpoutVisual::new)
+            .validBlocks(CIBlocks.MECHANICAL_SPOUT)
+            .renderer(() -> MechanicalSpoutRenderer::new)
             .register();
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlastFurnaceBlockEntity>> BLAST_FURNACE =

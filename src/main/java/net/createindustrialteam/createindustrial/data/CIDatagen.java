@@ -15,6 +15,11 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public class CIDatagen {
+    public static void gatherDataHighPriority(GatherDataEvent event ) {
+        if (event.getMods().contains(CreateIndustrial.MODID))
+            addExtraRegistrateData();
+    }
+
     public static void gatherData(GatherDataEvent event) {
         if (!event.getMods().contains(CreateIndustrial.MODID))
             return;

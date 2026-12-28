@@ -3,6 +3,7 @@ package net.createindustrialteam.createindustrial.ponder.gui;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.createmod.catnip.gui.ILightingSettings;
 import net.createmod.catnip.gui.UIRenderHelper;
 import net.createmod.catnip.gui.element.GuiGameElement;
 
@@ -18,6 +19,7 @@ public class GuiBlockPartialRenderBuilder extends GuiGameElement.GuiBlockPartial
         this.scaleX = scaleX;
         this.scaleY = scaleY;
         this.scaleZ = scaleZ;
+        this.scale = scaleY;
         return this;
     }
 
@@ -30,8 +32,9 @@ public class GuiBlockPartialRenderBuilder extends GuiGameElement.GuiBlockPartial
     }
 
     @Override
-    public GuiBlockPartialRenderBuilder atLocal(double x, double y, double z) {
-        super.atLocal(x, y, z);
+    public GuiBlockPartialRenderBuilder lighting(ILightingSettings lighting) {
+        super.lighting(lighting);
+
         return this;
     }
 
@@ -45,5 +48,11 @@ public class GuiBlockPartialRenderBuilder extends GuiGameElement.GuiBlockPartial
         poseStack.mulPose(Axis.XP.rotationDegrees((float) xRot));
         poseStack.mulPose(Axis.YP.rotationDegrees((float) yRot));
         poseStack.translate(-rotationOffset.x, -rotationOffset.y, -rotationOffset.z);
+    }
+
+    @Override
+    public GuiBlockPartialRenderBuilder atLocal(double x, double y, double z) {
+        super.atLocal(x, y, z);
+        return this;
     }
 }

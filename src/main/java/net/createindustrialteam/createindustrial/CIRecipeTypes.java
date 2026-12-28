@@ -1,9 +1,7 @@
 package net.createindustrialteam.createindustrial;
 
 import com.mojang.serialization.Codec;
-import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.AllTags;
-import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipe;
 import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipeParams;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -11,6 +9,8 @@ import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe.Serializer;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.EngravingRecipe;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.recipe.PressureCuttingRecipe;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.recipe.SuperPressureCuttingRecipe;
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -31,7 +31,9 @@ import java.util.function.Supplier;
 
 public enum CIRecipeTypes implements IRecipeTypeInfo, StringRepresentable {
 
-    ENGRAVING(EngravingRecipe::new);
+    ENGRAVING(EngravingRecipe::new),
+    PRESSURE_CUTTING(PressureCuttingRecipe::new),
+    SUPER_PRESSURE_CUTTING(SuperPressureCuttingRecipe::new);
 
     public static final Predicate<RecipeHolder<?>> CAN_BE_AUTOMATED = r -> !r.id()
             .getPath()

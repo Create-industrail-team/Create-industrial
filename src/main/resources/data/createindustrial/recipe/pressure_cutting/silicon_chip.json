@@ -1,0 +1,19 @@
+{
+  "type": "createindustrial:pressure_cutting",
+  "ingredients": [
+    {
+      "item": "createindustrial:printed_silicon_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "createindustrial:silicon_chip",
+      "count": 8
+    }
+  ]
+}

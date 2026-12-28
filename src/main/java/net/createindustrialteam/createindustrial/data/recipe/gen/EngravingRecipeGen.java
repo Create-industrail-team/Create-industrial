@@ -10,19 +10,6 @@ import net.minecraft.data.PackOutput;
 import java.util.concurrent.CompletableFuture;
 
 public class EngravingRecipeGen extends StandardProcessingRecipeGen<EngravingRecipe> {
-    protected GeneratedRecipe moddedCompacting(DatagenMod mod, String input, String output) {
-        return create("compat/" + mod.getId() + "/" + output, b -> b.require(mod, input)
-                .output(mod, output)
-                .whenModLoaded(mod.getId()));
-    }
-
-    protected GeneratedRecipe moddedPaths(DatagenMod mod, String... blocks) {
-        for (String block : blocks) {
-            moddedCompacting(mod, block, block + "_path");
-        }
-        return null;
-    }
-
     protected EngravingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, String defaultNamespace) {
         super(output, registries, defaultNamespace);
     }
