@@ -13,6 +13,7 @@ import net.createindustrialteam.createindustrial.CIRecipeTypes;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.EngravingRecipe;
 import net.createindustrialteam.createindustrial.blocks.mechanical_spout.recipe.PressureCuttingRecipe;
+import net.createindustrialteam.createindustrial.blocks.mechanical_spout.recipe.SuperPressureCuttingRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 
@@ -50,7 +51,13 @@ public class CreateIndustrialJEI implements IModPlugin {
                     .catalyst(CIBlocks.MECHANICAL_SPOUT::get)
                     .itemIcon(CIBlocks.MECHANICAL_SPOUT.get())
                     .emptyBackground(177, 70)
-                    .build("pressure_cutting", PressureCuttingCategory::new);
+                    .build("pressure_cutting", PressureCuttingCategory::new),
+            superPressureCutting = builder(SuperPressureCuttingRecipe.class)
+                    .addTypedRecipes(CIRecipeTypes.SUPER_PRESSURE_CUTTING)
+                    .catalyst(CIBlocks.MECHANICAL_SPOUT::get)
+                    .itemIcon(CIBlocks.MECHANICAL_SPOUT.get())
+                    .emptyBackground(177, 70)
+                    .build("super_pressure_cutting", SuperPressureCuttingCategory::new);
     }
 
     @Override

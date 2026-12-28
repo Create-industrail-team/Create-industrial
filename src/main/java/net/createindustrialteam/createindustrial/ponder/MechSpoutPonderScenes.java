@@ -58,7 +58,7 @@ public class MechSpoutPonderScenes extends PonderScene {
         scene.idle(1);
 
         scene.world().modifyBlockEntity(mechSpoutPos, MechanicalSpoutBlockEntity.class, be -> {
-            be.processingTicks = 50;
+            be.mechanicalSpoutBehaviour.processingTicks = 50;
             be.notifyUpdate();
         });
         scene.idle(40);

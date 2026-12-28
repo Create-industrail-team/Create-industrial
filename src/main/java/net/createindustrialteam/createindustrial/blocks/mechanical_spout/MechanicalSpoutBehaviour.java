@@ -169,7 +169,7 @@ public class MechanicalSpoutBehaviour extends BeltProcessingBehaviour {
         }
     }
 
-    protected void spawnProcessingParticles(FluidStack fluid) {
+    public void spawnProcessingParticles(FluidStack fluid) {
         if (blockEntity.isVirtual() || fluid.isEmpty())
             return;
         Vec3 vec = VecHelper.getCenterOf(getPos());
@@ -180,7 +180,7 @@ public class MechanicalSpoutBehaviour extends BeltProcessingBehaviour {
 
     protected static int SPLASH_PARTICLE_COUNT = 20;
 
-    protected void spawnSplash(FluidStack fluid) {
+    public void spawnSplash(FluidStack fluid) {
         if (blockEntity.isVirtual() || fluid.isEmpty())
             return;
         Vec3 vec = VecHelper.getCenterOf(getPos());

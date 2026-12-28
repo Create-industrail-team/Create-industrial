@@ -67,16 +67,16 @@ public class BeltMechanicalSpoutCallbacks {
         if (!behaviour.specifics.tryProcess(transported, null, true, behaviour.mode))
             return PASS;
 
+        if (behaviour.processingTicks == -1) {
+            behaviour.processingTicks = MechanicalSpoutProcessingMethods.getProcessingTime(behaviour.specifics.getKineticSpeed(), behaviour.mode);
+            behaviour.blockEntity.notifyUpdate();
+            // TODO: Play sound
+            return HOLD;
+        }
+
+        // Process finished
         switch(behaviour.mode) {
             case FILLING -> {
-                if (behaviour.processingTicks == -1) {
-                    behaviour.processingTicks = FILLING_TIME - (int)Math.ceil(Math.abs(behaviour.specifics.getKineticSpeed()) * 0.1f);
-                    behaviour.blockEntity.notifyUpdate();
-                    // TODO: Play sound
-                    return HOLD;
-                }
-
-                // Process finished
                 ItemStack out = MechanicalSpoutProcessingMethods.processItem(behaviour.getWorld(), requiredAmountForItem, transported.stack, fluid, Mode.FILLING);
                 if (!out.isEmpty()) {
                     transported.clearFanProcessingData();
@@ -91,14 +91,6 @@ public class BeltMechanicalSpoutCallbacks {
                 }
             }
             case HIGH_PRESSURE_CUTTING -> {
-                if (behaviour.processingTicks == -1) {
-                    behaviour.processingTicks = PRESSURE_CUTTING_TIME - (int)Math.ceil(Math.abs(behaviour.specifics.getKineticSpeed()) * 0.1f);
-                    behaviour.blockEntity.notifyUpdate();
-                    // TODO: Play sound
-                    return HOLD;
-                }
-
-                // Process finished
                 ItemStack out = MechanicalSpoutProcessingMethods.processItem(behaviour.getWorld(), requiredAmountForItem, transported.stack, fluid, Mode.HIGH_PRESSURE_CUTTING);
                 if (!out.isEmpty()) {
                     transported.clearFanProcessingData();
@@ -113,7 +105,18 @@ public class BeltMechanicalSpoutCallbacks {
                 }
             }
             case SUPER_HIGH_PRESSURE_CUTTING -> {
-                return HOLD;
+                ItemStack out = MechanicalSpoutProcessingMethods.processItem(behaviour.getWorld(), requiredAmountForItem, transported.stack, fluid, Mode.SUPER_HIGH_PRESSURE_CUTTING);
+                if (!out.isEmpty()) {
+                    transported.clearFanProcessingData();
+                    List<TransportedItemStack> outList = new ArrayList<>();
+                    TransportedItemStack held = null;
+                    TransportedItemStack result = transported.copy();
+                    result.stack = out;
+                    if (!transported.stack.isEmpty())
+                        held = transported.copy();
+                    outList.add(result);
+                    handler.handleProcessingOnItem(transported, TransportedItemStackHandlerBehaviour.TransportedResult.convertToAndLeaveHeld(outList, held));
+                }
             }
         }
 

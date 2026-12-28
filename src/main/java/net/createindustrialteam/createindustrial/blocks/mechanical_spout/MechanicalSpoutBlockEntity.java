@@ -43,7 +43,7 @@ import static net.createindustrialteam.createindustrial.blocks.mechanical_spout.
 
 public class MechanicalSpoutBlockEntity extends KineticBlockEntity implements MechanicalSpoutSpecifics {
 
-    protected MechanicalSpoutBehaviour mechanicalSpoutBehaviour;
+    public MechanicalSpoutBehaviour mechanicalSpoutBehaviour;
 
     protected ScrollOptionBehaviour<SelectionMode> selectionMode;
 

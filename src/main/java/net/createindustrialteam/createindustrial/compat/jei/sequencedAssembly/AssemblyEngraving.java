@@ -15,7 +15,6 @@ public class AssemblyEngraving extends SequencedAssemblySubCategory {
         engraver = new AnimatedLaserEngraver();
     }
 
-    // TODO implement
     @Override
     public void draw(SequencedRecipe<?> recipe, GuiGraphics graphics, double mouseX, double mouseY, int index) {
         PoseStack ms = graphics.pose();

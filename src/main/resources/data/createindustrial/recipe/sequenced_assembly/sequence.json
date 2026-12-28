@@ -47,6 +47,24 @@
       ]
     },
     {
+      "type": "createindustrial:super_pressure_cutting",
+      "ingredients": [
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 500,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:stick"
+        }
+      ]
+    },
+    {
       "type": "createindustrial:engraving",
       "ingredients": [
         {

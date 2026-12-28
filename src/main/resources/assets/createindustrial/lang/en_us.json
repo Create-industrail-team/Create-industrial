@@ -45,5 +45,8 @@
   "createindustrial.mechanical_spout.mode.super_pressure_cutting": "Super Pressure Cutting",
   "createindustrial.tooltip.mechanical_spout.filling": "Mode: Filling",
   "createindustrial.tooltip.mechanical_spout.pressure_cutting": "Mode: Pressure Cutting",
-  "createindustrial.tooltip.mechanical_spout.super_pressure_cutting": "Mode: Super Pressure Cutting"
+  "createindustrial.tooltip.mechanical_spout.super_pressure_cutting": "Mode: Super Pressure Cutting",
+  "createindustrial.recipe.assembly.engraving": "Engrave",
+  "createindustrial.recipe.assembly.pressure_cutting": "Pressure Cut with %1$s",
+  "createindustrial.recipe.assembly.super_pressure_cutting": "Super Pressure Cut with %1$s"
 }

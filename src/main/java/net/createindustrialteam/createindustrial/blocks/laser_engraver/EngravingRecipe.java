@@ -6,6 +6,7 @@ import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.IAssemblyRecipe;
 import com.simibubi.create.foundation.utility.CreateLang;
 import net.createindustrialteam.createindustrial.CIBlocks;
+import net.createindustrialteam.createindustrial.CILang;
 import net.createindustrialteam.createindustrial.CIRecipeTypes;
 import net.createindustrialteam.createindustrial.compat.jei.sequencedAssembly.AssemblyEngraving;
 import net.minecraft.network.chat.Component;
@@ -51,7 +52,7 @@ public class EngravingRecipe extends StandardProcessingRecipe<SingleRecipeInput>
     @Override
     @OnlyIn(Dist.CLIENT)
     public Component getDescriptionForAssembly() {
-        return CreateLang.translateDirect("recipe.assembly.engraving");
+        return CILang.translateDirect("recipe.assembly.engraving");
     }
 
     @Override

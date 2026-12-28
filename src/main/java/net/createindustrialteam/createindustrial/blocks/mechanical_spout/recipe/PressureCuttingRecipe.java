@@ -8,6 +8,7 @@ import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CILang;
 import net.createindustrialteam.createindustrial.CIRecipeTypes;
 import net.createindustrialteam.createindustrial.compat.jei.sequencedAssembly.AssemblyEngraving;
+import net.createindustrialteam.createindustrial.compat.jei.sequencedAssembly.AssemblyPressureCutting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -84,6 +85,6 @@ public class PressureCuttingRecipe extends StandardProcessingRecipe<SingleRecipe
 
     @Override
     public Supplier<Supplier<SequencedAssemblySubCategory>> getJEISubCategory() {
-        return () -> AssemblyEngraving::new;
+        return () -> AssemblyPressureCutting::new;
     }
 }
