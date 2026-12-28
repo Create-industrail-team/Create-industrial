@@ -126,8 +126,11 @@ public class CIItems {
     public static final DeferredItem<Item> SILICON_CRYSTAL =
             ITEMS.registerSimpleItem("silicon_crystal");
 
+    /*
     public static final DeferredItem<BlockItem> LASER_ENGRAVER =
             ITEMS.registerSimpleBlockItem(CIBlocks.LASER_ENGRAVER);
+
+     */
 
     public static final DeferredItem<Item> TERRA_MUSIC_DISC =
             ITEMS.register("terra_music_disc",

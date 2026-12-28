@@ -100,6 +100,13 @@ public class CIBlocks {
                 .noOcclusion().pushReaction(PushReaction.DESTROY);
     }
 
+
+    public static final DeferredBlock<IndustrialPortBlock> INDUSTRIAL_PORT = BLOCKS.registerBlock(
+            "industrial_port", IndustrialPortBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.DEEPSLATE_BRICKS)
+                    .strength(0.3f, 6f).requiresCorrectToolForDrops().noLootTable());
+
+
     public static final DeferredBlock<BlastFurnaceHatchBlock> BLAST_FURNACE_HATCH = BLOCKS.registerBlock(
             "blast_furnace_hatch",
             BlastFurnaceHatchBlock::new,
@@ -107,6 +114,11 @@ public class CIBlocks {
                     .sound(SoundType.DEEPSLATE_BRICKS)
                     .strength(0.3f,6f)
                     .requiresCorrectToolForDrops()
+    );
+
+    public static final DeferredBlock<MoltenSurfaceBlock> MOLTEN_SURFACE = BLOCKS.registerBlock(
+            "molten_surface", MoltenSurfaceBlock::new,
+            BlockBehaviour.Properties.of().noCollission().noOcclusion().noLootTable()
     );
 
 
@@ -119,6 +131,11 @@ public class CIBlocks {
                     .strength(0.9f,8f)
                     .requiresCorrectToolForDrops()
 
+    );
+
+    public static final DeferredBlock<Block> FIRECLAY = BLOCKS.register(
+            "fireclay",
+            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(Blocks.CLAY).noLootTable())
     );
 
     public static final DeferredBlock<Block> BLOCK_OF_ALUMINIUM = BLOCKS.registerSimpleBlock(
@@ -217,20 +234,6 @@ public class CIBlocks {
              )
     );
 
-    static {
-        REGISTRATE.setCreativeTab(CICreativeModeTabs.CREATE_INDUSTRIAL_TAB);
-    }
-
-    public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
-            REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
-                .initialProperties(SharedProperties::stone)
-                .properties(BlockBehaviour.Properties::noOcclusion)
-                .transform(axeOrPickaxe())
-                .blockstate(BlockStateGen.horizontalBlockProvider(true))
-                .item(AssemblyOperatorBlockItem::new)
-                .transform(customItemModel())
-                .register();
-
     public static final BlockEntry<MechanicalSpoutBlock> MECHANICAL_SPOUT =
             REGISTRATE.block("mechanical_spout", MechanicalSpoutBlock::new)
                     .initialProperties(SharedProperties::stone)
@@ -241,6 +244,23 @@ public class CIBlocks {
                     .item(AssemblyOperatorBlockItem::new)
                     .transform(customItemModel())
                     .register();
+
+    public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
+            REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
+                    .initialProperties(SharedProperties::stone)
+                    .properties(BlockBehaviour.Properties::noOcclusion)
+                    .transform(axeOrPickaxe())
+                    .blockstate(BlockStateGen.horizontalBlockProvider(true))
+                    .item(AssemblyOperatorBlockItem::new)
+                    .transform(customItemModel())
+                    .register();
+
+
+
+
+    static {
+        REGISTRATE.setCreativeTab(CICreativeModeTabs.CREATE_INDUSTRIAL_TAB);
+    }
 
 
 

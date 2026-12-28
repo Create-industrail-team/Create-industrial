@@ -2,6 +2,7 @@ package net.createindustrialteam.createindustrial.data;
 
 import java.util.concurrent.CompletableFuture;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
+import net.createindustrialteam.createindustrial.data.blocks.CIBlockDataGen;
 import net.createindustrialteam.createindustrial.data.blocks.CIBlockTagsProvider;
 import net.createindustrialteam.createindustrial.data.items.CIItemDataGen;
 import net.createindustrialteam.createindustrial.data.items.CIItemTagsProvider;
@@ -25,7 +26,7 @@ public class CIDatagen {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
         generator.addProvider(event.includeClient(), new CISoundProvider(output, existingFileHelper));
-        generator.addProvider(event.includeClient(), new net.createindustrialteam.createindustrial.data.CIBlockDataGen(output, existingFileHelper));
+        generator.addProvider(event.includeClient(), new CIBlockDataGen(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new CIItemDataGen(output, CreateIndustrial.MODID, existingFileHelper));
 
         if (!event.includeServer()) return;

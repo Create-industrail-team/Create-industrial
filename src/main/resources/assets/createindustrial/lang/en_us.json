@@ -1,5 +1,5 @@
 {
-  "creativetab.createindustrial.create_industrial": "Create Industrial",
+  "creativeTab.createindustrial.create_industrial": "Create Industrial",
   "block.createindustrial.block_of_aluminium": "Block Of Aluminium",
   "block.createindustrial.reinforced_concrete": "Reinforced Concrete",
   "block.createindustrial.plastered_reinforced_concrete": "Plastered Reinforced Concrete",
@@ -7,7 +7,6 @@
   "block.createindustrial.block_of_steel": "Block Of Steel",
   "block.createindustrial.laser_engraver": "Laser Engraver",
   "block.createindustrial.mechanical_spout": "Mechanical Spout",
-  "item.createindustrial.firebrick": "Firebrick",
   "block.createindustrial.refractory_bricks": "Refractory Bricks",
   "block.createindustrial.bauxite_ore": "Bauxite Ore",
   "block.createindustrial.blast_furnace_hatch": "Blast Furnace Hatch",
@@ -57,7 +56,7 @@
   "item.createindustrial.plutonium_ingot": "Plutonium Ingot",
   "item.createindustrial.steel_plate": "Steel Plate",
   "item.createindustrial.silicon_chip": "Silicon Chip",
-  "item.createindustrial.fireclay": "Fireclay",
+  "item.createindustrial.fireclay_ball": "Fireclay",
 
 
   "advancements.createindustrial.root.title": "The Industrial Age",
@@ -117,6 +116,5 @@
   "createindustrial.tooltip.mechanical_spout.filling": "Mode: Filling",
   "createindustrial.tooltip.mechanical_spout.pressure_cutting": "Mode: Pressure Cutting",
   "createindustrial.tooltip.mechanical_spout.super_pressure_cutting": "Mode: Super Pressure Cutting"
-  "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs"
 
 }

@@ -144,7 +144,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
             AdvancementHolder spout = Advancement.Builder.advancement()
                     .parent(laserEngraver)
                     .display(
-                            Items.DIRT, // Pending mechanical spout registration.
+                            CIBlocks.MECHANICAL_SPOUT.get(), // Pending mechanical spout registration.
                             Component.translatable("advancements.createindustrial.mech_spout.title"),
                             Component.translatable("advancements.createindustrial.mech_spout.description"),
                             null,

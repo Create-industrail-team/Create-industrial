@@ -23,7 +23,7 @@ public final class RefractoryBricksBlock extends Block {
 
     @Override
     protected void onRemove(BlockState oldState, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!oldState.is(newState.getBlock()) && !newState.is(CIBlocks.INDUSTRIAL_PORT.get())
+        if (!oldState.is(newState.getBlock()) && !newState.is(CIBlocks.INDUSTRIAL_WINDMILL_BEARING.get())
                 && level instanceof ServerLevel server) {
             MachineRegistry.onMemberRemoved(server, pos);
         }

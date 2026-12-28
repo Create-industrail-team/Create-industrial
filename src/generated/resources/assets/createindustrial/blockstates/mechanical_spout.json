@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createindustrial:block/mechanical_spout",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createindustrial:block/mechanical_spout"
+    },
+    "axis=z": {
+      "model": "createindustrial:block/mechanical_spout",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "createindustrial:block/fireclay_block"
+    "all": "createindustrial:block/condensing_mesh"
   }
 }

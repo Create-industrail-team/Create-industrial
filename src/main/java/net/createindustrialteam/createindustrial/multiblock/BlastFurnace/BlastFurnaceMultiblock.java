@@ -100,6 +100,7 @@ public final class BlastFurnaceMultiblock implements MachineDefinition {
             BlockPos pos = entry.getValue();
             if (!level.hasChunkAt(pos)) continue;
             BlockState old = level.getBlockState(pos);
+
             if (old.is(CIBlocks.INDUSTRIAL_PORT.get())
                     && old.getValue(IndustrialPortBlock.MODE) == entry.getKey()) {
                 level.setBlock(pos, CIBlocks.REFRACTORY_BRICKS.get().defaultBlockState(), 3);

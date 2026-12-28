@@ -1,0 +1,18 @@
+{
+  "type": "createindustrial:pressure_cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 500,
+      "tag": "c:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ]
+}

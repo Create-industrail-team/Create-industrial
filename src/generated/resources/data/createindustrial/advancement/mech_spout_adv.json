@@ -18,7 +18,7 @@
     },
     "icon": {
       "count": 1,
-      "id": "minecraft:dirt"
+      "id": "createindustrial:mechanical_spout"
     },
     "title": {
       "translate": "advancements.createindustrial.mech_spout.title"

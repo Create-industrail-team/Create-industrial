@@ -1,0 +1,14 @@
+{
+  "type": "createindustrial:engraving",
+  "ingredients": [
+    {
+      "item": "createindustrial:block_of_aluminium"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:glowstone"
+    }
+  ]
+}

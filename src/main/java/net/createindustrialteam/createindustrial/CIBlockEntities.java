@@ -31,8 +31,7 @@ public class CIBlockEntities {
 
     public static final BlockEntityEntry<LaserEngraverBlockEntity> LASER_ENGRAVER_BLOCK = REGISTRATE
             .blockEntity("laser_engraver", LaserEngraverBlockEntity::new)
-            //TODO:Fix
-            //.visual(() -> LaserEngraverVisual::new)
+            .visual(() ->  SingleAxisRotatingVisual::shaft, true)
             .validBlocks(CIBlocks.LASER_ENGRAVER)
             .renderer(() -> LaserEngraverRenderer::new)
             .register();

@@ -1,5 +1,5 @@
 
-package net.createindustrialteam.createindustrial.data;
+package net.createindustrialteam.createindustrial.data.blocks;
 
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
@@ -73,29 +73,19 @@ public class CIBlockDataGen extends BlockStateProvider {
     protected void registerStatesAndModels() {
 
         // Normal blocks
-        addSimpleBlock(CIBlocks.KIRK_BLOCK.get(), "kirk_block");
         addSimpleBlock(CIBlocks.BLOCK_OF_ALUMINIUM.get(), "block_of_aluminium");
         addSimpleBlock(CIBlocks.BLOCK_OF_STEEL.get(), "block_of_steel");
         addSimpleBlock(CIBlocks.BAUXITE_ORE.get(), "bauxite_ore");
-        addSimpleBlock(CIBlocks.BLOCK_OF_URANIUM.get(), "block_of_uranium");
-        addSimpleBlock(CIBlocks.BLOCK_OF_PLUTONIUM.get(), "block_of_plutonium");
-        addSimpleBlock(CIBlocks.BLOCK_OF_CALIFORNIUM.get(), "block_of_californium");
         addSimpleBlock(CIBlocks.CONDENSING_MESH.get(), "condensing_mesh");
         addSimpleBlock(CIBlocks.REFRACTORY_BRICKS.get(), "refractory_bricks");
         addSimpleBlock(CIBlocks.PLASTERED_REINFORCED_CONCRETE.get(), "plastered_reinforced_concrete");
-        addSimpleBlock(CIBlocks.FIRECLAY.get(), "fireclay_block");
+        addSimpleBlock(CIBlocks.FIRECLAY.get(), "fireclay");
 
         // Machine blocks (custom models)
         simpleBlockItem(
-                CIBlocks.LASER_ENGRAVER.get(),
-                models().getExistingFile(modLoc("block/laser_engraver"))
-        );
-        simpleBlockItem(
                 CIBlocks.MECHANICAL_SPOUT.get(),
-                models().getExistingFile(modLoc("block/mechanical_spout"))
+                models().getExistingFile(modLoc("block/mechanical_spout/block"))
         );
-
-
 
 
         // Custom sided
