@@ -6,12 +6,15 @@ import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.recipe.RecipeApplier;
 import net.createindustrialteam.createindustrial.CIRecipeTypes;
+import net.createindustrialteam.createindustrial.CISoundEvents;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.EngravingBehaviour.*;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import net.createindustrialteam.createindustrial.sound.CISoundScapes;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -81,6 +84,16 @@ public class LaserEngraverBlockEntity extends KineticBlockEntity implements Engr
 
         outputList.addAll(outputs);
         return true;
+    }
+
+    @Override
+    public void tickAudio() {
+        super.tickAudio();
+
+        //getLevel().playSound(null, getBlockPos(), CISoundEvents.LASER_ENGRAVER_HUM.get(), SoundSource.BLOCKS, 1, 1);
+
+        if (!engravingBehaviour.running) return;
+        CISoundScapes.play(CISoundScapes.AmbienceGroup.LASER_ENGRAVING_HUM, worldPosition, 1);
     }
 
     @Override

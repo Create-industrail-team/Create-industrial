@@ -1,0 +1,8 @@
+{
+  "laser_engraving_hum": {
+    "subtitle": "createindustrial.sounds.laser_engraving_hum",
+    "sounds": [
+      "createindustrial:laser_engraving_hum"
+    ]
+  }
+}

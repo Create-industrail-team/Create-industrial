@@ -31,6 +31,7 @@ public class CreateIndustrial {
         CIItems.register(eventBus);
         CIBlockEntities.register(eventBus);
         CIRecipeTypes.register(eventBus);
+        CISoundEvents.register(eventBus);
 
         eventBus.addListener(this::commonSetup);
         eventBus.addListener(this::addCreative);

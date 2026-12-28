@@ -8,16 +8,19 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CICreativeModeTabs;
+import net.createindustrialteam.createindustrial.CISoundEvents;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
@@ -169,6 +172,9 @@ public class EngravingBehaviour extends BeltProcessingBehaviour {
         if (runningTicks == CYCLE && specifics.getKineticSpeed() != 0) {
             if (inWorld())
                 applyInWorld();
+
+            //System.out.println("Play sound");
+            //getWorld().playSound(null, getPos(), CISoundEvents.LASER_ENGRAVER_HUM.get(), SoundSource.BLOCKS, 1, 1);
 
             if (!level.isClientSide)
                 blockEntity.sendData();

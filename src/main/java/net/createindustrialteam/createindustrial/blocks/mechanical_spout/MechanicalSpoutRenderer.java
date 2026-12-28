@@ -4,10 +4,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour.TankSegment;
+import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.createindustrialteam.createindustrial.CIPartialModels;
 import net.createmod.catnip.platform.NeoForgeCatnipServices;
 import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBuffer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -22,8 +24,8 @@ public class MechanicalSpoutRenderer extends KineticBlockEntityRenderer<Mechanic
         super(context);
     }
 
-    static final PartialModel[] BITS =
-            {CIPartialModels.MECHANICAL_SPOUT_TOP, CIPartialModels.MECHANICAL_SPOUT_MIDDLE, CIPartialModels.MECHANICAL_SPOUT_BOTTOM};
+    //static final PartialModel[] BITS =
+    //        {CIPartialModels.MECHANICAL_SPOUT_TOP, CIPartialModels.MECHANICAL_SPOUT_MIDDLE, CIPartialModels.MECHANICAL_SPOUT_BOTTOM};
 
     @Override
     public boolean shouldRenderOffScreen(MechanicalSpoutBlockEntity blockEntity) {
@@ -81,7 +83,7 @@ public class MechanicalSpoutRenderer extends KineticBlockEntityRenderer<Mechanic
                     (float) bb.maxX, (float) bb.maxY, (float) bb.maxZ, buffer, ms, light, true, true);
         }
 
-        float squeeze = (float) (Math.pow(((2 * processingProgress) - 1), 2) - 1);
+        /*float squeeze = (float) (Math.pow(((2 * processingProgress) - 1), 2) - 1);
         if (processingPT < 0)
             squeeze = 0;
         else if (processingPT < 4)
@@ -98,7 +100,15 @@ public class MechanicalSpoutRenderer extends KineticBlockEntityRenderer<Mechanic
                     .renderInto(ms, buffer.getBuffer(RenderType.solid()));
             ms.translate(0, -3 * squeeze / 32f, 0);
         }
-        ms.popPose();
+        ms.popPose();*/
+
+        // Only runs in ponder
+        if (!VisualizationManager.supportsVisualization(be.getLevel())) {
+            BlockState blockState = be.getBlockState();
+            SuperByteBuffer cogwheelRender = CachedBuffers.partial(CIPartialModels.MECHANICAL_SPOUT_COGWHEEL, blockState);
+            standardKineticRotationTransform(cogwheelRender, be, light)
+                    .renderInto(ms, buffer.getBuffer(RenderType.solid()));
+        }
     }
 
     @Override
