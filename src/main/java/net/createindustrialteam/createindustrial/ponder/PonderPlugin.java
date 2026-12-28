@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial.ponder;
 
+import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIItems;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
