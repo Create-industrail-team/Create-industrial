@@ -1,8 +1,11 @@
 package net.createindustrialteam.createindustrial;
 
+import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
+import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
@@ -24,6 +27,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -31,6 +35,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.LinkedList;
 
 import java.util.Optional;
+
+import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
 import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
@@ -73,6 +79,7 @@ public class CIBlocks {
             return builder;
         };
     }
+    //public static final DeferredBlock<LogicGateBlock> LOGIC_GATE = BLOCKS.registerBlock("logic_gate", LogicGateBlock::new, logicGateProperties());
 
     public static final DeferredBlock<LogicGateBlock.Fixed> LOGIC_GATE_AND = gate(LogicGateBlock.Mode.AND);
     public static final DeferredBlock<LogicGateBlock.Fixed> LOGIC_GATE_OR = gate(LogicGateBlock.Mode.OR);
@@ -82,16 +89,27 @@ public class CIBlocks {
     public static final DeferredBlock<LogicGateBlock.Fixed> LOGIC_GATE_NOR = gate(LogicGateBlock.Mode.NOR);
     public static final DeferredBlock<LogicGateBlock.Fixed> LOGIC_GATE_XNOR = gate(LogicGateBlock.Mode.XNOR);
 
-    );
+    private static DeferredBlock<LogicGateBlock.Fixed> gate(LogicGateBlock.Mode mode) {
+        return BLOCKS.registerBlock("logic_gate_" + mode.getSerializedName(),
+                properties -> new LogicGateBlock.Fixed(properties, mode), logicGateProperties());
 
-    public static final DeferredBlock<BlastFurnaceHatch> BLAST_FURNACE_HATCH = BLOCKS.registerBlock(
+    }
+
+    private static BlockBehaviour.Properties logicGateProperties() {
+        return BlockBehaviour.Properties.of().instabreak().sound(SoundType.STONE)
+                .noOcclusion().pushReaction(PushReaction.DESTROY);
+    }
+
+    public static final DeferredBlock<BlastFurnaceHatchBlock> BLAST_FURNACE_HATCH = BLOCKS.registerBlock(
             "blast_furnace_hatch",
-            BlastFurnaceHatch::new,
+            BlastFurnaceHatchBlock::new,
             BlockBehaviour.Properties.of()
                     .sound(SoundType.DEEPSLATE_BRICKS)
                     .strength(0.3f,6f)
                     .requiresCorrectToolForDrops()
     );
+
+
     //basic blocks
 
     public static final DeferredBlock<Block> REINFORCED_CONCRETE = BLOCKS.registerSimpleBlock(
@@ -112,15 +130,6 @@ public class CIBlocks {
 
     );
 
-    public static final DeferredBlock<Block> KIRK_BLOCK = BLOCKS.registerSimpleBlock(
-            "kirk_block",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.5f,1f)
-                    .requiresCorrectToolForDrops()
-    );
-
-
 
     public static final DeferredBlock<Block> PLASTERED_REINFORCED_CONCRETE = BLOCKS.registerSimpleBlock(
             "plastered_reinforced_concrete",
@@ -131,36 +140,6 @@ public class CIBlocks {
 
     );
 
-    public static final DeferredBlock<Block> BLOCK_OF_URANIUM = BLOCKS.registerSimpleBlock(
-            "block_of_uranium",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.3f,6f)
-                    .requiresCorrectToolForDrops()
-                    .lightLevel(State -> 7)
-
-    );
-
-    public static final DeferredBlock<Block> BLOCK_OF_PLUTONIUM = BLOCKS.registerSimpleBlock(
-            "block_of_plutonium",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.3f,6f)
-                    .requiresCorrectToolForDrops()
-                    .lightLevel(State -> 7)
-
-    );
-
-    public static final DeferredBlock<Block> BLOCK_OF_CALIFORNIUM = BLOCKS.registerSimpleBlock(
-            "block_of_californium",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL)
-                    .strength(0.3f,6f)
-                    .requiresCorrectToolForDrops()
-                    .lightLevel(State -> 7)
-
-
-    );
 
     public static final DeferredBlock<Block> BLOCK_OF_STEEL = BLOCKS.registerSimpleBlock(
             "block_of_steel",
@@ -245,15 +224,27 @@ public class CIBlocks {
     public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
             REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
                 .initialProperties(SharedProperties::stone)
-                .properties(p -> p
-                        .noOcclusion())
+                .properties(BlockBehaviour.Properties::noOcclusion)
                 .transform(axeOrPickaxe())
                 .blockstate(BlockStateGen.horizontalBlockProvider(true))
                 .item(AssemblyOperatorBlockItem::new)
                 .transform(customItemModel())
                 .register();
 
- //Marker
+    public static final BlockEntry<MechanicalSpoutBlock> MECHANICAL_SPOUT =
+            REGISTRATE.block("mechanical_spout", MechanicalSpoutBlock::new)
+                    .initialProperties(SharedProperties::stone)
+                    .properties(BlockBehaviour.Properties::noOcclusion)
+                    .transform(axeOrPickaxe())
+                    .blockstate(BlockStateGen.axisBlockProvider(false))
+                    .onRegister(setImpact(8.0))
+                    .item(AssemblyOperatorBlockItem::new)
+                    .transform(customItemModel())
+                    .register();
+
+
+
+    //Marker
     public static void register(IEventBus modEventBus){
         BLOCKS.register(modEventBus);
     }
