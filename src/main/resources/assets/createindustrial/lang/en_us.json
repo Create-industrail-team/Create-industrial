@@ -1,5 +1,5 @@
 {
-  "creativeTab.createindustrial.create_industrial": "Create Industrial",
+  "creativetab.createindustrial.create_industrial": "Create Industrial",
   "block.createindustrial.block_of_aluminium": "Block Of Aluminium",
   "block.createindustrial.reinforced_concrete": "Reinforced Concrete",
   "block.createindustrial.plastered_reinforced_concrete": "Plastered Reinforced Concrete",
@@ -25,6 +25,16 @@
   "goggle.createindustrial.wind.sails": "Industrial sails: %s / %s",
   "goggle.createindustrial.wind.environment": "Wind exposure: %s%%",
   "goggle.createindustrial.wind.no_wind": "No wind in this dimension or exposure",
+
+
+  "createindustrial.blast_furnace.size.normal": "Blast Furnace",
+  "createindustrial.blast_furnace.size.big": "Large Blast Furnace",
+  "createindustrial.blast_furnace.tooltip.heat": "Heat: ",
+  "createindustrial.blast_furnace.tooltip.molten_metal_tooltip": "Molten %s",
+  "createindustrial.blast_furnace.tooltip.flux_and_slag": "Flux: %s | Slag: %s ",
+  "createindustrial.blast_furnace.tooltip.slag_amount": "Slag Amount: ",
+
+
   "block.createindustrial.logic_gate": "Industrial Logic Gate",
   "block.createindustrial.logic_gate_and": "AND Gate",
   "block.createindustrial.logic_gate_or": "OR Gate",
@@ -50,13 +60,15 @@
   "item.createindustrial.impure_silicon_dust": "Impure Silicon Dust",
   "item.createindustrial.pure_silicon_dust": "Pure Silicon Dust",
   "item.createindustrial.aluminium_nugget": "Aluminium Nugget",
+  "item.createindustrial.steel_nugget": "Steel Nugget",
   "item.createindustrial.welder": "Welder",
   "item.createindustrial.silicon_wafer": "Silicon Wafer",
+  "item.createindustrial.silicon_crystal": "Silicon Crystal",
   "item.createindustrial.printed_silicon_wafer": "Printed Silicon Wafer",
   "item.createindustrial.plutonium_ingot": "Plutonium Ingot",
   "item.createindustrial.steel_plate": "Steel Plate",
   "item.createindustrial.silicon_chip": "Silicon Chip",
-  "item.createindustrial.fireclay_ball": "Fireclay",
+  "item.createindustrial.fireclay_ball": "Fireclay Ball",
 
 
   "advancements.createindustrial.root.title": "The Industrial Age",
@@ -105,10 +117,13 @@
   "createindustrial.recipe.engraving": "Laser Engraving",
   "createindustrial.recipe.pressure_cutting": "Pressure Cutting",
   "createindustrial.recipe.super_pressure_cutting": "Super Pressure Cutting",
+
+  "block.createindustrial.fireclay": "Fireclay ",
   "block.createindustrial.reinforced_concrete_slab": "Reinforced Concrete Slab",
   "block.createindustrial.reinforced_concrete_wall": "Reinforced Concrete Wall",
   "block.createindustrial.reinforced_concrete_stairs": "Reinforced Concrete Stairs",
   "createindustrial.tooltip.mechanical_spout.header": "Mechanical Spout Information",
+
   "createindustrial.mechanical_spout.mode_selection": "Processing Modes",
   "createindustrial.mechanical_spout.mode.filling": "Filling",
   "createindustrial.mechanical_spout.mode.pressure_cutting": "Pressure Cutting",

@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial.foundry;
 
+import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.createindustrialteam.createindustrial.blocks.BlastFurnaceHatchBlock;
 import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIBlockEntities;
@@ -240,42 +241,70 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
 
         @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
         if (!assembled()) return false;
-        tooltip.add(Component.literal("      " + (large() ? "Large Blast Furnace" : "Blast Furnace")).withStyle(ChatFormatting.GOLD));
 
+            tooltip.add(
+                    Component.literal("      ").append(
+
+                                    Component.translatable(CreateIndustrial.MODID + ".blast_furnace.size." + (large() ? "big" : "normal"))
+
+                            )
+                            .withStyle(ChatFormatting.GOLD)
+            );
         int HeatProcent = Math.round((float) (temperatureC * 100) /FurnaceRules.MAX_C);
         ChatFormatting HeatColor = FurnaceRules.HEAT_PROCENT_COLOR_MAP.floorEntry(HeatProcent).getValue() ;
 
-        tooltip.add(Component.literal("Heat:").withStyle(HeatColor));
+        tooltip.add(Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.heat").withStyle(HeatColor));
 
         //TODO: figure out how to make proper spacings
         tooltip.add(Component.literal( "   " +makeProgressBar(10, FurnaceRules.MAX_C, temperatureC)).withStyle(HeatColor));
 
 
         String MetalAmountPrefix = (metal == MoltenMetal.NONE ? " " : amountMb + " / " + capacity() + " mB");
-        String MoltenTooltip = (metal == MoltenMetal.NONE ? "Empty" : "Molten:  " + metal.getSerializedName())
-                + MetalAmountPrefix;
-        tooltip.add(Component.literal(MoltenTooltip).withStyle(ChatFormatting.GRAY)
-                .withStyle(ChatFormatting.YELLOW));
-        tooltip.add(Component.literal("Fuel:  " + (burnTicks > 0 ? "Burning" : "Empty"))
-                .withStyle(ChatFormatting.DARK_GRAY));
+        String MoltenMetalName =  metal.getSerializedName().substring(0, 1).toUpperCase() + metal.getSerializedName().substring(1);;
+
+            Component MoltenTooltip = (metal != MoltenMetal.NONE)
+                    ? Component.translatable(
+                    CreateIndustrial.MODID + ".blast_furnace.tooltip.molten_metal_tooltip",
+                    MoltenMetalName)
+                    : Component.translatable(
+                    CreateIndustrial.MODID + ".blast_furnace.tooltip.molten_metal_tooltip.empty");
+
+            tooltip.add(MoltenTooltip.copy().withStyle(ChatFormatting.YELLOW));
+
+            tooltip.add(Component.literal("Fuel: " + (burnTicks > 0 ? "Burning" : "Empty"))
+                    .withStyle(ChatFormatting.DARK_GRAY));
 
 
         // Removed for now
         //tooltip.add(Component.literal("Draft:  " + (forcedDraft ? "Forced air" : "Natural")
                 //+ (exhaustOpen ? "" : " / Exhaust blocked")).withStyle(exhaustOpen ? ChatFormatting.AQUA : ChatFormatting.RED));
 
-            tooltip.add(Component.literal("Flux:  " + fluxCharges + " charges  |  Slag:  " + slagAmountMb + " / " + capacity() + " mB").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable(
+                            CreateIndustrial.MODID + ".blast_furnace.tooltip.flux_and_slag",
+                            fluxCharges,
+                            slagAmountMb,
+                            capacity())
+                    .withStyle(ChatFormatting.GRAY));
 
 
 
         var recipe=FurnaceRecipes.find(inventory.get(INPUT));
         if (recipe!=null) {
-            String status = !exhaustOpen ? "Exhaust blocked" : recipe.reduction() && !forcedDraft ? "Needs air blast (64+ RPM)"
-                    : recipe.reduction() && fluxCharges<recipe.charges() && !isFlux(inventory.get(FLUX)) ? "Needs calcite / limestone"
-                    : slagAmountMb+recipe.slagMb()>capacity() ? "Tap slag" : amountMb+recipe.amountMb()>capacity() ? "Tap metal"
-                    : metal!=MoltenMetal.NONE && metal!=recipe.metal() ? "Drain previous metal"
-                    : temperatureC<recipe.requiredTemperature() ? "Heating" : "Processing";
-            tooltip.add(Component.literal(status + "  " + Math.min(100,meltProgress*100/recipe.ticks()) + "%").withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD));
+            Component status = !exhaustOpen ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.exaust_blocked")
+                    : recipe.reduction() && !forcedDraft ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.needs_air_blast")
+                    : recipe.reduction() && fluxCharges<recipe.charges() && !isFlux(inventory.get(FLUX)) ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.missing_flux")
+                    : slagAmountMb+recipe.slagMb()>capacity() ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.tap_slag")
+                    : amountMb+recipe.amountMb()>capacity() ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.slag_amount")
+                    : metal!=MoltenMetal.NONE && metal!=recipe.metal() ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.drain_prev_metal")
+                    : temperatureC<recipe.requiredTemperature() ?
+                    Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.heating")
+                    :
+                    Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.processing");
+            tooltip.add(status.copy()
+                    .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD)
+                    .append(Component.literal("  " +
+                            Math.min(100, meltProgress * 100 / recipe.ticks()) + "%")
+                            .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD)));
         }
         return true;
     }

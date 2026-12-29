@@ -4,7 +4,7 @@
 	"texture_size": [64, 64],
 	"textures": {
 		"0": "createindustrial:block/mechanical_spout",
-		"particle": "createindustrial:block/mechanical_spout"
+		"particle": "create:block/industrial_iron_block"
 	},
 	"elements": [
 		{

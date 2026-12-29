@@ -178,15 +178,27 @@ public class CIBlocks {
 
 
 
-    public static final DeferredBlock<Block> CONDENSING_MESH = BLOCKS.registerSimpleBlock(
-            "condensing_mesh",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.COPPER_GRATE)
-                    .strength(0.2f,0.5f)
-                    .requiresCorrectToolForDrops()
-                    .noOcclusion()
+    public static final BlockEntry<MechanicalSpoutBlock> MECHANICAL_SPOUT =
+            REGISTRATE.block("mechanical_spout", MechanicalSpoutBlock::new)
+                    .initialProperties(SharedProperties::stone)
+                    .properties(BlockBehaviour.Properties::noOcclusion)
+                    .transform(axeOrPickaxe())
+                    .blockstate(BlockStateGen.axisBlockProvider(false))
+                    .onRegister(setImpact(8.0))
+                    //.item(AssemblyOperatorBlockItem::new)
+                    //.transform(customItemModel())
+                    .register();
 
-    );
+    public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
+            REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
+                    .initialProperties(SharedProperties::stone)
+                    .properties(BlockBehaviour.Properties::noOcclusion)
+                    .transform(axeOrPickaxe())
+                    .blockstate(BlockStateGen.horizontalBlockProvider(true))
+                    //.item(AssemblyOperatorBlockItem::new)
+                    //.transform(customItemModel())
+                    .register();
+
 
 
 
@@ -199,14 +211,6 @@ public class CIBlocks {
 
 );
 
-    public static final DeferredBlock<Block> ALUMINA_DUST_LAYER = BLOCKS.registerSimpleBlock(
-            "alumina_dust_layer",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.SAND)
-                    .strength(0.5f,1f)
-                    .requiresCorrectToolForDrops()
-
-    );
 
      public static final DeferredBlock<SlabBlock> REINFORCED_CONCRETE_SLAB = BLOCKS.register(
             "reinforced_concrete_slab",
@@ -234,33 +238,6 @@ public class CIBlocks {
              )
     );
 
-    public static final BlockEntry<MechanicalSpoutBlock> MECHANICAL_SPOUT =
-            REGISTRATE.block("mechanical_spout", MechanicalSpoutBlock::new)
-                    .initialProperties(SharedProperties::stone)
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .transform(axeOrPickaxe())
-                    .blockstate(BlockStateGen.axisBlockProvider(false))
-                    .onRegister(setImpact(8.0))
-                    .item(AssemblyOperatorBlockItem::new)
-                    .transform(customItemModel())
-                    .register();
-
-    public static final BlockEntry<LaserEngraverBlock> LASER_ENGRAVER =
-            REGISTRATE.block("laser_engraver", LaserEngraverBlock::new)
-                    .initialProperties(SharedProperties::stone)
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .transform(axeOrPickaxe())
-                    .blockstate(BlockStateGen.horizontalBlockProvider(true))
-                    .item(AssemblyOperatorBlockItem::new)
-                    .transform(customItemModel())
-                    .register();
-
-
-
-
-    static {
-        REGISTRATE.setCreativeTab(CICreativeModeTabs.CREATE_INDUSTRIAL_TAB);
-    }
 
 
 

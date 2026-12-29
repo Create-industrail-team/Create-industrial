@@ -12,11 +12,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
 public class CIItems {
-    public static final CreateRegistrate REGISTRATE = CreateIndustrial.registrate();
-
-    static {
-        REGISTRATE.setCreativeTab(CICreativeModeTabs.CREATE_INDUSTRIAL_TAB);
-    }
 
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(MODID);
@@ -126,11 +121,16 @@ public class CIItems {
     public static final DeferredItem<Item> SILICON_CRYSTAL =
             ITEMS.registerSimpleItem("silicon_crystal");
 
-    /*
+
     public static final DeferredItem<BlockItem> LASER_ENGRAVER =
             ITEMS.registerSimpleBlockItem(CIBlocks.LASER_ENGRAVER);
 
-     */
+
+    public static final DeferredItem<BlockItem> MECHANICAL_SPOUT =
+            ITEMS.registerSimpleBlockItem(CIBlocks.MECHANICAL_SPOUT);
+
+
+
 
     public static final DeferredItem<Item> TERRA_MUSIC_DISC =
             ITEMS.register("terra_music_disc",

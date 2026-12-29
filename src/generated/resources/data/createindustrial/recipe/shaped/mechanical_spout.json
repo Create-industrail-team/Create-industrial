@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:spout"
+    },
+    "L": {
+      "item": "createindustrial:block_of_steel"
+    },
+    "P": {
+      "item": "create:cogwheel"
+    }
+  },
+  "pattern": [
+    " P ",
+    " L ",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createindustrial:mechanical_spout"
+  }
+}

@@ -8,8 +8,8 @@
     "G": {
       "item": "createindustrial:aluminium_sheet"
     },
-    "R": {
-      "item": "createindustrial:silicon_chip"
+    "P": {
+      "item": "create:precision_mechanism"
     },
     "S": {
       "item": "createindustrial:steel_nugget"
@@ -17,7 +17,7 @@
   },
   "pattern": [
     "GSG",
-    "CRC",
+    "CPC",
     "GSG"
   ],
   "result": {
