@@ -42,9 +42,9 @@ import org.apache.logging.log4j.core.jmx.Server;
 
 /** Server-owned inventory, temperature, melt tank and safe visual-surface lifecycle. */
 public final class BlastFurnaceBlockEntity extends BlockEntity implements WorldlyContainer, IHaveGoggleInformation {
-    public static final int INPUT = 0, FUEL = 1, OUTPUT = 2, FLUX = 3;
-    private static final int[] INPUT_SLOTS = { INPUT, FUEL, FLUX };
-    private static final int[] AUTOMATION_SLOTS = { INPUT, FUEL, FLUX, OUTPUT };
+    public static final int INPUT = 0, FUEL = 1, OUTPUT = 2;
+    private static final int[] INPUT_SLOTS = { INPUT, FUEL };
+    private static final int[] AUTOMATION_SLOTS = { INPUT, FUEL, OUTPUT };
     private static final int[] NO_AUTOMATION_SLOTS = {};
     private static final BlastFurnaceMultiblock SMALL_STRUCTURE = new BlastFurnaceMultiblock(FurnaceScale.SMALL);
     private static final BlastFurnaceMultiblock LARGE_STRUCTURE = new BlastFurnaceMultiblock(FurnaceScale.LARGE);
@@ -56,14 +56,8 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
     private int burnTicks;
     private int meltProgress;
     private int slagAmountMb;
-    private int fluxCharges;
     private String processingItem = "";
-    private boolean forcedDraft;
     private boolean exhaustOpen = true;
-    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FLUXES = net.minecraft.tags.TagKey.create(
-            net.minecraft.core.registries.Registries.ITEM,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    net.createindustrialteam.createindustrial.CreateIndustrial.MODID,"blast_furnace_fluxes"));
-
     private final FurnaceItemHandler itemAutomation = new FurnaceItemHandler(this);
     private final FurnaceFluidHandler fluidAutomation = new FurnaceFluidHandler(this);
 
@@ -85,11 +79,8 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
     public MoltenMetal metal() { return metal; }
     public int capacity() { return FurnaceRules.capacity(large()); }
     public int slagAmount() { return slagAmountMb; }
-    public int fluxCharges() { return fluxCharges; }
     public int progress() { return meltProgress; }
-    public boolean forcedDraft() { return forcedDraft; }
     public boolean exhaustOpen() { return exhaustOpen; }
-    public static boolean isFlux(ItemStack stack) { return stack.is(FLUXES); }
     public static boolean isFuel(ItemStack stack) { return defaultFuelTicks(stack)>0; }
     public FluidStack slagFluid() { return slagAmountMb>0 ? new FluidStack(ModMoltenFluids.SLAG.get(),slagAmountMb) : FluidStack.EMPTY; }
     public FluidStack drainSlag(int maximum, boolean execute) {
@@ -158,7 +149,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         if (held.isEmpty()) return false;
         int slot;
         if (canPlaceItem(FUEL,held)) slot = FUEL;
-        else if (canPlaceItem(FLUX,held)) slot = FLUX;
         else if (canPlaceItem(INPUT,held)) slot = INPUT;
         else return false;
         ItemStack inside = inventory.get(slot);
@@ -280,8 +270,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
                 //+ (exhaustOpen ? "" : " / Exhaust blocked")).withStyle(exhaustOpen ? ChatFormatting.AQUA : ChatFormatting.RED));
 
             tooltip.add(Component.translatable(
-                            CreateIndustrial.MODID + ".blast_furnace.tooltip.flux_and_slag",
-                            fluxCharges,
+                            CreateIndustrial.MODID + ".blast_furnace.tooltip.slag",
                             slagAmountMb,
                             capacity())
                     .withStyle(ChatFormatting.GRAY));
@@ -291,8 +280,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         var recipe=FurnaceRecipes.find(inventory.get(INPUT));
         if (recipe!=null) {
             Component status = !exhaustOpen ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.exaust_blocked")
-                    : recipe.reduction() && !forcedDraft ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.needs_air_blast")
-                    : recipe.reduction() && fluxCharges<recipe.charges() && !isFlux(inventory.get(FLUX)) ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.missing_flux")
                     : slagAmountMb+recipe.slagMb()>capacity() ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.tap_slag")
                     : amountMb+recipe.amountMb()>capacity() ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.slag_amount")
                     : metal!=MoltenMetal.NONE && metal!=recipe.metal() ? Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.drain_prev_metal")
@@ -301,10 +288,8 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
                     :
                     Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.processing");
             tooltip.add(status.copy()
-                    .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD)
-                    .append(Component.literal("  " +
-                            Math.min(100, meltProgress * 100 / recipe.ticks()) + "%")
-                            .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD)));
+                    .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD);
+
         }
         return true;
     }
@@ -393,7 +378,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
     public static void tick(Level level, BlockPos pos, BlockState state, BlastFurnaceBlockEntity furnace) {
         if (!(level instanceof ServerLevel server)) return;
         if (!furnace.assembled()) {
-            furnace.temperatureC = FurnaceRules.nextTemperature(furnace.temperatureC,false,level.getGameTime(),false,furnace.large(),true);
+            furnace.temperatureC = FurnaceRules.nextTemperature(furnace.temperatureC,false,level.getGameTime(),furnace.large(),true);
             furnace.burnTicks = 0;
             furnace.meltProgress = 0;
             if (level.getGameTime() % 20 == 0) { furnace.removeSurfaces(server); furnace.setBurning(server,false); furnace.setChanged(); }
@@ -403,7 +388,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         // from an unverified or half-loaded structure.
         if (!(furnace.large() ? LARGE_STRUCTURE : SMALL_STRUCTURE).regionLoaded(server, pos)) return;
         if (level.getGameTime() % 20 == 0 && !MachineRegistry.verifyController(server, pos)) return;
-        if(level.getGameTime()%10==0) furnace.updateDraft(server);
 
         boolean burning = furnace.burnTicks > 0;
         if (!burning && furnace.canBurnNewFuel()) {
@@ -419,18 +403,12 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         if (burning) furnace.burnTicks--;
         furnace.setBurning(server,burning);
         int oldTemp = furnace.temperatureC;
-        furnace.temperatureC = FurnaceRules.nextTemperature(oldTemp,burning,level.getGameTime(),furnace.forcedDraft,furnace.large(),furnace.exhaustOpen);
+        furnace.temperatureC = FurnaceRules.nextTemperature(oldTemp,burning,level.getGameTime(),furnace.large(),furnace.exhaustOpen);
 
         FurnaceRecipes.MeltRecipe recipe = FurnaceRecipes.find(furnace.inventory.get(INPUT));
         String inputId=recipe==null ? "" : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(recipe.input()).toString();
         if(!inputId.equals(furnace.processingItem)) { furnace.meltProgress=0;furnace.processingItem=inputId; }
-        if(recipe!=null && recipe.reduction() && furnace.fluxCharges<recipe.charges()
-                && furnace.temperatureC>=recipe.requiredTemperature() && furnace.forcedDraft && furnace.exhaustOpen
-                && isFlux(furnace.inventory.get(FLUX)) && furnace.fluxCharges+FurnaceRules.FLUX_CHARGES<=64) {
-            furnace.inventory.get(FLUX).shrink(1);
-            furnace.fluxCharges+=FurnaceRules.FLUX_CHARGES;
-            furnace.setChanged();
-        }
+
         if (furnace.canMelt(recipe)) {
             furnace.meltProgress++;
             if (furnace.meltProgress >= recipe.ticks()) {
@@ -438,7 +416,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
                 furnace.meltProgress = 0;
                 furnace.metal = recipe.metal();
                 furnace.amountMb += recipe.amountMb();
-                if(recipe.reduction()) { furnace.fluxCharges-=recipe.charges();furnace.slagAmountMb+=recipe.slagMb(); }
                 furnace.temperatureC=Math.max(recipe.metal().meltingPoint(),furnace.temperatureC-recipe.charges()*8);
                 furnace.setChanged();
                 furnace.syncSurface(server);
@@ -490,7 +467,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
     private boolean canBurnNewFuel() {
         if(!exhaustOpen || defaultFuelTicks(inventory.get(FUEL))<=0) return false;
         var recipe=FurnaceRecipes.find(inventory.get(INPUT));
-        int target=forcedDraft ? FurnaceRules.MAX_C : FurnaceRules.NATURAL_DRAFT_MAX_C;
+        int target=FurnaceRules.MAX_C;
         if(recipe!=null && (slagAmountMb+recipe.slagMb()>capacity() || amountMb+recipe.amountMb()>capacity()
                 || (metal!=MoltenMetal.NONE && metal!=recipe.metal()))) return false;
         return temperatureC<target-30 || (amountMb>0 && temperatureC<metal.meltingPoint()+40);
@@ -498,32 +475,10 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
 
     private boolean canMelt(FurnaceRecipes.MeltRecipe recipe) {
         return recipe != null && exhaustOpen && temperatureC >= recipe.requiredTemperature()
-                && (!recipe.reduction() || (forcedDraft && fluxCharges>=recipe.charges()))
+                && (!recipe.reduction())
                 && slagAmountMb+recipe.slagMb()<=capacity()
                 && FurnaceRules.canAccept(amountMb, recipe.amountMb(),
                 metal == MoltenMetal.NONE || metal == recipe.metal(),capacity());
-    }
-
-    /** Hot blast enters through the controller face; no forced chunk loads or airflow through blocks. */
-    public void updateDraft(ServerLevel server) {
-        forcedDraft=false;
-        Direction front=getBlockState().getValue(BlastFurnaceHatchBlock.FACING);
-        for(int distance=1;distance<=4;distance++) {
-            BlockPos at=worldPosition.relative(front,distance);
-            if(!server.hasChunkAt(at)) break;
-            if(server.getBlockEntity(at) instanceof com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity fan) {
-                forcedDraft=Math.abs(fan.getSpeed())>=64 && fan.getAirFlowDirection()==front.getOpposite();
-                break;
-            }
-            if(!server.getBlockState(at).getCollisionShape(server,at).isEmpty()) break;
-        }
-        BlockPos center=worldPosition.relative(front.getOpposite(),scale().frontOffset());
-        exhaustOpen=true;
-        int outlet=large() ? 6 : 2;
-        for(int y=outlet;y<=outlet+2;y++) {
-            BlockPos at=center.above(y);
-            if(!server.hasChunkAt(at) || !server.getBlockState(at).getCollisionShape(server,at).isEmpty()) { exhaustOpen=false;break; }
-        }
     }
 
     /** Called only from the validated, server-side menu button. */
@@ -551,8 +506,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         tag.putInt("MeltProgress", meltProgress);
         tag.putString("ProcessingItem",processingItem);
         tag.putInt("SlagMb",slagAmountMb);
-        tag.putInt("FluxCharges",fluxCharges);
-        tag.putBoolean("ForcedDraft",forcedDraft);
         tag.putBoolean("ExhaustOpen",exhaustOpen);
     }
 
@@ -569,8 +522,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         processingItem=tag.contains("ProcessingItem") ? tag.getString("ProcessingItem")
                 : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(inventory.get(INPUT).getItem()).toString();
         slagAmountMb=Math.max(0,Math.min(capacity(),tag.getInt("SlagMb")));
-        fluxCharges= Math.clamp(tag.getInt("FluxCharges"), 0, 64);
-        forcedDraft=tag.getBoolean("ForcedDraft");
         exhaustOpen=!tag.contains("ExhaustOpen") || tag.getBoolean("ExhaustOpen");
     }
 
@@ -598,7 +549,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
         return switch (slot) {
             case INPUT -> FurnaceRecipes.find(stack) != null;
             case FUEL -> defaultFuelTicks(stack) > 0;
-            case FLUX -> isFlux(stack);
             default -> false;
         };
     }

@@ -40,7 +40,7 @@ public final class IndustrialGameTests {
         String flue="";
         for(int y=(f.large()?6:2);y<=(f.large()?8:4);y++) flue+=" "+y+":"+f.getLevel().getBlockState(center.above(y));
         return " [assembled="+f.assembled()+", scale="+f.scale()+", heat="+f.temperature()+", amount="+f.amount()
-                +", slag="+f.slagAmount()+", flux="+f.fluxCharges()+", progress="+f.progress()+", blast="+f.forcedDraft()
+                +", slag="+f.slagAmount()+ ", progress="+f.progress()
                 +", exhaust="+f.exhaustOpen()+", input="+f.getItem(BlastFurnaceBlockEntity.INPUT)+", fuel="+f.getItem(BlastFurnaceBlockEntity.FUEL)+", flue="+flue+"]";
     }
     private static void heat(BlastFurnaceBlockEntity furnace, ServerLevel level, int temperature) {
@@ -253,7 +253,7 @@ public final class IndustrialGameTests {
         var furnace=(BlastFurnaceBlockEntity)h.getLevel().getBlockEntity(hatch);
         furnace.setItem(BlastFurnaceBlockEntity.INPUT,new ItemStack(Items.RAW_COPPER));
         furnace.setItem(BlastFurnaceBlockEntity.FUEL,new ItemStack(Items.COAL));
-        furnace.setItem(BlastFurnaceBlockEntity.FLUX,new ItemStack(Items.CALCITE));
+
         blast(h,hatch);
         h.runAfterDelay(650,()->{
             h.assertTrue(furnace.amount()==FurnaceRules.INGOT_MB,"one raw copper did not melt into 144 mB"+status(furnace));
@@ -440,12 +440,12 @@ public final class IndustrialGameTests {
         var first=(BlastFurnaceBlockEntity)h.getLevel().getBlockEntity(small);
         first.setItem(BlastFurnaceBlockEntity.INPUT,new ItemStack(Items.RAW_IRON));
         first.setItem(BlastFurnaceBlockEntity.FUEL,new ItemStack(Items.COAL_BLOCK));
-        first.setItem(BlastFurnaceBlockEntity.FLUX,new ItemStack(Items.CALCITE));
+
         blast(h,small);
         h.runAfterDelay(700,()->{
-            h.assertTrue(first.forcedDraft(),"Create motor/fan did not deliver a real air blast");
+
             h.assertTrue(first.metal()==MoltenMetal.IRON && first.amount()==144,"small raw iron must reduce to molten iron");
-            h.assertTrue(first.slagAmount()==36 && first.fluxCharges()==15,"small slag/flux mass balance");
+            h.assertTrue(first.slagAmount()==36,"small slag mass balance");
             var simulatedIngot = first.itemAutomation().extractItem(3, 1, true);
             h.assertTrue(simulatedIngot.is(Items.IRON_INGOT) && first.amount() == FurnaceRules.INGOT_MB,
                     "previewing the small furnace output must preserve the molten iron");
@@ -462,7 +462,7 @@ public final class IndustrialGameTests {
             var second=(BlastFurnaceBlockEntity)h.getLevel().getBlockEntity(big);
             second.setItem(BlastFurnaceBlockEntity.INPUT,new ItemStack(Items.RAW_IRON));
             second.setItem(BlastFurnaceBlockEntity.FUEL,new ItemStack(Items.CHARCOAL));
-            second.setItem(BlastFurnaceBlockEntity.FLUX,new ItemStack(Items.CALCITE));
+
             blast(h,big);
             h.runAfterDelay(700,()->{
                 h.assertTrue(second.capacity()==11520 && second.amount()==144 && second.slagAmount()==36,"large furnace reduction/capacity failed"+status(second));
@@ -487,15 +487,13 @@ public final class IndustrialGameTests {
             blast(h,hatch);
         });
         h.runAfterDelay(240,()->{
-            h.assertTrue(furnace.forcedDraft() && furnace.amount()==0,"raw ore reduced without flux");
-            furnace.setItem(BlastFurnaceBlockEntity.FLUX,new ItemStack(Items.CALCITE));
+            h.assertTrue( furnace.amount()==0,"raw ore reduced without flux");
+
             level.setBlock(hatch.relative(Direction.NORTH,2).above(6),Blocks.STONE.defaultBlockState(),3);
-            furnace.updateDraft(level);
         });
         h.runAfterDelay(370,()->{
             h.assertTrue(!furnace.exhaustOpen() && furnace.amount()==0,"sealed exhaust allowed reduction");
             level.removeBlock(hatch.relative(Direction.NORTH,2).above(6),false);
-            furnace.updateDraft(level);
         });
         h.runAfterDelay(520,()->{
             h.assertTrue(furnace.amount()==144 && furnace.slagAmount()==36,"repaired air/flux/exhaust did not resume processing");
@@ -512,7 +510,7 @@ public final class IndustrialGameTests {
         furnace.loadWithComponents(tag,level.registryAccess());
         furnace.setItem(BlastFurnaceBlockEntity.INPUT,new ItemStack(Items.RAW_IRON));
         furnace.setItem(BlastFurnaceBlockEntity.FUEL,new ItemStack(Items.COAL));
-        furnace.setItem(BlastFurnaceBlockEntity.FLUX,new ItemStack(Items.CALCITE));
+
         blast(h,hatch);
         h.runAfterDelay(150,()->{
             h.assertTrue(furnace.amount()==0 && furnace.getItem(BlastFurnaceBlockEntity.INPUT).getCount()==1,"full slag tank ate ore");

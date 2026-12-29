@@ -1,5 +1,6 @@
 package net.createindustrialteam.createindustrial.foundry;
 
+import com.simibubi.create.AllItems;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -12,7 +13,7 @@ public enum MoltenMetal implements StringRepresentable {
     IRON("iron", () -> Items.IRON_INGOT, 1538, 0xD6A66A),
     COPPER("copper", () -> Items.COPPER_INGOT, 1085, 0xE57948),
     GOLD("gold", () -> Items.GOLD_INGOT, 1064, 0xF8CE56),
-    ZINC("zinc", () -> com.simibubi.create.AllItems.ZINC_INGOT.get(), 420, 0xE5D5AD),
+    ZINC("zinc", AllItems.ZINC_INGOT, 420, 0xE5D5AD),
     STEEL("steel", () -> CIItems.STEEL_INGOT.get(), 1450, 0xF5B578);
 
     private final String id;

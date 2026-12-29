@@ -86,7 +86,7 @@ public final class BlastFurnaceHatchBlock extends BaseEntityBlock implements com
 
         // Do not swallow Create wrench actions or normal block placement when
         // holding anything other than recognised coal or raw metal.
-        if (!(BlastFurnaceBlockEntity.isFuel(held) || BlastFurnaceBlockEntity.isFlux(held)
+        if (!(BlastFurnaceBlockEntity.isFuel(held)
                 || FurnaceRecipes.find(held) != null))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;

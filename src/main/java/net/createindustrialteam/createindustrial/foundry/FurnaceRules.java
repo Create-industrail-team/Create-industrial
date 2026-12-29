@@ -25,10 +25,8 @@ public final class FurnaceRules {
     public static final int PROCESS_TICKS = 100;
     public static final int MAX_PROCESS_TICKS = PROCESS_TICKS * 9;
     public static final int HAZARD_C = 450;
-    public static final int NATURAL_DRAFT_MAX_C = 1100;
     public static final int REDUCTION_C = 1200;
     public static final int SLAG_PER_INGOT_MB = 36;
-    public static final int FLUX_CHARGES = 16;
 
     public static int capacity(boolean large) { return CAPACITY_MB * (large ? 4 : 1); }
 
@@ -51,11 +49,11 @@ public final class FurnaceRules {
     }
 
     public static int nextTemperature(int current, boolean fuelBurning, long gameTime) {
-        return nextTemperature(current,fuelBurning,gameTime,true,false,true);
+        return nextTemperature(current,fuelBurning,gameTime,true,true);
     }
-    public static int nextTemperature(int current, boolean burning, long time,
-                                      boolean forcedDraft, boolean large, boolean exhaustOpen) {
-        int limit = exhaustOpen ? (forcedDraft ? MAX_C : NATURAL_DRAFT_MAX_C) : 800;
+    public static int nextTemperature(int current, boolean burning, long time
+            , boolean large, boolean exhaustOpen) {
+        int limit = exhaustOpen ? MAX_C : 800;
         if (burning && current < limit) return Math.min(limit,current+(large ? 3 : 4));
         int period = large ? 6 : 3;
         return Math.max(AMBIENT_C,current-(time%period==0 ? 1 : 0));

@@ -30,8 +30,11 @@
   "createindustrial.blast_furnace.size.normal": "Blast Furnace",
   "createindustrial.blast_furnace.size.big": "Large Blast Furnace",
   "createindustrial.blast_furnace.tooltip.heat": "Heat: ",
+  "createindustrial.blast_furnace.tooltip.processing": "Processing... ",
+  "createindustrial.blast_furnace.tooltip.heating": "Heating...",
+  "createindustrial.blast_furnace.tooltip.molten_metal_tooltip.empty": "Empty",
   "createindustrial.blast_furnace.tooltip.molten_metal_tooltip": "Molten %s",
-  "createindustrial.blast_furnace.tooltip.flux_and_slag": "Flux: %s | Slag: %s ",
+  "createindustrial.blast_furnace.tooltip.slag": "Slag: %s ",
   "createindustrial.blast_furnace.tooltip.slag_amount": "Slag Amount: ",
 
 

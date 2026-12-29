@@ -18,26 +18,37 @@ public final class FurnaceRecipes {
     private static final List<MeltRecipe> MELTS = new ArrayList<>();
 
     static {
-        addOre(Items.RAW_IRON, MoltenMetal.IRON, 1);
-        add(Items.IRON_INGOT, MoltenMetal.IRON);
-        addOre(Items.RAW_COPPER, MoltenMetal.COPPER, 1);
-        add(Items.COPPER_INGOT, MoltenMetal.COPPER);
-        addOre(Items.RAW_GOLD, MoltenMetal.GOLD, 1);
-        add(Items.GOLD_INGOT, MoltenMetal.GOLD);
-        add(CIItems.STEEL_INGOT.get(), MoltenMetal.STEEL);
-        addBlock(CIBlocks.BLOCK_OF_STEEL.get().asItem(), MoltenMetal.STEEL);
-        addOre(com.simibubi.create.AllItems.RAW_ZINC.get(), MoltenMetal.ZINC, 1);
-        add(com.simibubi.create.AllItems.ZINC_INGOT.get(), MoltenMetal.ZINC);
-        addNugget(Items.IRON_NUGGET, MoltenMetal.IRON);
-        addNugget(Items.GOLD_NUGGET, MoltenMetal.GOLD);
-        addNugget(com.simibubi.create.AllItems.ZINC_NUGGET.get(), MoltenMetal.ZINC);
+
+        // Changed iron to steel
+
+        addOre(Items.RAW_IRON, MoltenMetal.STEEL, 1);
+        add(Items.IRON_INGOT, MoltenMetal.STEEL);
         addBlock(Items.IRON_BLOCK, MoltenMetal.IRON);
         addOre(Items.RAW_IRON_BLOCK, MoltenMetal.IRON, 9);
+        addNugget(Items.IRON_NUGGET, MoltenMetal.IRON);
+
+        addOre(Items.RAW_COPPER, MoltenMetal.COPPER, 1);
+        add(Items.COPPER_INGOT, MoltenMetal.COPPER);
         addBlock(Items.COPPER_BLOCK, MoltenMetal.COPPER);
         addOre(Items.RAW_COPPER_BLOCK, MoltenMetal.COPPER, 9);
+
+        addOre(Items.RAW_GOLD, MoltenMetal.GOLD, 1);
         addBlock(Items.GOLD_BLOCK, MoltenMetal.GOLD);
         addOre(Items.RAW_GOLD_BLOCK, MoltenMetal.GOLD, 9);
+        add(Items.GOLD_INGOT, MoltenMetal.GOLD);
+        addNugget(Items.GOLD_NUGGET, MoltenMetal.GOLD);
+
+        add(CIItems.STEEL_INGOT.get(), MoltenMetal.STEEL);
+        addBlock(CIBlocks.BLOCK_OF_STEEL.get().asItem(), MoltenMetal.STEEL);
+
+        addOre(com.simibubi.create.AllItems.RAW_ZINC.get(), MoltenMetal.ZINC, 1);
+        add(com.simibubi.create.AllItems.ZINC_INGOT.get(), MoltenMetal.ZINC);
         addBlock(com.simibubi.create.AllBlocks.ZINC_BLOCK.get().asItem(), MoltenMetal.ZINC);
+        addNugget(com.simibubi.create.AllItems.ZINC_NUGGET.get(), MoltenMetal.ZINC);
+
+
+
+
     }
 
     public static void add(Item item, MoltenMetal metal) {

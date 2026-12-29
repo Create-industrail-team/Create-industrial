@@ -15,7 +15,6 @@ public final class FurnaceItemHandler implements IItemHandler {
         return switch (slot) {
             case 0 -> BlastFurnaceBlockEntity.INPUT;
             case 1 -> BlastFurnaceBlockEntity.FUEL;
-            case 2 -> BlastFurnaceBlockEntity.FLUX;
             case 3 -> BlastFurnaceBlockEntity.OUTPUT;
             default -> -1;
         };
