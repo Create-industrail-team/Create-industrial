@@ -1,0 +1,19 @@
+{
+  "type": "createindustrial:super_pressure_cutting",
+  "ingredients": [
+    {
+      "item": "create:zinc_block"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:zinc_ingot",
+      "count": 9
+    }
+  ]
+}

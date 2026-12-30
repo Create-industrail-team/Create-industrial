@@ -8,6 +8,7 @@ import net.createindustrialteam.createindustrial.data.recipe.CIRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -17,10 +18,12 @@ import java.util.function.BiConsumer;
 
 public class CIDatagen {
     public static void gatherDataHighPriority(GatherDataEvent event ) {
+        System.out.println("Attempt high priority data gather");
         if (event.getMods().contains(CreateIndustrial.MODID))
             addExtraRegistrateData();
     }
 
+    @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
         System.out.println("Attempt Create Industrial Datagen");
 
@@ -33,6 +36,8 @@ public class CIDatagen {
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
+
+        System.out.println("Include in server: " + event.includeServer());
 
         if (event.includeServer()) {
             System.out.println("Create Industrial: Load Recipes");

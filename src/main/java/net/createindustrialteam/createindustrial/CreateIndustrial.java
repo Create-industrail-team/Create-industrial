@@ -2,7 +2,13 @@ package net.createindustrialteam.createindustrial;
 
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.simibubi.create.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipModifier;
 import net.createindustrialteam.createindustrial.data.CIDatagen;
+import net.createindustrialteam.createindustrial.data.recipe.CISuperPressureCuttingRecipeGen;
+import net.createindustrialteam.createindustrial.data.recipe.gen.SuperPressureCuttingRecipeGen;
+import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -21,9 +27,17 @@ public class CreateIndustrial {
     public static final String MODID = "createindustrial";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    private static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MODID);
+    private static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MODID)
+            .setTooltipModifierFactory(item ->
+                    new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
+                            .andThen(TooltipModifier.mapNull(KineticStats.create(item)))
+            );
 
     public CreateIndustrial(IEventBus eventBus, ModContainer modContainer) {
+        onCtor(eventBus, modContainer);
+    }
+
+    public static void onCtor(IEventBus eventBus, ModContainer modContainer) {
         REGISTRATE.registerEventListeners(eventBus);
 
         CICreativeModeTabs.register(eventBus);
@@ -33,13 +47,14 @@ public class CreateIndustrial {
         CIRecipeTypes.register(eventBus);
         CISoundEvents.register(eventBus);
 
-        eventBus.addListener(this::commonSetup);
-        eventBus.addListener(this::addCreative);
-        eventBus.addListener(EventPriority.HIGHEST, CIDatagen::gatherDataHighPriority);
-        eventBus.addListener(EventPriority.LOWEST, CIDatagen::gatherData);
         eventBus.register(CIDataGenerators.class);
 
-        NeoForge.EVENT_BUS.register(this);
+        eventBus.addListener(CreateIndustrial::commonSetup);
+        eventBus.addListener(CreateIndustrial::addCreative);
+        eventBus.addListener(EventPriority.HIGHEST, CIDatagen::gatherDataHighPriority);
+        eventBus.addListener(EventPriority.LOWEST, CIDatagen::gatherData);
+
+        //NeoForge.EVENT_BUS.register(CreateIndustrial);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
@@ -48,11 +63,12 @@ public class CreateIndustrial {
         return REGISTRATE;
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {
+    private static void commonSetup(FMLCommonSetupEvent event) {
+        System.out.println("AHHHH");
     }
 
 
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+    private static void addCreative(BuildCreativeModeTabContentsEvent event) {
     }
 
     @SubscribeEvent
