@@ -169,11 +169,7 @@ public class CIBlocks {
 
     public static final DeferredBlock<Block> REFRACTORY_BRICKS = BLOCKS.registerSimpleBlock(
             "refractory_bricks",
-            BlockBehaviour.Properties.of()
-                    .sound(SoundType.DEEPSLATE_BRICKS)
-                    .strength(0.3f,6f)
-                    .requiresCorrectToolForDrops()
-
+            BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).requiresCorrectToolForDrops()
     );
 
 
@@ -185,6 +181,9 @@ public class CIBlocks {
                     .transform(axeOrPickaxe())
                     .blockstate(BlockStateGen.axisBlockProvider(false))
                     .onRegister(setImpact(8.0))
+
+                    //I removed it cause this will make the creative tab ignore the items
+                    //idk why
                     //.item(AssemblyOperatorBlockItem::new)
                     //.transform(customItemModel())
                     .register();
@@ -194,6 +193,7 @@ public class CIBlocks {
                     .initialProperties(SharedProperties::stone)
                     .properties(BlockBehaviour.Properties::noOcclusion)
                     .transform(axeOrPickaxe())
+
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     //.item(AssemblyOperatorBlockItem::new)
                     //.transform(customItemModel())

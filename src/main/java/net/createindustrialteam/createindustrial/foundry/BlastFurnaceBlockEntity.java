@@ -38,6 +38,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.apache.logging.log4j.core.config.AppenderRef;
 import org.apache.logging.log4j.core.jmx.Server;
 
 /** Server-owned inventory, temperature, melt tank and safe visual-surface lifecycle. */
@@ -50,6 +51,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
     private static final BlastFurnaceMultiblock LARGE_STRUCTURE = new BlastFurnaceMultiblock(FurnaceScale.LARGE);
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(4, ItemStack.EMPTY);
 
+    private float smoothProgress = 0.0f;
     private MoltenMetal metal = MoltenMetal.NONE;
     private int amountMb;
     private int temperatureC = FurnaceRules.AMBIENT_C;
@@ -288,7 +290,26 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
                     :
                     Component.translatable(CreateIndustrial.MODID + ".blast_furnace.tooltip.processing");
             tooltip.add(status.copy()
-                    .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD);
+                    .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD));
+
+            float target = (recipe != null && recipe.ticks() > 0)
+                    ? (meltProgress * 100.0f) / recipe.ticks()
+                    : 0.0f;
+
+            if (target < this.smoothProgress) {
+                this.smoothProgress = 0.0f;
+            }
+
+            this.smoothProgress = Mth.lerp(0.05f, this.smoothProgress, target);
+
+                    System.out.println("MeltingProgess: " + this.smoothProgress);
+
+
+                    tooltip.add(Component.literal("   "
+                            +makeProgressBar(10, 100, Math.round(this.smoothProgress)))
+                            .withStyle(ChatFormatting.RED));
+
+
 
         }
         return true;
