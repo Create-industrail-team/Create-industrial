@@ -8,15 +8,17 @@
   "block.createindustrial.laser_engraver": "Laser Engraver",
   "block.createindustrial.mechanical_spout": "Mechanical Spout",
   "block.createindustrial.refractory_bricks": "Refractory Bricks",
-  "block.createindustrial.bauxite_ore": "Bauxite Ore",
+  "block.createindustrial.bauxite_ore": "Bauxite",
   "block.createindustrial.blast_furnace_hatch": "Blast Furnace Hatch",
 
   "item.createindustrial.aluminium_sheet": "Aluminium Sheet",
+  "item.createindustrial.alumina_dust": "Alumina Dust",
   "item.createindustrial.turbine_blade": "Turbine Blade",
   "block.createindustrial.solar_panel": "Solar Panel",
   "block.createindustrial.solar_panel_output": "Solar Panel Output",
-  "block.createindustrial.industrial_windmill_bearing": "Industrial Windmill Bearing",
-  "block.createindustrial.industrial_sail": "Industrial Turbine Sail",
+  "block.createindustrial.industrial_windmill_bearing": "Wind Turbine Bearing",
+  "block.createindustrial.industrial_sail": "Wind Turbine Sail",
+
   "goggle.createindustrial.solar.panels": "Panels: %s / %s",
   "goggle.createindustrial.solar.exposure": "Sky exposure: %s / %s",
   "goggle.createindustrial.solar.capacity": "Capacity: %s / %s SU",
@@ -69,7 +71,7 @@
   "item.createindustrial.silicon_crystal": "Silicon Crystal",
   "item.createindustrial.printed_silicon_wafer": "Printed Silicon Wafer",
   "item.createindustrial.plutonium_ingot": "Plutonium Ingot",
-  "item.createindustrial.steel_plate": "Steel Plate",
+  "item.createindustrial.steel_plate": "Steel Sheet",
   "item.createindustrial.silicon_chip": "Silicon Chip",
   "item.createindustrial.fireclay_ball": "Fireclay Ball",
 
@@ -84,7 +86,7 @@
   "advancements.createindustrial.steel_ingot.description": "Smelt Iron in a Large Blast Furnace to Obtain Steel",
 
   "advancements.createindustrial.first_machine.title": "Blasting It",
-  "advancements.createindustrial.first_machine.description": "Craft a Welder to Enter the Age of Multiblock",
+  "advancements.createindustrial.first_machine.description": "Build a Blast Furnace and Weld it with a Welder",
 
   "advancements.createindustrial.reinf_concrete.title": "Stronger Concrete",
   "advancements.createindustrial.reinf_concrete.description": "Make Reinforced Concrete which they have an higher Blast Resistance to Regular Concrete",
@@ -100,7 +102,7 @@
 
 
   "advancements.createindustrial.wind_turbine.title": "Fancy Windmill",
-  "advancements.createindustrial.wind_turbine.description": "Obtain an Industrial Turbine Sail for a windmill bearing",
+  "advancements.createindustrial.wind_turbine.description": "Obtain an Wind Turbine Sail for a windmill bearing",
 
   "advancements.createindustrial.laser_engraver.title": "Inkless Printer",
   "advancements.createindustrial.laser_engraver.description": "Craft the Laser Engraver",

@@ -440,6 +440,7 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
                 furnace.temperatureC=Math.max(recipe.metal().meltingPoint(),furnace.temperatureC-recipe.charges()*8);
                 furnace.setChanged();
                 furnace.syncSurface(server);
+
                 server.sendParticles(ParticleTypes.LAVA, furnace.chamberPos().getX() + .5,
                         furnace.chamberPos().getY() + .55, furnace.chamberPos().getZ() + .5,
                         3, .22, .06, .22, .005);
@@ -454,6 +455,32 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
             BlockPos plume = pos.above(furnace.large() ? 6 : 2)
                     .relative(state.getValue(BlastFurnaceHatchBlock.FACING).getOpposite(), furnace.scale().frontOffset());
             // World-side plume, eight times denser than the original subtle smoke.
+
+
+            Direction facing = state.getValue(BlastFurnaceHatchBlock.FACING);
+
+
+            Vec3i normal = facing.getNormal();
+            RandomSource random = level.random;
+
+            double spreadX = (normal.getX() == 0)?(random.nextDouble() - 0.5) * 0.7 : 0.0f;
+            double spreadY = (random.nextDouble() - 0.5) * 0.7;
+            double spreadZ = (normal.getZ() == 0)?(random.nextDouble() - 0.5) * 0.7 : 0.0f;
+
+
+            double spawnX = furnace.worldPosition.getX() + 0.5 + (facing.getStepX() * 0.52) + spreadX;
+            double spawnY = furnace.worldPosition.getY() + 0.5 + (facing.getStepY() * 0.52) + spreadY;
+            double spawnZ = furnace.worldPosition.getZ() + 0.5 + (facing.getStepZ() * 0.52) + spreadZ;
+
+            server.sendParticles(
+                    ParticleTypes.FLAME,
+                    spawnX, spawnY, spawnZ,
+                    0,
+                    0, 0, 0,
+                    1.0
+            );
+
+
             int smoke = net.createindustrialteam.createindustrial.Config.BLAST_SMOKE.get();
             if (smoke > 0) server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
                     plume.getX() + .5, plume.getY() + .2, plume.getZ() + .5,
@@ -496,7 +523,6 @@ public final class BlastFurnaceBlockEntity extends BlockEntity implements Worldl
 
     private boolean canMelt(FurnaceRecipes.MeltRecipe recipe) {
         return recipe != null && exhaustOpen && temperatureC >= recipe.requiredTemperature()
-                && (!recipe.reduction())
                 && slagAmountMb+recipe.slagMb()<=capacity()
                 && FurnaceRules.canAccept(amountMb, recipe.amountMb(),
                 metal == MoltenMetal.NONE || metal == recipe.metal(),capacity());

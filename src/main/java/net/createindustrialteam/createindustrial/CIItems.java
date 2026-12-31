@@ -112,6 +112,10 @@ public class CIItems {
     public static final DeferredItem<Item> BAUXITE_POWDER =
             ITEMS.registerSimpleItem("bauxite_powder");
 
+    public static final DeferredItem<Item> ALUMINA_DUST =
+            ITEMS.registerSimpleItem("alumina_dust");
+
+
     public static final DeferredItem<Item> ALUMINIUM_NUGGET =
             ITEMS.registerSimpleItem("aluminium_nugget");
 

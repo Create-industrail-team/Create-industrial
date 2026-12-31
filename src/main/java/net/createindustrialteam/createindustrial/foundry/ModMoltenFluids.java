@@ -48,6 +48,16 @@ public final class ModMoltenFluids {
         return new BaseFlowingFluid.Properties(GOLD_TYPE, GOLD, GOLD_FLOW);
     }
 
+    public static final DeferredHolder<FluidType, FluidType> ALUMINIUM_TYPE = TYPES.register("molten_aluminium",
+            () -> new FluidType(FluidType.Properties.create().density(6570).viscosity(4000).temperature(693)));
+    public static final DeferredHolder<Fluid, FlowingFluid> ALUMINIUM = FLUIDS.register("molten_aluminium",
+            () -> new BaseFlowingFluid.Source(aluminiumProperties()));
+    public static final DeferredHolder<Fluid, FlowingFluid> ALUMINIUM_FLOW = FLUIDS.register("flowing_molten_aluminium",
+            () -> new BaseFlowingFluid.Flowing(aluminiumProperties()));
+    private static BaseFlowingFluid.Properties aluminiumProperties() {
+        return new BaseFlowingFluid.Properties(ALUMINIUM_TYPE, ALUMINIUM, ALUMINIUM_FLOW);
+    }
+
     public static final DeferredHolder<FluidType, FluidType> ZINC_TYPE = TYPES.register("molten_zinc",
             () -> new FluidType(FluidType.Properties.create().density(6570).viscosity(4000).temperature(693)));
     public static final DeferredHolder<Fluid, FlowingFluid> ZINC = FLUIDS.register("molten_zinc",
@@ -81,13 +91,18 @@ public final class ModMoltenFluids {
     private static BaseFlowingFluid.Properties slagProperties() { return new BaseFlowingFluid.Properties(SLAG_TYPE,SLAG,SLAG_FLOW); }
     public static FluidType typeOf(MoltenMetal metal) {
         return switch(metal) {
-            case IRON -> IRON_TYPE.get(); case COPPER -> COPPER_TYPE.get(); case GOLD -> GOLD_TYPE.get();
-            case ZINC -> ZINC_TYPE.get(); case STEEL -> STEEL.type.get();
+            case IRON -> IRON_TYPE.get();
+            case COPPER -> COPPER_TYPE.get();
+            case GOLD -> GOLD_TYPE.get();
+            case ZINC -> ZINC_TYPE.get();
+            case ALUMINA -> ALUMINIUM_TYPE.get();
+            case STEEL -> STEEL.type.get();
             case NONE -> throw new IllegalArgumentException("No fluid type for an empty tank");
         };
     }
     public static Fluid of(MoltenMetal metal) {
         return switch (metal) {
+            case ALUMINA -> ALUMINIUM_FLOW.get();
             case IRON -> IRON.get();
             case COPPER -> COPPER.get();
             case GOLD -> GOLD.get();
