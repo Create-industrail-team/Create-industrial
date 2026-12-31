@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "createindustrial:bauxite_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "createindustrial:bauxite_powder",
+      "count": 1
+    },
+    {
+      "id": "createindustrial:bauxite_powder",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 250
+}

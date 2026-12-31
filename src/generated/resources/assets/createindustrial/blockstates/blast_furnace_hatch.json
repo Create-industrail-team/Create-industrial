@@ -9,11 +9,11 @@
       "y": 90
     },
     "assembled=false,facing=east,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 90
     },
     "assembled=false,facing=east,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 90
     },
     "assembled=false,facing=north,lit=false,scale=large": {
@@ -23,10 +23,10 @@
       "model": "createindustrial:block/blast_furnace_hatch"
     },
     "assembled=false,facing=north,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch"
+      "model": "createindustrial:block/blast_furnace_hatch_lit"
     },
     "assembled=false,facing=north,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch"
+      "model": "createindustrial:block/blast_furnace_hatch_lit"
     },
     "assembled=false,facing=south,lit=false,scale=large": {
       "model": "createindustrial:block/blast_furnace_hatch",
@@ -37,11 +37,11 @@
       "y": 180
     },
     "assembled=false,facing=south,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 180
     },
     "assembled=false,facing=south,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 180
     },
     "assembled=false,facing=west,lit=false,scale=large": {
@@ -53,11 +53,11 @@
       "y": 270
     },
     "assembled=false,facing=west,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 270
     },
     "assembled=false,facing=west,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 270
     },
     "assembled=true,facing=east,lit=false,scale=large": {
@@ -69,11 +69,11 @@
       "y": 90
     },
     "assembled=true,facing=east,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 90
     },
     "assembled=true,facing=east,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 90
     },
     "assembled=true,facing=north,lit=false,scale=large": {
@@ -83,10 +83,10 @@
       "model": "createindustrial:block/blast_furnace_hatch"
     },
     "assembled=true,facing=north,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch"
+      "model": "createindustrial:block/blast_furnace_hatch_lit"
     },
     "assembled=true,facing=north,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch"
+      "model": "createindustrial:block/blast_furnace_hatch_lit"
     },
     "assembled=true,facing=south,lit=false,scale=large": {
       "model": "createindustrial:block/blast_furnace_hatch",
@@ -97,11 +97,11 @@
       "y": 180
     },
     "assembled=true,facing=south,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 180
     },
     "assembled=true,facing=south,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 180
     },
     "assembled=true,facing=west,lit=false,scale=large": {
@@ -113,11 +113,11 @@
       "y": 270
     },
     "assembled=true,facing=west,lit=true,scale=large": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 270
     },
     "assembled=true,facing=west,lit=true,scale=small": {
-      "model": "createindustrial:block/blast_furnace_hatch",
+      "model": "createindustrial:block/blast_furnace_hatch_lit",
       "y": 270
     }
   }

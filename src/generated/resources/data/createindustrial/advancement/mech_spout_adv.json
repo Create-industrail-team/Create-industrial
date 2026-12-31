@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:dirt"
+            "items": "createindustrial:mechanical_spout"
           }
         ]
       },

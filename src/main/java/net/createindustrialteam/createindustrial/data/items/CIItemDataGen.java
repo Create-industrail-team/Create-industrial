@@ -15,6 +15,7 @@ public class CIItemDataGen extends ItemModelProvider {
             basicItem(CIItems.FIREBRICK.get());
             basicItem(CIItems.FIRECLAY_BALL.get());
 
+            basicItem(CIItems.ALUMINA_DUST.get());
             basicItem(CIItems.STEEL_PLATE.get());
             basicItem(CIItems.STEEL_NUGGET.get());
             basicItem(CIItems.STEEL_INGOT.get());

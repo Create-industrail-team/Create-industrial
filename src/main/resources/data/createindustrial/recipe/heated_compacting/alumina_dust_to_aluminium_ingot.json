@@ -1,0 +1,14 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createindustrial:alumina_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "createindustrial:aluminium_ingot"
+    }
+  ]
+}

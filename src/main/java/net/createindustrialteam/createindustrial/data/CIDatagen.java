@@ -8,6 +8,7 @@ import net.createindustrialteam.createindustrial.data.items.CIItemDataGen;
 import net.createindustrialteam.createindustrial.data.items.CIItemTagsProvider;
 import net.createindustrialteam.createindustrial.data.recipe.CICraftingRecipeGen;
 import net.createindustrialteam.createindustrial.data.recipe.CIRecipeProvider;
+import net.createindustrialteam.createindustrial.data.worldgen.CIWorldGenProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -28,6 +29,7 @@ public class CIDatagen {
         generator.addProvider(event.includeClient(), new CISoundProvider(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new CIBlockDataGen(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new CIItemDataGen(output, CreateIndustrial.MODID, existingFileHelper));
+        generator.addProvider(event.includeServer(), new CIWorldGenProvider(output, lookupProvider));
 
         if (!event.includeServer()) return;
 

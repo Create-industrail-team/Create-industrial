@@ -113,6 +113,7 @@ public class CIBlocks {
             BlockBehaviour.Properties.of()
                     .sound(SoundType.DEEPSLATE_BRICKS)
                     .strength(0.3f,6f)
+                    .lightLevel(state->state.getValue(BlastFurnaceHatchBlock.LIT) ? 15:0)
                     .requiresCorrectToolForDrops()
     );
 

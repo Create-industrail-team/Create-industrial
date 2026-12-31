@@ -27,6 +27,8 @@ public final class FurnaceRecipes {
         addOre(Items.RAW_IRON_BLOCK, MoltenMetal.IRON, 9);
         addNugget(Items.IRON_NUGGET, MoltenMetal.IRON);
 
+        addOre(CIItems.BAUXITE_POWDER.get(), MoltenMetal.ALUMINA, 1);
+
         addOre(Items.RAW_COPPER, MoltenMetal.COPPER, 1);
         add(Items.COPPER_INGOT, MoltenMetal.COPPER);
         addBlock(Items.COPPER_BLOCK, MoltenMetal.COPPER);
@@ -61,7 +63,7 @@ public final class FurnaceRecipes {
         MELTS.add(new MeltRecipe(item, metal, FurnaceRules.INGOT_MB * 9, FurnaceRules.MAX_PROCESS_TICKS, false));
     }
     private static void addOre(Item item, MoltenMetal metal, int units) {
-        MELTS.add(new MeltRecipe(item,metal,FurnaceRules.INGOT_MB*units,FurnaceRules.PROCESS_TICKS*units,true));
+        MELTS.add(new MeltRecipe(item,metal,FurnaceRules.INGOT_MB*units,FurnaceRules.PROCESS_TICKS*units,false ));
     }
 
     public static MeltRecipe find(ItemStack input) {

@@ -153,7 +153,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                             true,
                             false
                     )
-                    .addCriterion("mech_spout_adv", InventoryChangeTrigger.TriggerInstance.hasItems(Items.DIRT))
+                    .addCriterion("mech_spout_adv", InventoryChangeTrigger.TriggerInstance.hasItems(CIItems.MECHANICAL_SPOUT.get()))
                     .save(saver, ResourceLocation.fromNamespaceAndPath("createindustrial", "mech_spout_adv"), existingFileHelper);
 
             AdvancementHolder siliconChip = Advancement.Builder.advancement()
