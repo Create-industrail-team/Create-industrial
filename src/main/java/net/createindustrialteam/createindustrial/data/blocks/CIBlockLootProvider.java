@@ -1,8 +1,8 @@
 package net.createindustrialteam.createindustrial.data.blocks;
 
 import net.createindustrialteam.createindustrial.CIBlocks;
+import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
@@ -21,11 +21,12 @@ public class CIBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+
         add(CIBlocks.FIRECLAY.get(), block -> createSilkTouchDispatchTable(
                 block,
                 applyExplosionDecay(
                         block,
-                        LootItem.lootTableItem(CIBlocks.FIRECLAY.get())
+                        LootItem.lootTableItem(CIItems.FIRECLAY_BALL.get())
                                 .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4)))
                 )
         ));
@@ -33,10 +34,6 @@ public class CIBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return (Iterable<Block>) CIBlocks.BLOCKS.getEntries()
-                .stream()
-                .map(DeferredHolder::value)
-                .toList();
+        return Set.of(CIBlocks.FIRECLAY.get());
     }
-
 }

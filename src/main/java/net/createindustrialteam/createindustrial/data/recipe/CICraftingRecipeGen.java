@@ -9,9 +9,11 @@ import net.createindustrialteam.createindustrial.CIBlocks;
 import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
@@ -61,6 +63,14 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
             .returns(9)
             .shapeless(recipe -> recipe.requires(CIBlocks.BLOCK_OF_STEEL));
 
+
+
+    private final GeneratedRecipe FIRECLAY = builder(CIItems.FIRECLAY)
+            .unlockedBy(CIItems.FIRECLAY_BALL.get())
+            .shaped(recipe -> recipe
+                    .define('B', CIItems.FIRECLAY_BALL)
+                    .pattern("BB")
+                    .pattern("BB"));
 
     private final GeneratedRecipe STEEL_BLOCK = builder(CIItems.BLOCK_OF_STEEL)
             .unlockedBy(CIItems.STEEL_INGOT.get())
@@ -148,6 +158,16 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
                     .pattern("CPC")
                     .pattern("GSG"));
 
+    // SMELTING
+
+    /*
+    TODO: figure out this
+
+    private final GeneratedRecipe smeltingTest = builder(CIItems.FIREBRICK.get())
+            .unlockedBy(CIItems.FIRECLAY_BALL.get())
+            .smelting(recipe -> recipe); */
+
+
     protected GeneratedRecipeBuilder builder(ItemLike result) {
         return new GeneratedRecipeBuilder(result);
     }
@@ -168,6 +188,7 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
                 builder.save(consumer, createLocation("shaped"));
             });
         }
+
 
         protected GeneratedRecipe shapeless(UnaryOperator<ShapelessRecipeBuilder> operator) {
             return register(consumer -> {

@@ -147,8 +147,8 @@ public class CIBlocks {
 
     public static final DeferredBlock<Block> FIRECLAY = BLOCKS.register(
             "fireclay",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(Blocks.CLAY).noLootTable())
-    );
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).strength(0.6f, 0.6f)
+    ));
 
     public static final DeferredBlock<Block> BLOCK_OF_ALUMINIUM = BLOCKS.registerSimpleBlock(
             "block_of_aluminium",

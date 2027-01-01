@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createindustrial:block_of_aluminium"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createindustrial:aluminium_ingot"
+  }
+}

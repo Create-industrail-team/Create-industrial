@@ -36,7 +36,7 @@ public class CIDatagen {
         generator.addProvider(event.includeClient(), new CIBlockDataGen(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new CIItemDataGen(output, CreateIndustrial.MODID, existingFileHelper));
         generator.addProvider(event.includeServer(), new CIWorldGenProvider(output, lookupProvider));
-        /*
+
         generator.addProvider(
                 event.includeServer(),
                 new LootTableProvider(
@@ -49,7 +49,7 @@ public class CIDatagen {
                         lookupProvider
                 )
         );
-*/
+
         if (!event.includeServer()) return;
 
         var blockTags = new CIBlockTagsProvider(output, lookupProvider, existingFileHelper);

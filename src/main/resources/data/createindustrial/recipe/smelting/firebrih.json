@@ -2,7 +2,7 @@
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": {
-    "item": "createindustrial:fireclay"
+    "item": "createindustrial:fireclay_ball"
   },
   "result": {
     "id": "createindustrial:firebrick"

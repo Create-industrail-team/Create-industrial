@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "createindustrial:aluminium_sheet"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "create:andesite_casing"
+    },
+    "O": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "createindustrial:silicon_chip"
+    }
+  },
+  "pattern": [
+    "AOA",
+    "CSC",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createindustrial:solar_panel_output"
+  }
+}

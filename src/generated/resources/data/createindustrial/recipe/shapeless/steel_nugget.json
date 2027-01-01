@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createindustrial:steel_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createindustrial:steel_nugget"
+  }
+}
