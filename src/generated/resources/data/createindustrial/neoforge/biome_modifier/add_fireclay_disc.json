@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "createindustrial:fireclay_disc",
+  "step": "underground_ores"
+}
