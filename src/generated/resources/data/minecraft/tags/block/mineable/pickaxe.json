@@ -1,6 +1,16 @@
 {
   "values": [
-    "createindustrial:mechanical_spout",
-    "createindustrial:laser_engraver"
+    "createindustrial:bauxite_ore",
+    "createindustrial:block_of_steel",
+    "createindustrial:refractory_bricks",
+    "createindustrial:blast_furnace_hatch",
+    "createindustrial:reinforced_concrete",
+    "createindustrial:plastered_reinforced_concrete",
+    "createindustrial:reinforced_concrete_slab",
+    "createindustrial:reinforced_concrete_stairs",
+    "createindustrial:laser_engraver",
+    "createindustrial:reinforced_concrete_stairs",
+    "createindustrial:solar_panel_output",
+    "createindustrial:block_of_aluminium"
   ]
 }

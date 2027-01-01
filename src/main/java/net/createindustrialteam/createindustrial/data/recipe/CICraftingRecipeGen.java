@@ -45,7 +45,7 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
     private final GeneratedRecipe blast_furnace_hatch = builder(CIItems.BLAST_FURNACE_HATCH)
             .unlockedBy(AllItems.BRASS_INGOT.get())
             .shaped(recipe -> recipe
-                    .define('B', CIBlocks.REFRACTORY_BRICKS)
+                    .define('B', CIItems.FIREBRICK)
                     .pattern("BBB")
                     .pattern("B B")
                     .pattern("BBB"));

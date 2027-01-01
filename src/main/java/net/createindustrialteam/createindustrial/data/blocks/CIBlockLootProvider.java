@@ -5,13 +5,17 @@ import net.createindustrialteam.createindustrial.CIItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.lang.reflect.Array;
 import java.util.Set;
+import java.util.Vector;
 
 public class CIBlockLootProvider extends BlockLootSubProvider {
 
@@ -19,8 +23,18 @@ public class CIBlockLootProvider extends BlockLootSubProvider {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
+
+
+    Set<Block> customBlockDrops = Set.of(CIBlocks.FIRECLAY.get());
+
     @Override
     protected void generate() {
+
+        for (Block block : getKnownBlocks()) {
+            if (!customBlockDrops.contains(block)) {
+                add(block, this::createSingleItemTable);
+            }
+        }
 
         add(CIBlocks.FIRECLAY.get(), block -> createSilkTouchDispatchTable(
                 block,
@@ -34,6 +48,11 @@ public class CIBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return Set.of(CIBlocks.FIRECLAY.get());
+        return (Iterable<Block>) CIBlocks.BLOCKS.getEntries()
+                .stream()
+                .map(DeferredHolder::value)
+                .filter(block -> block.getLootTable() != BuiltInLootTables.EMPTY)
+                .toList();
     }
+
 }

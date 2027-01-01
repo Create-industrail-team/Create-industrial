@@ -1,14 +1,10 @@
 package net.createindustrialteam.createindustrial;
 
 import com.simibubi.create.api.stress.BlockStressValues;
-import com.simibubi.create.content.decoration.encasing.CasingBlock;
-import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.data.BlockStateGen;
-import com.simibubi.create.foundation.data.BuilderTransformers;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.builders.BlockBuilder;
-import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
@@ -17,19 +13,14 @@ import net.createindustrialteam.createindustrial.blocks.BlastFurnaceHatchBlock;
 import net.createindustrialteam.createindustrial.blocks.IndustrialPortBlock;
 import net.createindustrialteam.createindustrial.blocks.LogicGateBlock;
 import net.createindustrialteam.createindustrial.blocks.MoltenSurfaceBlock;
-import net.createindustrialteam.createindustrial.blocks.RefractoryBricksBlock;
 import net.createindustrialteam.createindustrial.blocks.laser_engraver.LaserEngraverBlock;
 import net.createindustrialteam.createindustrial.solar.SolarPanelBlock;
 import net.createindustrialteam.createindustrial.solar.SolarPanelOutputBlock;
 import net.createindustrialteam.createindustrial.wind.IndustrialSailBlock;
 import net.createindustrialteam.createindustrial.wind.IndustrialWindmillBearingBlock;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
+
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -37,10 +28,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import javax.swing.*;
 import java.util.LinkedList;
-
-import java.util.Optional;
-
-import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
 import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 import static net.createindustrialteam.createindustrial.CreateIndustrial.MODID;
 
@@ -69,7 +56,7 @@ public class CIBlocks {
             BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(2f, 4f)
                     .requiresCorrectToolForDrops().noOcclusion());
 
-    // commented out by yassino's request
+    // commented out by Yassine's request
     //public static final DeferredBlock<LogicGateBlock> LOGIC_GATE = BLOCKS.registerBlock("logic_gate", LogicGateBlock::new, logicGateProperties());
 
 
@@ -77,7 +64,8 @@ public class CIBlocks {
         return (block) -> BlockStressValues.IMPACTS.register(block, () -> value);
     }
 
-    public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setCapacity(double value) {
+    public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setCapacity(double value)
+    {
         return builder -> {
             doLater.add(() -> BlockStressValues.CAPACITIES.register(builder.getEntry(), () -> value));
             return builder;
@@ -116,7 +104,7 @@ public class CIBlocks {
             BlastFurnaceHatchBlock::new,
             BlockBehaviour.Properties.of()
                     .sound(SoundType.DEEPSLATE_BRICKS)
-                    .strength(0.3f,6f)
+                    .strength(0.9f,6f)
                     .lightLevel(state->state.getValue(BlastFurnaceHatchBlock.LIT) ? 15:0)
                     .requiresCorrectToolForDrops()
     );
@@ -153,6 +141,7 @@ public class CIBlocks {
     public static final DeferredBlock<Block> BLOCK_OF_ALUMINIUM = BLOCKS.registerSimpleBlock(
             "block_of_aluminium",
             BlockBehaviour.Properties.of()
+
                     .sound(SoundType.METAL)
                     .strength(0.5f,1f)
                     .requiresCorrectToolForDrops()
@@ -216,10 +205,8 @@ public class CIBlocks {
 
  public static final DeferredBlock<Block> BAUXITE_ORE = BLOCKS.registerSimpleBlock(
         "bauxite_ore",
-        BlockBehaviour.Properties.of()
-                .sound(SoundType.METAL)
-                .strength(0.5f,1f)
-                .requiresCorrectToolForDrops()
+        BlockBehaviour.Properties
+                .ofFullCopy(Blocks.STONE).requiresCorrectToolForDrops()
 
 );
 
