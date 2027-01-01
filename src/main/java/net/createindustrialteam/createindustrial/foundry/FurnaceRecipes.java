@@ -20,13 +20,14 @@ public final class FurnaceRecipes {
     static {
 
         // Changed iron to steel
-
         addOre(Items.RAW_IRON, MoltenMetal.STEEL, 1);
         add(Items.IRON_INGOT, MoltenMetal.STEEL);
         addBlock(Items.IRON_BLOCK, MoltenMetal.IRON);
         addOre(Items.RAW_IRON_BLOCK, MoltenMetal.IRON, 9);
         addNugget(Items.IRON_NUGGET, MoltenMetal.IRON);
 
+
+        addOre(CIItems.QUARTZITE_DUST.asItem(), MoltenMetal.IMPURE_SILICON, 1);
         addOre(CIItems.BAUXITE_POWDER.get(), MoltenMetal.ALUMINA, 1);
 
         addOre(Items.RAW_COPPER, MoltenMetal.COPPER, 1);

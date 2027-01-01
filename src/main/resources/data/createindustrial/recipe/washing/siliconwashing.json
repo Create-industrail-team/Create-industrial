@@ -7,8 +7,7 @@
   ],
   "results": [
     {
-      "id": "createindustrial:pure_silicon_dust",
-      "chance": 25
+      "id": "createindustrial:pure_silicon_dust"
     }
   ]
 }

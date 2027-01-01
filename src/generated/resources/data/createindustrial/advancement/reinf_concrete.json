@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "createindustrial:plastered_reinforced_concrete"
+            "items": "createindustrial:reinforced_concrete"
           }
         ]
       },

@@ -28,6 +28,16 @@ public final class ModMoltenFluids {
         return new BaseFlowingFluid.Properties(IRON_TYPE, IRON, IRON_FLOW);
     }
 
+    public static final DeferredHolder<FluidType, FluidType> SILICON_TYPE = TYPES.register("molten_silicon",
+            () -> new FluidType(FluidType.Properties.create().density(6600).viscosity(6000).temperature(1811)));
+    public static final DeferredHolder<Fluid, FlowingFluid> SILICON = FLUIDS.register("molten_silicon",
+            () -> new BaseFlowingFluid.Source(siliconProperties()));
+    public static final DeferredHolder<Fluid, FlowingFluid> SILICON_FLOW = FLUIDS.register("flowing_molten_silica",
+            () -> new BaseFlowingFluid.Flowing(siliconProperties()));
+    private static BaseFlowingFluid.Properties siliconProperties() {
+        return new BaseFlowingFluid.Properties(SILICON_TYPE, SILICON, SILICON_FLOW);
+    }
+
     public static final DeferredHolder<FluidType, FluidType> COPPER_TYPE = TYPES.register("molten_copper",
             () -> new FluidType(FluidType.Properties.create().density(8000).viscosity(5500).temperature(1358)));
     public static final DeferredHolder<Fluid, FlowingFluid> COPPER = FLUIDS.register("molten_copper",
@@ -91,6 +101,7 @@ public final class ModMoltenFluids {
     private static BaseFlowingFluid.Properties slagProperties() { return new BaseFlowingFluid.Properties(SLAG_TYPE,SLAG,SLAG_FLOW); }
     public static FluidType typeOf(MoltenMetal metal) {
         return switch(metal) {
+            case IMPURE_SILICON -> SILICON_TYPE.get();
             case IRON -> IRON_TYPE.get();
             case COPPER -> COPPER_TYPE.get();
             case GOLD -> GOLD_TYPE.get();
@@ -102,6 +113,7 @@ public final class ModMoltenFluids {
     }
     public static Fluid of(MoltenMetal metal) {
         return switch (metal) {
+            case IMPURE_SILICON -> SILICON_FLOW.get();
             case ALUMINA -> ALUMINIUM_FLOW.get();
             case IRON -> IRON.get();
             case COPPER -> COPPER.get();

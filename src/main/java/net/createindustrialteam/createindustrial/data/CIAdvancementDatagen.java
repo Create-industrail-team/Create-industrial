@@ -123,7 +123,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
                             true,
                             false
                     )
-                    .addCriterion("has_reinfconc", InventoryChangeTrigger.TriggerInstance.hasItems(CIItems.PLASTERED_REINFORCED_CONCRETE.get()))
+                    .addCriterion("has_reinfconc", InventoryChangeTrigger.TriggerInstance.hasItems(CIItems.REINFORCED_CONCRETE.get()))
                     .save(saver, ResourceLocation.fromNamespaceAndPath("createindustrial", "reinf_concrete"), existingFileHelper);
 
             AdvancementHolder laserEngraver = Advancement.Builder.advancement()

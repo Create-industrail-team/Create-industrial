@@ -11,6 +11,7 @@ import net.createindustrialteam.createindustrial.CIItems;
 /** Single-metal melt tank type. Expand here without changing the Welder or GUI. */
 public enum MoltenMetal implements StringRepresentable {
     NONE("none", () -> Items.AIR, 0, 0),
+    IMPURE_SILICON("impure_silicon", CIItems.IMPURE_SILICON_DUST, 1414, 0xD6A66A),
     IRON("iron", () -> Items.IRON_INGOT, 1538, 0xD6A66A),
     ALUMINA("aluminium", CIItems.ALUMINA_DUST, 1220, 0xD6A66A),
     COPPER("copper", () -> Items.COPPER_INGOT, 1085, 0xE57948),

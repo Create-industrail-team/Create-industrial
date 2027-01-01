@@ -1,0 +1,14 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createindustrial:pure_silicon_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "createindustrial:silicon_crystal"
+    }
+  ]
+}
