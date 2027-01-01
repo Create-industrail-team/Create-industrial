@@ -114,7 +114,7 @@ public class CIAdvancementDatagen extends AdvancementProvider {
             Advancement.Builder.advancement()
                     .parent(steel)
                     .display(
-                            CIItems.PLASTERED_REINFORCED_CONCRETE.get(),
+                            CIItems.REINFORCED_CONCRETE.get(),
                             Component.translatable("advancements.createindustrial.reinf_concrete.title"),
                             Component.translatable("advancements.createindustrial.reinf_concrete.description"),
                             null,

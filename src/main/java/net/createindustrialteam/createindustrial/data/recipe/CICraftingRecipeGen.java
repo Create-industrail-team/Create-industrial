@@ -52,7 +52,6 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
 
     //Steel family
 
-
     private final GeneratedRecipe STEEL_NUGGET = builder(CIItems.STEEL_NUGGET)
             .unlockedBy(CIItems.STEEL_INGOT.get())
             .returns(9)
@@ -91,7 +90,6 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
 
     //Aluminium family
 
-
     private final GeneratedRecipe ALUMINIUM_NUGGET = builder(CIItems.ALUMINIUM_NUGGET)
             .unlockedBy(CIItems.ALUMINIUM_INGOT.get())
             .returns(9)
@@ -119,6 +117,37 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
                     .pattern("BBB")
                     .pattern("BBB")
                     .pattern("BBB"));
+
+    // Stairs slabs ect family
+
+    private final GeneratedRecipe reinforced_concrete_stairs = builder(CIBlocks.REINFORCED_CONCRETE_STAIRS.get())
+            .returns(2)
+            .unlockedBy(CIItems.REINFORCED_CONCRETE.get())
+            .shaped(recipe -> recipe
+                    .define('C', CIItems.REINFORCED_CONCRETE.get())
+                    .pattern("C  ")
+                    .pattern("CC ")
+                    .pattern("CCC"));
+
+    private final GeneratedRecipe reinforced_concrete_slab = builder(CIBlocks.REINFORCED_CONCRETE_SLAB.get())
+            .returns(2)
+            .unlockedBy(CIItems.REINFORCED_CONCRETE.get())
+            .shaped(recipe -> recipe
+                    .define('C', CIItems.REINFORCED_CONCRETE.get())
+                    .pattern("CCC"));
+
+
+    private final GeneratedRecipe reinforced_concrete_wall = builder(CIBlocks.REINFORCED_CONCRETE_WALL.get())
+            .returns(2)
+            .unlockedBy(CIItems.REINFORCED_CONCRETE.get())
+            .shaped(recipe -> recipe
+                    .define('C', CIItems.REINFORCED_CONCRETE.get())
+                    .pattern("CCC")
+                    .pattern("CCC")
+            );
+
+
+
 
     // idk what family
 

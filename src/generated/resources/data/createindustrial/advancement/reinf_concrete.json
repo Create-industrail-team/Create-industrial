@@ -19,7 +19,7 @@
     "frame": "goal",
     "icon": {
       "count": 1,
-      "id": "createindustrial:plastered_reinforced_concrete"
+      "id": "createindustrial:reinforced_concrete"
     },
     "title": {
       "translate": "advancements.createindustrial.reinf_concrete.title"
