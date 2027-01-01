@@ -80,6 +80,7 @@ public class CIBlockDataGen extends BlockStateProvider {
         addSimpleBlock(CIBlocks.PLASTERED_REINFORCED_CONCRETE.get(), "plastered_reinforced_concrete");
         addSimpleBlock(CIBlocks.FIRECLAY.get(), "fireclay");
 
+
         // Machine blocks (custom models)
         simpleBlockItem(
                 CIBlocks.MECHANICAL_SPOUT.get(),

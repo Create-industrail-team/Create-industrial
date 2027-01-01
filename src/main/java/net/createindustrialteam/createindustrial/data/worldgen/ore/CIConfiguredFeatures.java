@@ -46,7 +46,7 @@ public class CIConfiguredFeatures {
                 1
         ));
 
-        register(context, OVERWORLD_BAUXITE_ORE_GEN, Feature.ORE, new OreConfiguration(bauxOre, 20));
+        register(context, OVERWORLD_BAUXITE_ORE_GEN, Feature.ORE, new OreConfiguration(bauxOre, 25));
     }
 
     private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {

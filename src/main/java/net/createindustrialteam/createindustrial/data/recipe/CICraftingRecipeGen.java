@@ -31,7 +31,7 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
                     .pattern(" B "));
 
     private final GeneratedRecipe mechanical_spout = builder(CIItems.MECHANICAL_SPOUT)
-            .unlockedBy(AllBlocks.SPOUT.get())
+            .unlockedBy(CIItems.REFRACTORY_BRICKS.get())
             .shaped(recipe -> recipe
                     .define('L', CIBlocks.BLOCK_OF_STEEL)
                     .define('B', AllBlocks.SPOUT)
@@ -48,6 +48,69 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
                     .pattern("B B")
                     .pattern("BBB"));
 
+    //Steel family
+
+
+    private final GeneratedRecipe STEEL_NUGGET = builder(CIItems.STEEL_NUGGET)
+            .unlockedBy(CIItems.STEEL_INGOT.get())
+            .returns(9)
+            .shapeless(recipe -> recipe.requires(CIItems.STEEL_INGOT));
+
+    private final GeneratedRecipe STEEL_INGOT_FROM_BLOCK = builder(CIItems.STEEL_INGOT)
+            .unlockedBy(CIItems.STEEL_INGOT.get())
+            .returns(9)
+            .shapeless(recipe -> recipe.requires(CIBlocks.BLOCK_OF_STEEL));
+
+
+    private final GeneratedRecipe STEEL_BLOCK = builder(CIItems.BLOCK_OF_STEEL)
+            .unlockedBy(CIItems.STEEL_INGOT.get())
+            .shaped(recipe -> recipe
+                    .define('B', CIItems.STEEL_INGOT)
+                    .pattern("BBB")
+                    .pattern("BBB")
+                    .pattern("BBB"));
+
+
+    private final GeneratedRecipe STEEL_INGOT_FROM_NUGGETS = builder(CIItems.STEEL_INGOT)
+            .unlockedBy(CIItems.STEEL_INGOT.get())
+            .shaped(recipe -> recipe
+                    .define('B', CIItems.STEEL_NUGGET)
+                    .pattern("BBB")
+                    .pattern("BBB")
+                    .pattern("BBB"));
+
+    //Aluminium family
+
+
+    private final GeneratedRecipe ALUMINIUM_NUGGET = builder(CIItems.ALUMINIUM_NUGGET)
+            .unlockedBy(CIItems.ALUMINIUM_INGOT.get())
+            .returns(9)
+            .shapeless(recipe -> recipe.requires(CIItems.ALUMINIUM_INGOT));
+
+    private final GeneratedRecipe ALUMINIUM_INGOT_FROM_BLOCK = builder(CIItems.ALUMINIUM_INGOT)
+            .unlockedBy(CIItems.ALUMINIUM_INGOT.get())
+            .returns(9)
+            .shapeless(recipe -> recipe.requires(CIBlocks.BLOCK_OF_ALUMINIUM));
+
+
+    private final GeneratedRecipe aluminium_block = builder(CIItems.BLOCK_OF_ALUMINIUM)
+            .unlockedBy(CIItems.ALUMINIUM_INGOT.get())
+            .shaped(recipe -> recipe
+                    .define('B', CIItems.ALUMINIUM_INGOT)
+                    .pattern("BBB")
+                    .pattern("BBB")
+                    .pattern("BBB"));
+
+
+    private final GeneratedRecipe aluminium_ingot_from_nuggets = builder(CIItems.ALUMINIUM_INGOT)
+            .unlockedBy(CIItems.ALUMINIUM_INGOT.get())
+            .shaped(recipe -> recipe
+                    .define('B', CIItems.ALUMINIUM_NUGGET)
+                    .pattern("BBB")
+                    .pattern("BBB")
+                    .pattern("BBB"));
+
+    // idk what family
 
     private final GeneratedRecipe solarPanel = builder(CIBlocks.SOLAR_PANEL.get())
             .returns(2)
@@ -55,10 +118,23 @@ public class CICraftingRecipeGen extends CIRecipeProvider {
             .shaped(recipe -> recipe
                     .define('C', CIItems.SILICON_CHIP.get())
                     .define('G', Blocks.GLASS)
-                    .define('A', CIItems.ALUMINIUM_INGOT.get())
+                    .define('A', CIItems.ALUMINIUM_SHEET.get())
                     .pattern("GGG")
                     .pattern("CCC")
                     .pattern("AAA"))
+            ;
+
+    private final GeneratedRecipe solarPanelOutput = builder(CIBlocks.SOLAR_PANEL_OUTPUT.get())
+            .unlockedBy(CIItems.SILICON_CHIP.get())
+            .shaped(recipe -> recipe
+                    .define('O', AllBlocks.SHAFT)
+                    .define('S', CIItems.SILICON_CHIP.get())
+                    .define('C', Items.COPPER_INGOT)
+                    .define('G', AllBlocks.ANDESITE_CASING)
+                    .define('A', CIItems.ALUMINIUM_SHEET.get())
+                    .pattern("AOA")
+                    .pattern("CSC")
+                    .pattern(" G "))
             ;
 
     private final GeneratedRecipe laserEngraver = builder(CIBlocks.LASER_ENGRAVER.get())

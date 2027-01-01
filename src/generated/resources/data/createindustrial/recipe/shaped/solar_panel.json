@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "item": "createindustrial:aluminium_ingot"
+      "item": "createindustrial:aluminium_sheet"
     },
     "C": {
       "item": "createindustrial:silicon_chip"

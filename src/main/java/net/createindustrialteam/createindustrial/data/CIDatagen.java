@@ -1,8 +1,11 @@
 package net.createindustrialteam.createindustrial.data;
 
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.createindustrialteam.createindustrial.CreateIndustrial;
 import net.createindustrialteam.createindustrial.data.blocks.CIBlockDataGen;
+import net.createindustrialteam.createindustrial.data.blocks.CIBlockLootProvider;
 import net.createindustrialteam.createindustrial.data.blocks.CIBlockTagsProvider;
 import net.createindustrialteam.createindustrial.data.items.CIItemDataGen;
 import net.createindustrialteam.createindustrial.data.items.CIItemTagsProvider;
@@ -12,6 +15,9 @@ import net.createindustrialteam.createindustrial.data.worldgen.CIWorldGenProvide
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -30,7 +36,20 @@ public class CIDatagen {
         generator.addProvider(event.includeClient(), new CIBlockDataGen(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new CIItemDataGen(output, CreateIndustrial.MODID, existingFileHelper));
         generator.addProvider(event.includeServer(), new CIWorldGenProvider(output, lookupProvider));
-
+        /*
+        generator.addProvider(
+                event.includeServer(),
+                new LootTableProvider(
+                        output,
+                        Set.of(),
+                        List.of(new LootTableProvider.SubProviderEntry(
+                                CIBlockLootProvider::new,
+                                LootContextParamSets.BLOCK
+                        )),
+                        lookupProvider
+                )
+        );
+*/
         if (!event.includeServer()) return;
 
         var blockTags = new CIBlockTagsProvider(output, lookupProvider, existingFileHelper);

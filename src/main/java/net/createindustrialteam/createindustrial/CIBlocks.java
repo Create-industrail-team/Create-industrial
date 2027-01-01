@@ -1,8 +1,10 @@
 package net.createindustrialteam.createindustrial;
 
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.data.BlockStateGen;
+import com.simibubi.create.foundation.data.BuilderTransformers;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.builders.BlockBuilder;
@@ -27,11 +29,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import javax.swing.*;
 import java.util.LinkedList;
 
 import java.util.Optional;
@@ -122,6 +126,13 @@ public class CIBlocks {
             BlockBehaviour.Properties.of().noCollission().noOcclusion().noLootTable()
     );
 
+    /*
+    public static final DeferredBlock<CasingBlock> INDUSTRIAL_CASING = BLOCKS.register("industrial_casing",
+            ()-> new CasingBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.COPPER)
+                    .strength(0.3f,6f)
+            ));
+*/
 
     //basic blocks
 

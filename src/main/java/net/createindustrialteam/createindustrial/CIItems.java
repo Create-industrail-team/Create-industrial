@@ -1,11 +1,13 @@
 package net.createindustrialteam.createindustrial;
 
+import com.jcraft.jorbis.Block;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.createindustrialteam.createindustrial.items.WelderItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -129,6 +131,10 @@ public class CIItems {
     public static final DeferredItem<BlockItem> LASER_ENGRAVER =
             ITEMS.registerSimpleBlockItem(CIBlocks.LASER_ENGRAVER);
 
+    /*
+    public static final DeferredItem<BlockItem> INDUSTRIAL_CASING =
+            ITEMS.registerSimpleBlockItem(CIBlocks.INDUSTRIAL_CASING);
+*/
 
     public static final DeferredItem<BlockItem> MECHANICAL_SPOUT =
             ITEMS.registerSimpleBlockItem(CIBlocks.MECHANICAL_SPOUT);

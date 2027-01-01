@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "create:spout"
+            "items": "createindustrial:refractory_bricks"
           }
         ]
       },
